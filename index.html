@@ -272,6 +272,18 @@
       .tier ul{margin:8px 0 0;padding-left:18px;color:var(--dim);font-size:14px}
       .tier .desc{font-size:14px;color:var(--dim);margin:6px 0 0}
       .enter-room{margin-top:12px;width:100%;background:transparent;font-family:"Rye",serif;font-weight:400;font-size:14px}
+      /* ---------- treasury live wallet ---------- */
+      .tw-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .tw-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--win);border:1px solid rgba(46,224,111,.5);border-radius:999px;padding:3px 10px}
+      .tw-live i{width:7px;height:7px;border-radius:50%;background:var(--win);display:inline-block}
+      .tw-addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-top:10px;line-height:1.5}
+      .tw-balances{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+      @media (max-width:640px){.tw-balances{grid-template-columns:1fr}}
+      .tw-bal{background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:left}
+      .tw-bal span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:700}
+      .tw-bal b{display:block;font-family:"Playfair Display",serif;font-size:22px;color:var(--text);margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.2;word-break:break-word}
+      .tw-bal small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+      .tw-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;border-top:1px dashed var(--border);padding-top:12px}
       /* ---------- treasury split ---------- */
       .splitrow{margin-top:10px}
       .splitrow .lab{display:flex;justify-content:space-between;font-size:12.5px}
@@ -897,7 +909,7 @@
                     <div class="splitrow"><div class="lab"><span>Holders, by tier</span><b>25%</b></div><div class="splitbar"><i style="width:62.5%;background:#c9a227"></i></div></div>
                     <div class="splitrow"><div class="lab"><span>Buyback &amp; burn</span><b>10%</b></div><div class="splitbar"><i style="width:25%;background:#19d3c5"></i></div></div>
                     <div class="splitrow"><div class="lab"><span>Community DAO</span><b>5%</b></div><div class="splitbar"><i style="width:12.5%;background:#ff2e88"></i></div></div>
-                    <p class="note" style="margin-top:12px">Treasury balance 0.00 ETH · native token price TBA — the split is published now so it can be audited later.</p>
+                    <p class="note" style="margin-top:12px">Native token price TBA — the split is published now so it can be audited later. Live wallet balances are read from Base in the panel below.</p>
                   </div>
                 </div>
               </div>
@@ -911,6 +923,32 @@
                 <div class="statrow"><span>Chips today</span><b>Play-money only</b></div>
                 <p class="note" style="margin-top:10px">Holder distributions begin after licensing, once the boat is licensed and earning.</p>
               </div>
+            </div>
+
+            <!-- Treasury wallet — live on Base -->
+            <div class="card" id="treasuryLive" style="margin-top:12px;border-color:rgba(201,162,39,.6)" aria-live="polite">
+              <div class="tw-head">
+                <h3 class="gold-text" style="font-size:21px;margin:0">Treasury Wallet — Live on Base</h3>
+                <span class="tw-live"><i class="live-dot" aria-hidden="true"></i> Live</span>
+                <span style="margin-left:auto"></span>
+                <button type="button" class="btn small" id="twRefresh">↻ Refresh</button>
+              </div>
+              <p style="font-size:14.5px;line-height:1.65;color:var(--dim);margin:10px 0 0">Radical transparency for everybody aboard — players and holders alike. This is Caleb's treasury wallet, the wallet that holds the boat's treasury funds. The balances below are <strong style="color:var(--text)">read live from the Base blockchain when this page loads</strong> — not typed in by hand — so what you see here is what's actually in the wallet right now. Don't take our word for it: verify the same address yourself on BaseScan.</p>
+              <div class="tw-addr">
+                <span style="color:var(--accent);font-weight:700">caleb-wilfong.base.eth</span><br />
+                0x25020c54ac12db60a7fd739f80db3da087f5868a
+                &nbsp;·&nbsp; <a href="https://basescan.org/address/0x25020c54ac12db60a7fd739f80db3da087f5868a" target="_blank" rel="noopener">View on BaseScan ↗</a>
+              </div>
+              <div class="tw-balances" role="group" aria-label="Treasury wallet balances">
+                <div class="tw-bal"><span>ETH · Base</span><b id="twEth">Loading…</b><small>Native balance</small></div>
+                <div class="tw-bal"><span>TLR</span><b id="twTlr">Loading…</b><small>The Lucky Riverboat token</small></div>
+                <div class="tw-bal"><span>LUCIFER</span><b id="twLucifer">Loading…</b><small>$LUCIFER</small></div>
+              </div>
+              <div class="tw-foot">
+                <span class="note" id="twStatus">Reading from Base…</span>
+                <span class="note" id="twUpdated" style="margin-left:auto"></span>
+              </div>
+              <p class="note" id="twFallback" style="display:none;margin-top:10px;color:#ff9db1">Live balances couldn't be reached right now — the Base reader is unreachable from this browser. The wallet hasn't moved; check it directly on <a href="https://basescan.org/address/0x25020c54ac12db60a7fd739f80db3da087f5868a" target="_blank" rel="noopener">BaseScan</a> and hit Refresh to try again.</p>
             </div>
           </section>
 
@@ -1894,6 +1932,82 @@
           });
         });
       }
+    })();
+    </script>
+    <script>
+    (function(){
+      var TREASURY = "0x25020c54ac12db60a7fd739f80db3da087f5868a";
+      var TLR = "0xAFeEb65C5e247F57F2A052DB56A83F7D071ACaF5";
+      var LUCIFER = "0x587bFAfD9c34618894f34cA9e5f2B93BF6bd8A9F";
+      var RPCS = ["https://mainnet.base.org","https://base-rpc.publicnode.com","https://base.llamarpc.com"];
+      var elEth = document.getElementById("twEth");
+      var elTlr = document.getElementById("twTlr");
+      var elLuc = document.getElementById("twLucifer");
+      var elStatus = document.getElementById("twStatus");
+      var elUpdated = document.getElementById("twUpdated");
+      var elFallback = document.getElementById("twFallback");
+      var btn = document.getElementById("twRefresh");
+      if(!elEth || !btn) return;
+      function padAddr(a){ return "000000000000000000000000" + a.replace(/^0x/i,"").toLowerCase(); }
+      function balanceOfData(a){ return "0x70a08231" + padAddr(a); }
+      function commas(s){ return s.replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+      /* Format a hex wei value (18 decimals) to displayDecimals, with rounding. */
+      function fmt(hex, displayDecimals, trim){
+        var v; try { v = BigInt(hex); } catch(e){ return "—"; }
+        if(v === 0n) return trim ? "0.0000" : "0." + "0".repeat(displayDecimals);
+        var drop = 18 - displayDecimals;
+        var divisor = 10n ** BigInt(drop);
+        var scaled = (v + divisor / 2n) / divisor; /* value in units of 10^-displayDecimals */
+        var unit = 10n ** BigInt(displayDecimals);
+        var whole = scaled / unit;
+        var frac = scaled % unit;
+        var fracStr = frac.toString().padStart(displayDecimals, "0");
+        if(trim){ fracStr = fracStr.replace(/0+$/, ""); if(fracStr.length < 4) fracStr = fracStr.padEnd(4, "0"); }
+        return commas(whole.toString()) + "." + fracStr;
+      }
+      function rpc(endpoint, method, params){
+        return fetch(endpoint, { method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({jsonrpc:"2.0", id:1, method:method, params:params}) })
+          .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function(j){ if(j.error) throw new Error(j.error.message || "RPC error"); if(typeof j.result !== "string") throw new Error("Bad RPC result"); return j.result; });
+      }
+      function fetchFrom(endpoint){
+        return Promise.all([
+          rpc(endpoint, "eth_getBalance", [TREASURY, "latest"]),
+          rpc(endpoint, "eth_call", [{to:TLR, data:balanceOfData(TREASURY)}, "latest"]),
+          rpc(endpoint, "eth_call", [{to:LUCIFER, data:balanceOfData(TREASURY)}, "latest"])
+        ]);
+      }
+      function tryAll(i){
+        if(i >= RPCS.length) return Promise.reject(new Error("All RPCs unreachable"));
+        return fetchFrom(RPCS[i]).catch(function(){ return tryAll(i + 1); });
+      }
+      var loading = false;
+      function load(){
+        if(loading) return; loading = true;
+        btn.disabled = true; btn.textContent = "Refreshing…";
+        elStatus.textContent = "Reading from Base…";
+        elFallback.style.display = "none";
+        tryAll(0).then(function(res){
+          elEth.textContent = fmt(res[0], 8, true) + " ETH";
+          elTlr.textContent = fmt(res[1], 2, false) + " TLR";
+          elLuc.textContent = fmt(res[2], 2, false) + " LUCIFER";
+          var now = new Date();
+          var when = "";
+          try { when = new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(now); } catch(e){ when = now.toLocaleString(); }
+          elUpdated.textContent = "Last updated " + when;
+          elStatus.innerHTML = "Live from Base · Verify on <a href=\"https://basescan.org/address/" + TREASURY + "\" target=\"_blank\" rel=\"noopener\">BaseScan</a>";
+        }).catch(function(){
+          elEth.textContent = "—"; elTlr.textContent = "—"; elLuc.textContent = "—";
+          elStatus.textContent = "Live read unavailable — see BaseScan.";
+          elUpdated.textContent = "";
+          elFallback.style.display = "block";
+        }).then(function(){
+          loading = false; btn.disabled = false; btn.textContent = "↻ Refresh";
+        });
+      }
+      btn.addEventListener("click", load);
+      load();
     })();
     </script>
   </body>
