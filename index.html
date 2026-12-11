@@ -80,7 +80,7 @@
       .sidebar .s-label{white-space:nowrap}
       .sidebar.collapsed .s-label{display:none}
       .side-head{display:flex;align-items:center;gap:8px;padding:16px 12px 4px}
-      .side-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+      .side-head img{width:40px;height:40px;aspect-ratio:1/1;border-radius:50%;object-fit:cover;flex:none;flex-shrink:0}
       .side-head .name{line-height:1.15;min-width:0}
       .side-head .name b{font-family:"Rye",serif;font-weight:400;font-size:15px;display:block;white-space:nowrap}
       .side-head .name small{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
@@ -108,8 +108,8 @@
       header.top{position:sticky;top:0;z-index:40;background:rgba(16,31,48,.95);backdrop-filter:blur(6px);
         border-bottom:1px solid var(--border);transition:transform .28s ease}
       .topbar{display:flex;align-items:center;gap:10px;padding:8px 16px;flex-wrap:wrap}
-      .topbar .brandm{display:none;align-items:center;gap:8px;text-decoration:none;color:var(--text)}
-      .topbar .brandm img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+      .topbar .brandm{display:none;align-items:center;gap:8px;text-decoration:none;color:var(--text);flex:none;flex-shrink:0}
+      .topbar .brandm img{width:36px;height:36px;aspect-ratio:1/1;border-radius:50%;object-fit:cover;flex:none;flex-shrink:0;display:block}
       @media (max-width:1023px){.topbar .brandm{display:flex}}
       .searchbox{position:relative;flex:1;max-width:380px;min-width:170px}
       .searchbox input{width:100%;border-radius:8px;border:1px solid var(--border);background:rgba(0,0,0,.3);
@@ -118,7 +118,7 @@
       .acct{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
       .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.4);
         border:1px solid var(--border);border-radius:999px;padding:4px 14px 4px 5px;font-size:14px;min-height:36px}
-      .pill img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+      .pill img{width:24px;height:24px;aspect-ratio:1/1;border-radius:50%;object-fit:cover;flex:none;flex-shrink:0}
       .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--win);flex:none}
       .pill.guest .dot{background:var(--dim)}
       .pill b{font-variant-numeric:tabular-nums}
@@ -147,8 +147,8 @@
       @media (max-width:1023px){
         header.top.autohide{transform:translateY(-100%)}
         .topbar{flex-wrap:nowrap;padding:6px 10px;gap:8px}
-        .topbar .brandm{gap:0}
-        .topbar .brandm img{width:28px;height:28px}
+        .topbar .brandm{gap:0;flex:none;flex-shrink:0;width:28px;height:28px}
+        .topbar .brandm img{width:28px;height:28px;aspect-ratio:1/1;flex:none;flex-shrink:0}
         .searchbox{flex:1 1 auto;min-width:0;max-width:none}
         .searchbox input{padding:6px 10px;font-size:13.5px}
         .acct{flex-wrap:nowrap;gap:6px;margin-left:0}
@@ -164,8 +164,8 @@
           display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap}
         #hdrOut{min-width:38px;padding:3px 8px}
         #hdrOut .logout-icon{width:17px;height:17px}
-        nav.chips{flex-wrap:nowrap;overflow-x:auto;padding:0 8px 6px;gap:2px}
-        nav.chips a{padding:4px 11px;font-size:13px}
+        nav.chips{flex-wrap:nowrap;overflow-x:auto;padding:0 6px 6px;gap:2px}
+        nav.chips a{padding:3px 7px;font-size:12px;letter-spacing:-.01em;flex:none}
         /* demo strip lives outside the sticky header, so it scrolls away with the
            page; on mobile it collapses to one short line (~28px) instead of a
            third stacked row under the header */
@@ -181,6 +181,10 @@
         .acct .pill .pill-who{display:none}
         .acct .pill{padding:2px 10px;min-width:64px}
         .searchbox input{padding:6px 8px}
+        /* narrowest phones: tabs shrink a touch more so all seven still
+           hold the single slim row */
+        nav.chips{padding:0 4px 6px;gap:1px}
+        nav.chips a{padding:3px 5px;font-size:11px;letter-spacing:-.02em}
       }
       @media (prefers-reduced-motion: reduce){header.top{transition:none}}
       /* ---------- buttons ---------- */
@@ -407,7 +411,7 @@
       footer.site{border-top:1px solid var(--border);margin-top:56px}
       footer.site .frow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:18px 16px;
         font-size:12.5px;color:var(--dim);max-width:1180px;margin:0 auto}
-      footer.site img.chip{width:24px;height:24px;border-radius:50%;object-fit:cover}
+      footer.site img.chip{width:24px;height:24px;aspect-ratio:1/1;border-radius:50%;object-fit:cover;flex:none;flex-shrink:0}
       footer.site .fname{font-family:"Rye",serif;font-size:14px}
       .err{color:#ff9db1;font-weight:700;min-height:20px;font-size:14px}
       .ok{color:var(--win);font-weight:700;min-height:20px;font-size:14px}
@@ -476,8 +480,10 @@
             the whole page in whenever a focused input is under 16px and stays
             zoomed, which reads exactly as "super zoomed in, scroll across to
             see". 16px controls kill that zoom at the source.
-         2. The page-tab chips WRAP onto two compact rows instead of forming
-            the page's one sideways scroller, so every tab is on screen.
+         2. The page-tab chips stay in ONE slim row: shrunk (smaller font,
+            tighter padding and letter-spacing) so all seven fit across a
+            phone; the row only scrolls sideways on the narrowest screens,
+            it never wraps to a second row and tallies up the header.
          3. A slimmer type/spacing scale: smaller hero and section titles,
             tighter section and card padding — more boat per screen.
          Plus a hard clip so no stray wide element can ever push the page
@@ -485,9 +491,9 @@
       html,body{overflow-x:clip}
       @media (max-width:1023px){
         input,select,textarea{font-size:16px !important}
-        nav.chips{flex-wrap:wrap;overflow-x:visible;padding:0 10px 8px;gap:4px}
-        nav.chips a{padding:4px 10px;font-size:12.5px}
-        section{scroll-margin-top:128px}
+        nav.chips{flex-wrap:nowrap;overflow-x:auto;padding:0 6px 6px;gap:2px}
+        nav.chips a{padding:3px 7px;font-size:12px;letter-spacing:-.01em;flex:none}
+        section{scroll-margin-top:104px}
       }
       @media (max-width:640px){
         body{font-size:15px}
@@ -514,6 +520,10 @@
         .tilegrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
         .tw-bal b{font-size:19px}
         .sheet{padding:18px 14px}
+        /* final word on phone tabs (last in the sheet, so it wins): one
+           slim row — shrunk enough that all seven fit across the phone */
+        nav.chips{flex-wrap:nowrap;overflow-x:auto;padding:0 4px 6px;gap:1px}
+        nav.chips a{padding:3px 5px;font-size:11px;letter-spacing:-.02em;flex:none}
       }
     </style>
   </head>
@@ -1361,7 +1371,15 @@
     function renderAcct(){
       var who = session.type === "wallet" ? shortAddr(session.id) : session.label;
       var cls = session.type === "guest" ? "pill guest" : "pill";
-      var html = '<span class="' + cls + '" aria-label="Balance: ' + fmt(data.balance) + ' chips"><span class="dot"></span><span class="pill-who">' + who + ' · </span><span class="pill-bal">' + fmt(data.balance) + '<span class="pill-unit"> chips</span></span></span>';
+      var html;
+      if(session.type === "wallet"){
+        /* Wallet sign-in: the pill shows the wallet's real TLR, read live
+           from Base by the same reader as the Your Wallet panel — never the
+           demo chip balance. refreshPillTlr() below fills in the number. */
+        html = '<span class="' + cls + '" aria-label="Wallet balance: reading TLR from Base"><span class="dot"></span><span class="pill-who">' + who + ' · </span><span class="pill-bal" id="pillBal">&hellip;<span class="pill-unit"> TLR</span></span></span>';
+      } else {
+        html = '<span class="' + cls + '" aria-label="Demo balance: ' + fmt(data.balance) + ' demo chips"><span class="dot"></span><span class="pill-who">' + who + ' · </span><span class="pill-bal">' + fmt(data.balance) + '<span class="pill-unit"> demo chips</span></span></span>';
+      }
       html += '<button class="btn ghost small" id="hdrVip" aria-haspopup="dialog" aria-label="VIP club">👑 <span class="btn-label">VIP</span></button>';
       html += '<button class="btn ghost small" id="hdrAdmin" aria-haspopup="dialog" aria-label="Admin">⚙ <span class="btn-label">Admin</span></button>';
       if(session.type === "guest") html += '<button class="btn gold small" id="hdrSignIn">Sign in</button>';
@@ -1379,7 +1397,35 @@
       if(session.type === "wallet") kc.textContent = "Not detected — the key-card collection has not minted yet";
       else if(session.type === "local") kc.textContent = "Wallet check unavailable on a local account";
       else kc.textContent = "Not checked — connect a wallet";
+      refreshPillTlr();
     }
+    /* Live TLR for the header pill: delegates to window.tlrLiveBalance,
+       exposed by the Treasury / Your Wallet script (same Base readers, same
+       formatting — one read, shared). Retries briefly because that script
+       loads after this one. */
+    var pillTlrReq = 0;
+    function refreshPillTlr(){
+      if(!session || session.type !== "wallet") return;
+      if(!document.getElementById("pillBal")) return;
+      var req = ++pillTlrReq, addr = session.id, tries = 0;
+      (function attempt(){
+        if(req !== pillTlrReq || !session || session.id !== addr) return;
+        if(window.tlrLiveBalance){
+          window.tlrLiveBalance(addr).then(function(txt){
+            if(req !== pillTlrReq || !session || session.id !== addr) return;
+            var e = document.getElementById("pillBal");
+            if(e) e.innerHTML = txt + '<span class="pill-unit"> TLR</span>';
+            var pill = acctArea.querySelector(".pill");
+            if(pill) pill.setAttribute("aria-label", "Wallet balance: " + txt + " TLR");
+          }, function(){
+            if(req !== pillTlrReq) return;
+            var e = document.getElementById("pillBal");
+            if(e) e.innerHTML = '&mdash;<span class="pill-unit"> TLR</span>';
+          });
+        } else if(tries++ < 20){ window.setTimeout(attempt, 500); }
+      })();
+    }
+    window.refreshPillTlr = refreshPillTlr;
     var VIP_TIERS = [ [0,"Dockhand"], [500,"Deckhand"], [2000,"River Rat"], [5000,"High Roller"], [12000,"Captain's Table"] ];
     function renderVip(){
       var pts = cardPts(data), cur = VIP_TIERS[0], next = null;
@@ -1946,9 +1992,14 @@
         var signups = rows.filter(function(r){ return r.kind !== "guest"; }).length;
         document.getElementById("adminStats").innerHTML =
           "<div class=\"statbox\"><b>" + signups + "</b><span>Sign-ups (this device)</span></div>" +
-          "<div class=\"statbox\"><b>" + fmt(totBal + totVault) + "</b><span>Chips in circulation</span></div>" +
+          "<div class=\"statbox\"><b id=\"adminTlrCirc\">" + (session && session.type === "wallet" ? "&hellip;" : fmt((data.balance || 0) + (data.vault || 0))) + "</b><span>" + (session && session.type === "wallet" ? "TLR in circulation (your wallet)" : "Demo chips in circulation (no wallet connected)") + "</span></div>" +
           "<div class=\"statbox\"><b>" + fmt(totWag) + "</b><span>Total wagered</span></div>" +
           "<div class=\"statbox\"><b>" + totPlays + "</b><span>Games / bets logged</span></div>";
+        var circEl = document.getElementById("adminTlrCirc");
+        if(circEl && session && session.type === "wallet" && window.tlrLiveBalance){
+          var circAddr = session.id;
+          window.tlrLiveBalance(circAddr).then(function(txt){ if(session && session.id === circAddr) circEl.textContent = txt; }, function(){ circEl.textContent = "—"; });
+        }
         var ghtml = "";
         ["Captain's 21","One-Armed Bandits","Sportsbook"].forEach(function(k){
           var a = allAgg[k] || {plays:0,wagered:0,paid:0,net:0};
@@ -2180,6 +2231,12 @@
         if(res[2].ok){ els[2].textContent = fmt(res[2].v, 2, false) + " LUCIFER"; ok++; } else els[2].textContent = "—";
         return ok;
       }
+      /* The header balance pill shows this same live TLR read for the
+         signed-in wallet — one reader, one format, no second copy. */
+      window.tlrLiveBalance = function(address){
+        return fetchOne("eth_call", [{to:TLR, data:balanceOfData(address)}, "latest"]).then(function(hex){ return fmt(hex, 2, false); });
+      };
+      if(window.refreshPillTlr) window.refreshPillTlr();
       /* ---------- the treasury wallet ---------- */
       var tLoading = false;
       function loadTreasury(){
@@ -2248,7 +2305,7 @@
           }).then(function(){ mLoading = false; });
         });
       }
-      function loadAll(){ loadTreasury(); loadMine(); }
+      function loadAll(){ loadTreasury(); loadMine(); if(window.refreshPillTlr) window.refreshPillTlr(); }
       btn.addEventListener("click", loadAll);
       loadAll();
       /* Re-read every time the Treasury page is opened — the old code read
