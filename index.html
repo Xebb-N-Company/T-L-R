@@ -1008,7 +1008,7 @@
                 <span style="margin-left:auto"></span>
                 <button type="button" class="btn small" id="twRefresh">↻ Refresh</button>
               </div>
-              <p style="font-size:14.5px;line-height:1.65;color:var(--dim);margin:10px 0 0">Radical transparency for everybody aboard — players and holders alike. This is Caleb's treasury wallet, the wallet that holds the boat's treasury funds. The balances below are <strong style="color:var(--text)">read live from the Base blockchain when this page loads</strong> — not typed in by hand — so what you see here is what's actually in the wallet right now. Don't take our word for it: verify the same address yourself on BaseScan.</p>
+              <p style="font-size:14.5px;line-height:1.65;color:var(--dim);margin:10px 0 0">Radical transparency for everybody aboard — players and holders alike. This is Caleb's treasury wallet, the wallet that holds the boat's treasury funds. The balances below are <strong style="color:var(--text)">read live from the Base blockchain when this page loads</strong> — not typed in by hand — so what you see here is what's actually in the wallet right now. Don't take our word for it: verify the same address yourself on BaseScan. Your own wallet's live balances are read the same way, right below the treasury's.</p>
               <div class="tw-addr">
                 <span style="color:var(--accent);font-weight:700">caleb-wilfong.base.eth</span><br />
                 0x25020c54ac12db60a7fd739f80db3da087f5868a
@@ -1018,6 +1018,19 @@
                 <div class="tw-bal"><span>ETH · Base</span><b id="twEth">Loading…</b><small>Native balance</small></div>
                 <div class="tw-bal"><span>TLR</span><b id="twTlr">Loading…</b><small>The Lucky Riverboat token</small></div>
                 <div class="tw-bal"><span>LUCIFER</span><b id="twLucifer">Loading…</b><small>$LUCIFER</small></div>
+              </div>
+              <div style="margin-top:16px;border-top:1px dashed var(--border);padding-top:14px">
+                <div class="tw-head">
+                  <h4 class="gold-text" style="font-size:17px;margin:0">Your Wallet — Live on Base</h4>
+                  <span class="tw-live" id="twMineLive" style="display:none"><i class="live-dot" aria-hidden="true"></i> Live</span>
+                </div>
+                <p class="note" id="twMineNote" style="margin-top:8px">Checking for your wallet…</p>
+                <div class="tw-addr" id="twMineAddr" style="display:none"></div>
+                <div class="tw-balances" id="twMineBalances" style="display:none" role="group" aria-label="Your wallet balances">
+                  <div class="tw-bal"><span>ETH · Base</span><b id="twMyEth">Loading…</b><small>Native balance</small></div>
+                  <div class="tw-bal"><span>TLR</span><b id="twMyTlr">Loading…</b><small>The Lucky Riverboat token</small></div>
+                  <div class="tw-bal"><span>LUCIFER</span><b id="twMyLucifer">Loading…</b><small>$LUCIFER</small></div>
+                </div>
               </div>
               <div class="tw-foot">
                 <span class="note" id="twStatus">Reading from Base…</span>
@@ -2035,7 +2048,9 @@
       var TREASURY = "0x25020c54ac12db60a7fd739f80db3da087f5868a";
       var TLR = "0xAFeEb65C5e247F57F2A052DB56A83F7D071ACaF5";
       var LUCIFER = "0x587bFAfD9c34618894f34cA9e5f2B93BF6bd8A9F";
-      var RPCS = ["https://mainnet.base.org","https://base-rpc.publicnode.com","https://base.llamarpc.com"];
+      /* Public Base readers — each one verified live before shipping. The old
+         third reader (base.llamarpc.com) is dead and has been removed. */
+      var RPCS = ["https://mainnet.base.org","https://base-rpc.publicnode.com","https://base.drpc.org","https://base-mainnet.public.blastapi.io"];
       var elEth = document.getElementById("twEth");
       var elTlr = document.getElementById("twTlr");
       var elLuc = document.getElementById("twLucifer");
@@ -2043,10 +2058,18 @@
       var elUpdated = document.getElementById("twUpdated");
       var elFallback = document.getElementById("twFallback");
       var btn = document.getElementById("twRefresh");
+      var elMineNote = document.getElementById("twMineNote");
+      var elMineAddr = document.getElementById("twMineAddr");
+      var elMineBal = document.getElementById("twMineBalances");
+      var elMineLive = document.getElementById("twMineLive");
+      var elMyEth = document.getElementById("twMyEth");
+      var elMyTlr = document.getElementById("twMyTlr");
+      var elMyLuc = document.getElementById("twMyLucifer");
       if(!elEth || !btn) return;
       function padAddr(a){ return "000000000000000000000000" + a.replace(/^0x/i,"").toLowerCase(); }
       function balanceOfData(a){ return "0x70a08231" + padAddr(a); }
       function commas(s){ return s.replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+      function isAddr(a){ return typeof a === "string" && /^0x[0-9a-fA-F]{40}$/.test(a); }
       /* Format a hex wei value (18 decimals) to displayDecimals, with rounding. */
       function fmt(hex, displayDecimals, trim){
         var v; try { v = BigInt(hex); } catch(e){ return "—"; }
@@ -2061,49 +2084,150 @@
         if(trim){ fracStr = fracStr.replace(/0+$/, ""); if(fracStr.length < 4) fracStr = fracStr.padEnd(4, "0"); }
         return commas(whole.toString()) + "." + fracStr;
       }
+      function stamp(){
+        var now = new Date();
+        try { return new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(now); } catch(e){ return now.toLocaleString(); }
+      }
+      /* One JSON-RPC call with a hard timeout, so a hung reader can never
+         wedge the panel on "Loading…" again. */
       function rpc(endpoint, method, params){
-        return fetch(endpoint, { method:"POST", headers:{"Content-Type":"application/json"},
-          body: JSON.stringify({jsonrpc:"2.0", id:1, method:method, params:params}) })
+        var ctrl = ("AbortController" in window) ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 9000) : null;
+        function done(v){ if(timer) clearTimeout(timer); return v; }
+        function fail(e){ if(timer) clearTimeout(timer); throw e; }
+        var opts = { method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({jsonrpc:"2.0", id:1, method:method, params:params}) };
+        if(ctrl) opts.signal = ctrl.signal;
+        return fetch(endpoint, opts)
           .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-          .then(function(j){ if(j.error) throw new Error(j.error.message || "RPC error"); if(typeof j.result !== "string") throw new Error("Bad RPC result"); return j.result; });
+          .then(function(j){
+            if(j.error) throw new Error(j.error.message || "RPC error");
+            if(typeof j.result !== "string" || !/^0x[0-9a-fA-F]+$/.test(j.result)) throw new Error("Bad RPC result");
+            return j.result;
+          })
+          .then(done, fail);
       }
-      function fetchFrom(endpoint){
-        return Promise.all([
-          rpc(endpoint, "eth_getBalance", [TREASURY, "latest"]),
-          rpc(endpoint, "eth_call", [{to:TLR, data:balanceOfData(TREASURY)}, "latest"]),
-          rpc(endpoint, "eth_call", [{to:LUCIFER, data:balanceOfData(TREASURY)}, "latest"])
-        ]);
+      /* One balance, fetched on its own. Each balance walks the reader list
+         by itself (rotating the start point so the readers share the load),
+         so one failing or reverting call can only blank its own number —
+         never the whole panel, the way the old all-in-one Promise.all did. */
+      var rotation = 0;
+      function fetchOne(method, params){
+        var start = rotation % RPCS.length; rotation++;
+        function attempt(k){
+          if(k >= RPCS.length) return Promise.reject(new Error("All readers unreachable"));
+          return rpc(RPCS[(start + k) % RPCS.length], method, params).catch(function(){ return attempt(k + 1); });
+        }
+        return attempt(0);
       }
-      function tryAll(i){
-        if(i >= RPCS.length) return Promise.reject(new Error("All RPCs unreachable"));
-        return fetchFrom(RPCS[i]).catch(function(){ return tryAll(i + 1); });
+      function balanceCalls(address){
+        return [
+          fetchOne("eth_getBalance", [address, "latest"]),
+          fetchOne("eth_call", [{to:TLR, data:balanceOfData(address)}, "latest"]),
+          fetchOne("eth_call", [{to:LUCIFER, data:balanceOfData(address)}, "latest"])
+        ];
       }
-      var loading = false;
-      function load(){
-        if(loading) return; loading = true;
+      function settle(p){ return p.then(function(v){ return {ok:true, v:v}; }, function(){ return {ok:false}; }); }
+      function paint(els, res){
+        var ok = 0;
+        if(res[0].ok){ els[0].textContent = fmt(res[0].v, 8, true) + " ETH"; ok++; } else els[0].textContent = "—";
+        if(res[1].ok){ els[1].textContent = fmt(res[1].v, 2, false) + " TLR"; ok++; } else els[1].textContent = "—";
+        if(res[2].ok){ els[2].textContent = fmt(res[2].v, 2, false) + " LUCIFER"; ok++; } else els[2].textContent = "—";
+        return ok;
+      }
+      /* ---------- the treasury wallet ---------- */
+      var tLoading = false;
+      function loadTreasury(){
+        if(tLoading) return; tLoading = true;
         btn.disabled = true; btn.textContent = "Refreshing…";
         elStatus.textContent = "Reading from Base…";
         elFallback.style.display = "none";
-        tryAll(0).then(function(res){
-          elEth.textContent = fmt(res[0], 8, true) + " ETH";
-          elTlr.textContent = fmt(res[1], 2, false) + " TLR";
-          elLuc.textContent = fmt(res[2], 2, false) + " LUCIFER";
-          var now = new Date();
-          var when = "";
-          try { when = new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(now); } catch(e){ when = now.toLocaleString(); }
-          elUpdated.textContent = "Last updated " + when;
-          elStatus.innerHTML = "Live from Base · Verify on <a href=\"https://basescan.org/address/" + TREASURY + "\" target=\"_blank\" rel=\"noopener\">BaseScan</a>";
-        }).catch(function(){
-          elEth.textContent = "—"; elTlr.textContent = "—"; elLuc.textContent = "—";
-          elStatus.textContent = "Live read unavailable — see BaseScan.";
-          elUpdated.textContent = "";
-          elFallback.style.display = "block";
+        Promise.all(balanceCalls(TREASURY).map(settle)).then(function(res){
+          var ok = paint([elEth, elTlr, elLuc], res);
+          if(ok > 0){
+            elUpdated.textContent = "Last updated " + stamp();
+            elStatus.innerHTML = (ok === 3 ? "Live from Base" : "Live from Base — " + (3 - ok) + " of 3 balances couldn't be read; hit Refresh") + " · Verify on <a href=\"https://basescan.org/address/" + TREASURY + "\" target=\"_blank\" rel=\"noopener\">BaseScan</a>";
+          } else {
+            elStatus.textContent = "Live read unavailable — see BaseScan.";
+            elUpdated.textContent = "";
+            elFallback.style.display = "block";
+          }
         }).then(function(){
-          loading = false; btn.disabled = false; btn.textContent = "↻ Refresh";
+          tLoading = false; btn.disabled = false; btn.textContent = "↻ Refresh";
         });
       }
-      btn.addEventListener("click", load);
-      load();
+      /* ---------- your wallet ----------
+         Reading a balance needs no signature and no gas — any address can be
+         read straight from Base. We look for the visitor's wallet two ways:
+         an injected wallet already connected to this page (eth_accounts,
+         which never prompts), or the wallet last signed in on this device
+         (the sign-in flow stores it under tlr_session_v1). */
+      function fromStore(){
+        try {
+          var s = JSON.parse(localStorage.getItem("tlr_session_v1") || "null");
+          if(s && s.type === "wallet" && isAddr(s.id)) return { addr:s.id, src:"device" };
+        } catch(e){}
+        return null;
+      }
+      function detectMine(){
+        if(window.ethereum && window.ethereum.request){
+          return window.ethereum.request({ method:"eth_accounts" }).then(function(a){
+            if(a && a.length && isAddr(a[0])) return { addr:a[0], src:"connected" };
+            return fromStore();
+          }).catch(function(){ return fromStore(); });
+        }
+        return Promise.resolve(fromStore());
+      }
+      var mLoading = false;
+      function loadMine(){
+        if(!elMineNote) return;
+        detectMine().then(function(found){
+          if(!found){
+            elMineAddr.style.display = "none"; elMineBal.style.display = "none"; elMineLive.style.display = "none";
+            elMineNote.textContent = "No wallet connected on this device yet. Sign in with your Base wallet (top right) and your own wallet's live ETH, TLR and LUCIFER balances will appear here, right under the treasury's — read from Base the same way.";
+            return;
+          }
+          var addr = found.addr;
+          elMineAddr.style.display = "block";
+          elMineAddr.innerHTML = "<span style=\"color:var(--accent);font-weight:700\">" + (found.src === "connected" ? "Connected wallet" : "Last signed-in wallet on this device") + "</span><br />" + addr + " &nbsp;·&nbsp; <a href=\"https://basescan.org/address/" + addr + "\" target=\"_blank\" rel=\"noopener\">View on BaseScan ↗</a>";
+          if(addr.toLowerCase() === TREASURY.toLowerCase()){
+            elMineBal.style.display = "none"; elMineLive.style.display = "none";
+            elMineNote.textContent = "That's the treasury wallet itself — the balances above are your wallet's balances.";
+            return;
+          }
+          elMineNote.textContent = "Your own wallet, read live from Base — separate from the treasury above.";
+          elMineBal.style.display = "grid"; elMineLive.style.display = "inline-flex";
+          if(mLoading) return; mLoading = true;
+          Promise.all(balanceCalls(addr).map(settle)).then(function(res){
+            paint([elMyEth, elMyTlr, elMyLuc], res);
+          }).then(function(){ mLoading = false; });
+        });
+      }
+      function loadAll(){ loadTreasury(); loadMine(); }
+      btn.addEventListener("click", loadAll);
+      loadAll();
+      /* Re-read every time the Treasury page is opened — the old code read
+         exactly once, at first page load, so a single hiccup on that first
+         read left the panel blank for the whole visit. */
+      function treasuryActive(){
+        var pg = document.getElementById("page-treasury");
+        return !!(pg && pg.classList.contains("active"));
+      }
+      window.addEventListener("hashchange", function(){ if(treasuryActive()) loadAll(); });
+      var pageEl = document.getElementById("page-treasury");
+      if(pageEl && window.MutationObserver){
+        var wasActive = treasuryActive();
+        new MutationObserver(function(){
+          var nowA = treasuryActive();
+          if(nowA && !wasActive) loadAll();
+          wasActive = nowA;
+        }).observe(pageEl, { attributes:true, attributeFilter:["class"] });
+      }
+      if(window.ethereum && window.ethereum.on){
+        window.ethereum.on("accountsChanged", function(){ loadMine(); });
+      }
+      /* While the Treasury page is on screen, keep both panels fresh. */
+      setInterval(function(){ if(treasuryActive() && !document.hidden) loadAll(); }, 60000);
     })();
     </script>
   
