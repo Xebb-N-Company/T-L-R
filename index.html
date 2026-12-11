@@ -351,6 +351,30 @@
       .modal.open{display:flex}
       .sheet{background:var(--surface);color:var(--text);border-radius:var(--radius);max-width:460px;width:100%;padding:24px;
         border:1px solid var(--border);box-shadow:var(--shadow)}
+      .sheet.wide{max-width:940px} .sheet.mid{max-width:740px}
+      .sheet select,.sheet textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(0,0,0,.35);color:var(--text);font-size:15px}
+      .statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+      @media (max-width:640px){.statgrid{grid-template-columns:repeat(2,1fr)}}
+      .statbox{background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center}
+      .statbox b{display:block;font-family:"Playfair Display",serif;font-size:22px;color:var(--accent)}
+      .statbox span{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:700}
+      .tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;margin:10px 0}
+      @media (max-width:640px){.tablewrap{overflow-x:visible} table.admin,table.admin thead,table.admin tbody,table.admin tr,table.admin td,table.admin th{display:block;width:100%} table.admin thead{display:none} table.admin tr{border-top:1px solid var(--border);padding:8px 0} table.admin td{border:none!important;padding:4px 10px!important}}
+      table.admin{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+      @media (max-width:640px){table.admin{min-width:0}}
+      table.admin th,table.admin td{padding:8px 10px;border-top:1px solid var(--border);text-align:left}
+      table.admin th{border-top:none;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+      table.admin td.num,table.admin th.num{text-align:right;font-variant-numeric:tabular-nums}
+      table.admin tr.selrow{background:rgba(201,162,39,.12)}
+      .codebox{display:inline-block;background:rgba(0,0,0,.5);border:1px dashed rgba(201,162,39,.7);border-radius:8px;padding:6px 14px;font-family:ui-monospace,Menlo,monospace;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+      .dao-card{border:1px solid var(--border);border-radius:8px;padding:16px;margin-top:12px;background:rgba(0,0,0,.25)}
+      .dao-card h4{margin:0 0 4px;font-family:"Playfair Display",serif;font-size:17px}
+      .vote-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:8px;padding:10px 12px}
+      .vote-opt .vbar{flex:1;height:6px;border-radius:99px;background:rgba(0,0,0,.5);overflow:hidden;min-width:60px}
+      .vote-opt .vbar i{display:block;height:100%;background:var(--accent)}
+      .vote-opt.voted{border-color:var(--accent);background:rgba(201,162,39,.14)}
+      .locknote{border:1px solid rgba(125,232,224,.45);border-radius:8px;padding:12px 14px;font-size:14px;color:var(--dim);margin-top:12px}
+      .locknote b{color:#7de8e0}
       .sheet h3{margin:0 0 6px;font-size:22px}
       .sheet label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 4px}
       .sheet input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);
@@ -1048,13 +1072,65 @@
       </div>
     </div>
 
+    <!-- ADMIN CONSOLE MODAL -->
+    <div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="sheet wide">
+        <button class="btn small x" id="adminClose">Close</button>
+        <h3 id="adminTitle">⚙ Admin Console — Demo Database</h3>
+        <p class="note" style="margin-top:0">On this public page the “database” is <b style="color:var(--text)">this device's demo data only</b> — the local accounts, balances, vaults and wager ledger stored in this browser. The full casino app holds the live multi-player database. Nothing here is real money or real player data from other devices.</p>
+        <div id="adminGate">
+          <p style="color:var(--dim);font-size:14.5px">Enter the admin passcode to unlock database control and gameplay statistics.</p>
+          <p>Demo admin code: <span class="codebox">CAPTAIN444</span></p>
+          <p class="note">This is a public demo code printed here on purpose — it is <b style="color:var(--text)">not real security</b>. It only keeps casual visitors out of the demo controls on this device.</p>
+          <label for="adminCode">Admin passcode</label>
+          <input id="adminCode" type="password" autocomplete="off" placeholder="Enter the demo admin code" />
+          <button class="btn gold" id="adminUnlock" style="width:100%;margin-top:14px">Unlock Admin Console</button>
+          <p class="err" id="adminErr"></p>
+        </div>
+        <div id="adminConsole" style="display:none">
+          <div class="statgrid" id="adminStats"></div>
+          <h4 class="font-show" style="margin:18px 0 4px;font-size:18px">Players on this device</h4>
+          <div class="tablewrap"><table class="admin" aria-label="Players in the on-device demo database"><thead><tr><th>Player</th><th>VIP tier</th><th class="num">Balance</th><th class="num">Vault</th><th class="num">Wagered</th><th class="num">Plays</th><th class="num">Net</th></tr></thead><tbody id="adminPlayers"></tbody></table></div>
+          <h4 class="font-show" style="margin:18px 0 4px;font-size:18px">Gameplay statistics</h4>
+          <div class="tablewrap"><table class="admin" aria-label="Gameplay statistics by game"><thead><tr><th>Game</th><th class="num">Plays</th><th class="num">Wagered</th><th class="num">Paid out</th><th class="num">RTP so far</th><th class="num">Net to players</th></tr></thead><tbody id="adminGames"></tbody></table></div>
+          <p class="note" id="adminSportsNote"></p>
+          <h4 class="font-show" style="margin:18px 0 4px;font-size:18px">Database controls</h4>
+          <label for="adminPlayerSel">Selected player</label>
+          <select id="adminPlayerSel"></select>
+          <div class="row" style="margin-top:10px">
+            <div><label for="adminAdjAmt">Adjust balance by (chips, can be negative)</label><input id="adminAdjAmt" type="number" value="100" step="10" /></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn gold" id="adminAdjBtn">Apply balance adjustment</button>
+            <button class="btn" id="adminResetBtn">Reset player's stats</button>
+            <button class="btn" id="adminExportJson">Export ledger (JSON)</button>
+            <button class="btn" id="adminExportCsv">Export ledger (CSV)</button>
+          </div>
+          <p class="ok" id="adminOk"></p>
+          <div style="border-top:1px dashed var(--border);margin-top:16px;padding-top:14px">
+            <button class="btn" id="adminClearBtn" style="border-color:rgba(255,91,116,.6);color:#ff9db1">Clear the whole demo database</button>
+            <span class="note" id="adminClearNote" style="margin-left:8px">Deletes every local account, wallet record, balance and ledger entry on this device.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIP & DAO MODAL -->
+    <div class="modal" id="vipModal" role="dialog" aria-modal="true" aria-labelledby="vipTitle">
+      <div class="sheet mid">
+        <button class="btn small x" id="vipClose">Close</button>
+        <h3 id="vipTitle">👑 VIP Club — Your Seat &amp; the DAO</h3>
+        <div id="vipContent"></div>
+      </div>
+    </div>
+
     <script>
     "use strict";
     /* ============ storage & accounts ============ */
     var LS_ACCOUNTS = "tlr_accounts_v1", LS_SESSION = "tlr_session_v1";
     function loadStore(){ try { return JSON.parse(localStorage.getItem(LS_ACCOUNTS)) || {users:{}, wallets:{}}; } catch(e){ return {users:{}, wallets:{}}; } }
     function saveStore(s){ try { localStorage.setItem(LS_ACCOUNTS, JSON.stringify(s)); } catch(e){} }
-    function freshData(){ return { balance:1000, vault:0, vip:0, bets:[], history:[], bonusLast:0 }; }
+    function freshData(){ return { balance:1000, vault:0, vip:0, bets:[], history:[], bonusLast:0, cashbackClaimed:0 }; }
     var session = null; /* {type:'wallet'|'local'|'guest', id, label} */
     var data = freshData(); /* guest data lives in memory only */
     function persist(){
@@ -1096,12 +1172,17 @@
       var who = session.type === "wallet" ? shortAddr(session.id) : session.label;
       var cls = session.type === "guest" ? "pill guest" : "pill";
       var html = '<span class="' + cls + '"><span class="dot"></span>' + who + ' · ' + fmt(data.balance) + ' chips</span>';
+      html += '<button class="btn ghost small" id="hdrVip" aria-haspopup="dialog">👑 VIP</button>';
+      html += '<button class="btn ghost small" id="hdrAdmin" aria-haspopup="dialog">⚙ Admin</button>';
       if(session.type === "guest") html += '<button class="btn gold small" id="hdrSignIn">Sign in</button>';
       else html += '<button class="btn ghost small" id="hdrOut">Sign out</button>';
       acctArea.innerHTML = html;
       var si = document.getElementById("hdrSignIn"), so = document.getElementById("hdrOut");
       if(si) si.addEventListener("click", openAuth);
       if(so) so.addEventListener("click", function(){ signOut(); });
+      var vb = document.getElementById("hdrVip"), ab = document.getElementById("hdrAdmin");
+      if(vb) vb.addEventListener("click", function(){ if(window.openVip) openVip(); });
+      if(ab) ab.addEventListener("click", function(){ if(window.openAdmin) openAdmin(); });
       document.getElementById("vipWho").textContent = session.type === "wallet" ? shortAddr(session.id) + " (Base wallet)" : session.label + (session.type === "local" ? " (local account)" : "");
       document.getElementById("vaultBal").textContent = fmt(data.vault);
       var kc = document.getElementById("keyCardStatus");
@@ -1124,8 +1205,8 @@
       renderBonus();
     }
     function earn(wager){ data.vip += Math.floor(wager / 10); }
-    function logHistory(kind, text, delta){
-      data.history.unshift({ t: Date.now(), kind:kind, text:text, delta:delta });
+    function logHistory(kind, text, delta, wager, payout){
+      data.history.unshift({ t: Date.now(), kind:kind, text:text, delta:delta, wager: wager || 0, payout: payout || 0 });
       if(data.history.length > 40) data.history.length = 40;
       persist(); renderBets();
     }
@@ -1288,7 +1369,7 @@
       document.getElementById("bjStand").disabled = true;
       document.getElementById("bjDeal").disabled = false;
       if(delta > 0) credit(delta);
-      logHistory("Captain's 21", text, delta - wager);
+      logHistory("Captain's 21", text, delta - wager, wager, delta);
       bj = null; persist(); renderAcct(); renderVip();
     }
     document.getElementById("bjDeal").addEventListener("click", function(){
@@ -1347,8 +1428,8 @@
           var a = reels[0].textContent, b = reels[1].textContent, c = reels[2].textContent, mult = 0;
           if(a === b && b === c) mult = a === "7" ? 50 : a === "★" ? 20 : 8;
           else if(a === b || b === c || a === c) mult = 2;
-          if(mult > 0){ var pay = bet * mult; credit(pay); msg.textContent = a + " " + b + " " + c + " — pays " + mult + "×! " + fmt(pay) + " chips."; logHistory("One-Armed Bandits", "Slots " + a + " " + b + " " + c + " paid " + mult + "×", pay - bet); }
-          else { msg.textContent = a + " " + b + " " + c + " — no line. The river takes your " + fmt(bet) + " chips."; logHistory("One-Armed Bandits", "Slots " + a + " " + b + " " + c + " — no line", -bet); }
+          if(mult > 0){ var pay = bet * mult; credit(pay); msg.textContent = a + " " + b + " " + c + " — pays " + mult + "×! " + fmt(pay) + " chips."; logHistory("One-Armed Bandits", "Slots " + a + " " + b + " " + c + " paid " + mult + "×", pay - bet, bet, pay); }
+          else { msg.textContent = a + " " + b + " " + c + " — no line. The river takes your " + fmt(bet) + " chips."; logHistory("One-Armed Bandits", "Slots " + a + " " + b + " " + c + " — no line", -bet, bet, 0); }
           persist(); renderAcct(); renderVip();
         }
       }, 70);
@@ -1453,7 +1534,7 @@
       earn(stake);
       var o = slip.odds, win = o > 0 ? stake * o / 100 : stake * 100 / Math.abs(o);
       data.bets.unshift({ label: slip.label, odds: slip.odds, stake: stake, toWin: Math.round(win), status: "Open", t: Date.now() });
-      logHistory("Sportsbook", "Bet placed: " + slip.label + " at " + fmtOdds(slip.odds), -stake);
+      logHistory("Sportsbook", "Bet placed: " + slip.label + " at " + fmtOdds(slip.odds), -stake, stake, 0);
       slip = null;
       Array.prototype.forEach.call(document.querySelectorAll(".price.sel"), function(x){ x.classList.remove("sel"); });
       renderSlip(); persist(); renderAcct(); renderVip();
@@ -1605,6 +1686,214 @@
         window.setSession = function(){ var r = origSet.apply(null, arguments); renderFeed(); return r; };
       }
       renderFeed();
+    })();
+    </script>
+    <script>
+    "use strict";
+    /* ============ Admin console + VIP / DAO (device-local demo data) ============ */
+    (function(){
+      var DEMO_ADMIN_CODE = "CAPTAIN444";
+      var adminUnlocked = false, adminSelected = "", clearArmed = false;
+      var adminModal = document.getElementById("adminModal"), vipModal = document.getElementById("vipModal");
+      function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+      function tierFor(pts){ var cur = VIP_TIERS[0], next = null; for(var i=0;i<VIP_TIERS.length;i++){ if(pts >= VIP_TIERS[i][0]) cur = VIP_TIERS[i]; else { next = VIP_TIERS[i]; break; } } return {cur:cur, next:next}; }
+      function isPlatinum(d){ return (d.vip || 0) >= VIP_TIERS[VIP_TIERS.length-1][0]; }
+      function playerRows(){
+        var s = loadStore(), rows = [];
+        Object.keys(s.users || {}).forEach(function(k){ rows.push({kind:"local", key:k, id:"local:"+k, label:s.users[k].name, sub:"Local account", d:s.users[k].data || freshData()}); });
+        Object.keys(s.wallets || {}).forEach(function(a){ rows.push({kind:"wallet", key:a, id:"wallet:"+a, label:shortAddr(a), sub:"Base wallet " + a, d:s.wallets[a] || freshData()}); });
+        if(session && session.type === "guest") rows.push({kind:"guest", key:"guest", id:"guest", label:"Guest (this visit)", sub:"In memory only — not saved", d:data});
+        return rows;
+      }
+      function gameAgg(d){
+        var agg = {}, plays=0, wagered=0, paid=0, net=0;
+        (d.history || []).forEach(function(h){
+          if(["Captain's 21","One-Armed Bandits","Sportsbook"].indexOf(h.kind) < 0) return;
+          var a = agg[h.kind] || (agg[h.kind] = {plays:0, wagered:0, paid:0, net:0});
+          var w = h.wager || (h.delta < 0 ? -h.delta : (h.delta > 0 ? h.delta : 0));
+          var p = h.wager ? (h.payout || 0) : (h.delta > 0 ? h.delta + w : 0);
+          a.plays++; a.wagered += w; a.paid += p; a.net += h.delta;
+          plays++; wagered += w; paid += p; net += h.delta;
+        });
+        return {agg:agg, plays:plays, wagered:wagered, paid:paid, net:net};
+      }
+      function download(name, text, type){
+        var b = new Blob([text], {type:type}), u = URL.createObjectURL(b), a = document.createElement("a");
+        a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        window.setTimeout(function(){ URL.revokeObjectURL(u); }, 800);
+      }
+      /* ---------- Admin ---------- */
+      window.openAdmin = function(){
+        adminModal.classList.add("open");
+        document.getElementById("adminGate").style.display = adminUnlocked ? "none" : "";
+        document.getElementById("adminConsole").style.display = adminUnlocked ? "" : "none";
+        if(adminUnlocked) renderAdmin();
+      };
+      function closeAdmin(){ adminModal.classList.remove("open"); }
+      document.getElementById("adminClose").addEventListener("click", closeAdmin);
+      adminModal.addEventListener("click", function(e){ if(e.target === adminModal) closeAdmin(); });
+      document.getElementById("adminCode").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); document.getElementById("adminUnlock").click(); } });
+      document.getElementById("adminUnlock").addEventListener("click", function(){
+        var v = document.getElementById("adminCode").value.trim();
+        if(v !== DEMO_ADMIN_CODE){ document.getElementById("adminErr").textContent = "That is not the demo admin code — it is printed just above the box."; return; }
+        adminUnlocked = true; document.getElementById("adminErr").textContent = "";
+        document.getElementById("adminGate").style.display = "none";
+        document.getElementById("adminConsole").style.display = ""; renderAdmin();
+      });
+      function renderAdmin(){
+        var rows = playerRows(), totBal=0, totVault=0, totPlays=0, totWag=0, totPaid=0, totNet=0, allAgg={};
+        var phtml = "", selhtml = "";
+        rows.forEach(function(r){
+          var g = gameAgg(r.d), t = tierFor(r.d.vip || 0);
+          totBal += r.d.balance || 0; totVault += r.d.vault || 0; totPlays += g.plays; totWag += g.wagered; totPaid += g.paid; totNet += g.net;
+          Object.keys(g.agg).forEach(function(k){ var a = allAgg[k] || (allAgg[k]={plays:0,wagered:0,paid:0,net:0}); a.plays+=g.agg[k].plays; a.wagered+=g.agg[k].wagered; a.paid+=g.agg[k].paid; a.net+=g.agg[k].net; });
+          if(!adminSelected && r.kind !== "guest") adminSelected = r.id;
+          phtml += "<tr data-pid=\"" + esc(r.id) + "\"" + (r.id===adminSelected?" class=\"selrow\"":"") + "><td><b>" + esc(r.label) + "</b><br><span style=\"color:var(--dim);font-size:12px\">" + esc(r.sub) + "</span></td><td>" + esc(t.cur[1]) + "</td><td class=\"num\">" + fmt(r.d.balance||0) + "</td><td class=\"num\">" + fmt(r.d.vault||0) + "</td><td class=\"num\">" + fmt(g.wagered) + "</td><td class=\"num\">" + g.plays + "</td><td class=\"num " + (g.net>0?"win":g.net<0?"loss":"") + "\">" + (g.net>0?"+":"") + (g.net?fmt(g.net):"0") + "</td></tr>";
+          if(r.kind !== "guest") selhtml += "<option value=\"" + esc(r.id) + "\"" + (r.id===adminSelected?" selected":"") + ">" + esc(r.label) + " (" + (r.kind==="wallet"?"Base wallet":"local account") + ")</option>";
+        });
+        if(!phtml) phtml = "<tr><td colspan=\"7\" style=\"color:var(--dim)\">No players yet — sign in or play a hand and the ledger starts filling.</td></tr>";
+        document.getElementById("adminPlayers").innerHTML = phtml;
+        var signups = rows.filter(function(r){ return r.kind !== "guest"; }).length;
+        document.getElementById("adminStats").innerHTML =
+          "<div class=\"statbox\"><b>" + signups + "</b><span>Sign-ups (this device)</span></div>" +
+          "<div class=\"statbox\"><b>" + fmt(totBal + totVault) + "</b><span>Chips in circulation</span></div>" +
+          "<div class=\"statbox\"><b>" + fmt(totWag) + "</b><span>Total wagered</span></div>" +
+          "<div class=\"statbox\"><b>" + totPlays + "</b><span>Games / bets logged</span></div>";
+        var ghtml = "";
+        ["Captain's 21","One-Armed Bandits","Sportsbook"].forEach(function(k){
+          var a = allAgg[k] || {plays:0,wagered:0,paid:0,net:0};
+          var rtp = a.wagered > 0 ? (a.paid / a.wagered * 100).toFixed(1) + "%" : "—";
+          ghtml += "<tr><td>" + k + "</td><td class=\"num\">" + a.plays + "</td><td class=\"num\">" + fmt(a.wagered) + "</td><td class=\"num\">" + fmt(a.paid) + "</td><td class=\"num\">" + rtp + "</td><td class=\"num\">" + (a.net>0?"+":"") + (a.net?fmt(a.net):"0") + "</td></tr>";
+        });
+        document.getElementById("adminGames").innerHTML = ghtml;
+        var sb = allAgg["Sportsbook"] || {plays:0,wagered:0};
+        var openBets = 0; rows.forEach(function(r){ openBets += (r.d.bets || []).filter(function(b){ return b.status === "Open"; }).length; });
+        document.getElementById("adminSportsNote").textContent = "Sportsbook: " + sb.plays + " demo bets placed for " + fmt(sb.wagered) + " chips wagered · " + openBets + " open bet(s) across all players on this device. RTP is paid out ÷ wagered from this device's ledger so far — small demo samples swing wildly around the published 100% RTP design.";
+        var sel = document.getElementById("adminPlayerSel");
+        sel.innerHTML = selhtml || "<option value=\"\">No saved players on this device</option>";
+        Array.prototype.forEach.call(document.querySelectorAll("#adminPlayers tr[data-pid]"), function(tr){
+          tr.addEventListener("click", function(){ adminSelected = tr.getAttribute("data-pid"); renderAdmin(); });
+        });
+      }
+      document.getElementById("adminPlayerSel").addEventListener("change", function(e){ adminSelected = e.target.value; renderAdmin(); });
+      function targetData(){
+        if(!adminSelected) return null;
+        var s = loadStore(), parts = adminSelected.split(":"), kind = parts[0], key = parts.slice(1).join(":");
+        if(kind === "local" && s.users[key]) return {s:s, kind:kind, key:key, d:s.users[key].data};
+        if(kind === "wallet" && s.wallets[key]) return {s:s, kind:kind, key:key, d:s.wallets[key]};
+        return null;
+      }
+      function saveTarget(t){
+        if(t.kind === "local") t.s.users[t.key].data = t.d; else t.s.wallets[t.key] = t.d;
+        saveStore(t.s);
+        if(session && ((t.kind==="local" && session.type==="local" && session.id===t.key) || (t.kind==="wallet" && session.type==="wallet" && session.id===t.key))){ data = t.d; renderAcct(); renderVip(); }
+      }
+      document.getElementById("adminAdjBtn").addEventListener("click", function(){
+        var t = targetData(), ok = document.getElementById("adminOk");
+        if(!t){ ok.textContent = "Pick a saved player first."; return; }
+        var amt = Math.floor(Number(document.getElementById("adminAdjAmt").value) || 0);
+        if(!amt){ ok.textContent = "Enter a non-zero adjustment."; return; }
+        t.d.balance = Math.max(0, (t.d.balance || 0) + amt); saveTarget(t); renderAdmin();
+        ok.textContent = "Balance adjusted by " + (amt>0?"+":"") + fmt(amt) + " chips — new balance " + fmt(t.d.balance) + ".";
+      });
+      document.getElementById("adminResetBtn").addEventListener("click", function(){
+        var t = targetData(), ok = document.getElementById("adminOk");
+        if(!t){ ok.textContent = "Pick a saved player first."; return; }
+        t.d.vip = 0; t.d.history = []; t.d.bets = []; t.d.cashbackClaimed = 0; saveTarget(t); renderAdmin();
+        ok.textContent = "Stats reset — VIP points, game history and bet slip history cleared. Balance and vault were left untouched.";
+      });
+      document.getElementById("adminExportJson").addEventListener("click", function(){
+        download("lucky-riverboat-demo-ledger.json", JSON.stringify({exportedAt:new Date().toISOString(), scope:"On-device demo database (this browser only)", players:playerRows().map(function(r){ return {identity:r.label, type:r.kind, balance:r.d.balance, vault:r.d.vault, vipPoints:r.d.vip, bets:r.d.bets, history:r.d.history}; })}, null, 2), "application/json");
+      });
+      document.getElementById("adminExportCsv").addEventListener("click", function(){
+        var lines = ["player,type,when,game,entry,net_chips,wagered_chips,paid_out_chips"];
+        playerRows().forEach(function(r){ (r.d.history||[]).forEach(function(h){ lines.push([r.label, r.kind, new Date(h.t).toISOString(), h.kind, "\"" + String(h.text).replace(/"/g,"\"\"") + "\"", h.delta, h.wager||0, h.payout||0].join(",")); }); });
+        download("lucky-riverboat-demo-ledger.csv", lines.join("\n"), "text/csv");
+      });
+      document.getElementById("adminClearBtn").addEventListener("click", function(){
+        var btn = document.getElementById("adminClearBtn"), ok = document.getElementById("adminOk");
+        if(!clearArmed){ clearArmed = true; btn.textContent = "Really clear everything? Click again to confirm"; window.setTimeout(function(){ clearArmed=false; btn.textContent="Clear the whole demo database"; }, 5000); return; }
+        clearArmed = false; btn.textContent = "Clear the whole demo database";
+        try { localStorage.removeItem("tlr_accounts_v1"); localStorage.removeItem("tlr_session_v1"); localStorage.removeItem("tlr_dao_v1"); } catch(e){}
+        adminSelected = ""; signOut(); renderAdmin();
+        ok.textContent = "Demo database cleared — every local account, wallet record and ledger entry on this device is gone. You are browsing as Guest.";
+      });
+      /* ---------- VIP + DAO ---------- */
+      var DAO_KEY = "tlr_dao_v1";
+      var PROPOSALS = [
+        {id:"next-game", title:"Next game to add to the floor", desc:"Three tables are built and waiting backstage. Platinum key holders pick which one deals first.", ends:"2026-12-18T18:00:00-06:00", options:["Baccarat — punto banco in the salon","Beached — our crash original","Paddle Drop — plinko off the paddlewheel"], seed:[46,31,22]},
+        {id:"next-act", title:"Next concert-hall act in the Siren's Gallows", desc:"The band stage books one new resident act for the night run. Platinum key holders choose the sound of the boat.", ends:"2026-12-20T18:00:00-06:00", options:["River Blues Revue","Burlesque Brass Band","Delta Jazz Quartet"], seed:[38,35,17]},
+        {id:"buyback", title:"Treasury buyback cadence for TLR", desc:"The Treasury's published split sends 10% to buyback & burn. Platinum key holders set how often it fires once the boat is licensed and earning.", ends:"2026-12-23T18:00:00-06:00", options:["Weekly buyback & burn","Monthly buyback & burn","Quarterly buyback & burn"], seed:[52,28,11]}
+      ];
+      function loadDao(){ try { var d = JSON.parse(localStorage.getItem(DAO_KEY)); if(d && d.tallies) return d; } catch(e){} return {tallies:{}, votes:{}}; }
+      function saveDao(d){ try { localStorage.setItem(DAO_KEY, JSON.stringify(d)); } catch(e){} }
+      function daoTallies(d, p){ if(!d.tallies[p.id]) d.tallies[p.id] = p.seed.slice(); return d.tallies[p.id]; }
+      function timeLeft(iso){ var ms = new Date(iso).getTime() - Date.now(); if(ms <= 0) return "Voting closed"; var days = Math.floor(ms/86400000), hrs = Math.floor(ms%86400000/3600000); return days > 0 ? days + "d " + hrs + "h left" : hrs + "h left"; }
+      var PERKS = {"Dockhand":["Full casino & sportsbook access in demo chips","Captain's Bonus every 20 hours"], "Deckhand":["Everything in Dockhand","2% cashback on net game losses"], "River Rat":["Everything in Deckhand","5% cashback on net game losses","Priority event seating"], "High Roller":["Everything in River Rat","8% cashback on net game losses","Raised demo table standing"], "Captain's Table":["Everything in High Roller","12% cashback on net game losses","Platinum Quarters standing — DAO voting on the boat's future"]};
+      var RATES = {"Dockhand":0,"Deckhand":0.02,"River Rat":0.05,"High Roller":0.08,"Captain's Table":0.12};
+      function cashbackDue(d, tierName){
+        var net = 0; (d.history||[]).forEach(function(h){ if(["Captain's 21","One-Armed Bandits","Sportsbook"].indexOf(h.kind)>=0) net += h.delta; });
+        if(net >= 0) return 0;
+        return Math.max(0, Math.floor(-net * (RATES[tierName]||0)) - (d.cashbackClaimed||0));
+      }
+      window.openVip = function(){ vipModal.classList.add("open"); renderVipPanel(); };
+      function closeVip(){ vipModal.classList.remove("open"); }
+      document.getElementById("vipClose").addEventListener("click", closeVip);
+      vipModal.addEventListener("click", function(e){ if(e.target === vipModal) closeVip(); });
+      function renderVipPanel(){
+        var el = document.getElementById("vipContent");
+        if(!session || session.type === "guest"){
+          el.innerHTML = "<p style=\"color:var(--dim)\">The VIP Club is for signed-in players — your tier, cashback and DAO standing all tie to your identity.</p><button class=\"btn gold\" id=\"vipSignInBtn\" style=\"width:100%\">Sign in first</button><p class=\"note\" style=\"margin-top:10px\">Base wallet is the primary sign-in; a device-local username &amp; password account works too.</p>";
+          document.getElementById("vipSignInBtn").addEventListener("click", function(){ closeVip(); openAuth(); });
+          return;
+        }
+        var t = tierFor(data.vip || 0), plat = isPlatinum(data), due = cashbackDue(data, t.cur[1]);
+        var pct = t.next ? Math.min(100, ((data.vip||0) - t.cur[0]) / (t.next[0] - t.cur[0]) * 100) : 100;
+        var who = session.type === "wallet" ? shortAddr(session.id) + " (Base wallet)" : session.label + " (local account)";
+        var html = "<div class=\"kv\"><span>Signed in as</span><b>" + esc(who) + "</b></div>" +
+          "<div class=\"kv\"><span>Current tier</span><b style=\"color:" + (plat ? "#7de8e0" : "var(--accent)") + "\">" + (plat ? "Platinum Quarters · " : "") + esc(t.cur[1]) + "</b></div>" +
+          "<div class=\"kv\"><span>VIP points</span><b>" + fmt(data.vip||0) + "</b></div>" +
+          "<div class=\"meter\" style=\"margin-top:10px\"><i style=\"width:" + pct + "%\"></i></div>" +
+          "<p class=\"note\" style=\"margin-top:8px\">" + (t.next ? fmt(t.next[0] - (data.vip||0)) + " points to " + esc(t.next[1]) + ". Points come from demo wagers on the floor and sportsbook." : "Top of the river — you hold the highest tier aboard.") + "</p>" +
+          "<h4 class=\"font-show\" style=\"margin:16px 0 4px;font-size:18px\">Your tier perks</h4><ul class=\"checklist\">" + (PERKS[t.cur[1]]||[]).map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" +
+          "<h4 class=\"font-show\" style=\"margin:18px 0 4px;font-size:18px\">Cashback</h4>" +
+          "<p style=\"color:var(--dim);font-size:14.5px;margin:0\">Claimable now: <b style=\"color:var(--text)\">" + fmt(due) + " chips</b> — " + Math.round((RATES[t.cur[1]]||0)*100) + "% back on your net game losses at the " + esc(t.cur[1]) + " rate, minus cashback already claimed.</p>" +
+          "<button class=\"btn gold\" id=\"vipCashBtn\" style=\"margin-top:10px\"" + (due>0?"":" disabled") + ">Claim cashback</button> <span class=\"note\" id=\"vipCashMsg\"></span>" +
+          "<h4 class=\"font-show\" style=\"margin:22px 0 4px;font-size:19px\">🗳️ DAO Voting — Platinum Quarters</h4>" +
+          "<p style=\"color:var(--dim);font-size:14.5px;margin:0\">The Community DAO slice is 5% of the Treasury's published profit split. Governance votes are cast by the highest tier only — <b style=\"color:#7de8e0\">Platinum Quarters key holders (Rooms 334–444)</b>, which on this demo floor means reaching the Captain's Table tier at 12,000 VIP points. One vote per proposal; you can change your vote until voting closes. Tallies save on this device and update instantly.</p>";
+        if(!plat) html += "<div class=\"locknote\">🔒 <b>Platinum key holders vote.</b> You are at " + fmt(data.vip||0) + " VIP points — " + fmt(12000 - (data.vip||0)) + " points short of Platinum Quarters / Captain's Table standing. You can watch every proposal and tally below; the vote buttons unlock at the top tier. (Admins can adjust a balance, but points are only earned by playing.)</div>";
+        var dao = loadDao(), myKey = session.type + ":" + session.id, myVotes = dao.votes[myKey] || {};
+        PROPOSALS.forEach(function(p){
+          var tallies = daoTallies(dao, p), total = tallies.reduce(function(a,b){ return a+b; }, 0);
+          html += "<div class=\"dao-card\"><h4>" + esc(p.title) + "</h4><p style=\"color:var(--dim);font-size:13.5px;margin:0\">" + esc(p.desc) + "</p><p class=\"note\" style=\"margin:6px 0 0\">" + total + " votes · " + timeLeft(p.ends) + " · Ends " + new Date(p.ends).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) + "</p>";
+          p.options.forEach(function(opt, i){
+            var share = total > 0 ? Math.round(tallies[i]/total*100) : 0, mine = myVotes[p.id] === i;
+            html += "<button type=\"button\" class=\"btn vote-opt" + (mine?" voted":"") + "\" data-dao=\"" + p.id + "\" data-opt=\"" + i + "\"" + (plat?"":" disabled") + "><span style=\"flex:1;min-width:120px\">" + esc(opt) + (mine?" ✓ your vote":"") + "</span><span class=\"vbar\"><i style=\"width:" + share + "%\"></i></span><b>" + tallies[i] + " · " + share + "%</b></button>";
+          });
+          html += "</div>";
+        });
+        el.innerHTML = html;
+        var cb = document.getElementById("vipCashBtn");
+        if(cb) cb.addEventListener("click", function(){
+          var amt = cashbackDue(data, tierFor(data.vip||0).cur[1]); if(amt <= 0) return;
+          data.cashbackClaimed = (data.cashbackClaimed||0) + amt; credit(amt);
+          logHistory("Cashback", "VIP cashback claimed at " + tierFor(data.vip||0).cur[1], amt);
+          renderVipPanel();
+        });
+        Array.prototype.forEach.call(el.querySelectorAll("[data-dao]"), function(b){
+          b.addEventListener("click", function(){
+            if(!isPlatinum(data)) return;
+            var dao2 = loadDao(), pid = b.getAttribute("data-dao"), opt = Number(b.getAttribute("data-opt"));
+            var p = PROPOSALS.filter(function(x){ return x.id===pid; })[0]; if(!p || new Date(p.ends).getTime() <= Date.now()) return;
+            var tallies2 = daoTallies(dao2, p), key2 = session.type + ":" + session.id;
+            if(!dao2.votes[key2]) dao2.votes[key2] = {};
+            var prev = dao2.votes[key2][pid];
+            if(prev === opt) return;
+            if(prev !== undefined && tallies2[prev] > 0) tallies2[prev]--;
+            tallies2[opt]++; dao2.votes[key2][pid] = opt; saveDao(dao2); renderVipPanel();
+          });
+        });
+      }
     })();
     </script>
   </body>
