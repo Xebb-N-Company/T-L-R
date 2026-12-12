@@ -226,7 +226,7 @@
       .btn.small{min-height:36px;padding:5px 12px;font-size:13px}
       .btn.big{min-height:48px;padding:11px 22px;font-size:16px;border-radius:8px;font-family:"Cinzel",Georgia,serif;font-weight:400;letter-spacing:.02em}
       .btn:disabled{opacity:.45;cursor:not-allowed}
-      .btn.kick{background:#53fc18;color:#000;border-color:#53fc18;font-family:"Cinzel",Georgia,serif;font-weight:400}
+      .btn.kick{background:#0369a1;color:#fff;border-color:#0369a1;font-family:"Cinzel",Georgia,serif;font-weight:400}
       /* ---------- layout & sections ---------- */
       .wrap{max-width:1180px;margin:0 auto;padding:0 16px;width:100%}
       main{flex:1}
@@ -871,7 +871,7 @@
       .px-big{font-family:"Cinzel",Georgia,serif;font-size:clamp(28px,4.5vw,38px);line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
       .px-dir{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:14.5px;font-variant-numeric:tabular-nums;
         border:1px solid var(--border);border-radius:999px;padding:3px 11px}
-      .px-dir.up{color:var(--win);border-color:rgba(74,222,128,.5)} .px-dir.down{color:var(--lose);border-color:rgba(248,113,113,.5)} .px-dir.flat{color:var(--dim)}
+      .px-dir.up{color:var(--win);border-color:rgba(74,222,128,.5)} .px-dir.down{color:var(--lose);border-color:rgba(220,38,38,.5)} .px-dir.flat{color:var(--dim)}
       .px-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
       @media (max-width:640px){.px-stats{grid-template-columns:repeat(2,1fr)}}
       .px-stat{background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:11px 13px}
@@ -1431,7 +1431,7 @@
       .statbox,.tw-bal,.px-stat,.em-col,.util,.dao-card{
         background:rgba(11,13,20,.45);border:1px solid #334155;border-radius:10px;box-shadow:none}
       .em-col.bad{border-color:rgba(220,38,38,.5)} .em-col.good{border-color:rgba(234,179,8,.5)}
-      .em-col.bad .em-tag{color:#f87171}
+      .em-col.bad .em-tag{color:#dc2626}
       .em-col.bad .em-bar i{background:linear-gradient(90deg,#7f1d1d,#dc2626)}
       .em-col.good .em-bar i{background:linear-gradient(90deg,#ca8a04,#eab308)}
       .chapter p{color:#a8b3c5}
@@ -1583,7 +1583,7 @@
       .btn.quiet:hover{border-color:#2ee66b;background:#122016;color:#eaf4e6}
       .btn.teal{background:transparent;border-color:#5b8cff;color:#8fb0ff}
       .btn.teal:hover{border-color:#8fb0ff;color:#8fb0ff}
-      .btn.kick{background:#5b8cff;color:#ffffff;border-color:#8fb0ff;font-family:"Bangers","Arial Black",sans-serif;font-weight:400}
+      .btn.kick{background:#0369a1;color:#ffffff;border-color:#164e63;font-family:"Bangers","Arial Black",sans-serif;font-weight:400}
       .searchbox input{background:#122016;border:2px solid rgba(234,244,230,.45);border-radius:999px;color:#eaf4e6}
       .searchbox input:focus{border-color:#2ee66b;box-shadow:0 0 0 3px rgba(46,230,107,.25)}
       .acct .pill{background:#0a130d;border:3px solid #eaf4e6;box-shadow:3px 3px 0 rgba(0,0,0,.65)}
@@ -1652,6 +1652,30 @@
          is retired.) Desktop keeps the coin emblem beside the amount. */
       @media (max-width:1023px){
         .acct .pill{flex-direction:row;height:30px;min-height:30px;padding:2px 12px;gap:0}
+        .acct .pill .pill-cap{display:none}
+        .acct .pill img,.acct .pill .dot,.acct .pill .pill-who,.acct .pill .pill-unit{display:none}
+        .acct .pill .pill-bal{display:block;width:100%;text-align:center;line-height:1}
+      }
+
+      /* ================================================================
+         PASS 17 — PERPLEXITY-TARGET DRIFT FIXES (Dec 12 polish pass)
+         Presentation only, final word where it conflicts with earlier
+         passes. Panel radii settle at 12px. The sidebar brand wraps
+         inside its own flex column so the full name always shows and
+         can never run under the « collapse toggle, which stays pinned
+         and usable. On phones the balance pill is reaffirmed as one
+         centred number line at the neighbouring buttons' 30px height
+         — no coin icon, no caption line (Pass 12's stacked caption
+         stays retired at every width). The Helm's roulette wheel
+         (.rl-stage / .rl-wheel / .rl-ball) is not touched.
+         ================================================================ */
+      .hero-panel,.page-scene,.enter,.world-banner,.sheet{border-radius:12px}
+      .side-head .name{flex:1 1 auto;min-width:0}
+      .side-head .name b,.side-head .name small{white-space:normal}
+      .side-head .side-toggle{flex:none}
+      @media (max-width:1023px){
+        .acct .pill{flex-direction:row;height:30px;min-height:30px;padding:2px 12px;gap:0;
+          align-items:center;justify-content:center}
         .acct .pill .pill-cap{display:none}
         .acct .pill img,.acct .pill .dot,.acct .pill .pill-who,.acct .pill .pill-unit{display:none}
         .acct .pill .pill-bal{display:block;width:100%;text-align:center;line-height:1}
@@ -5394,7 +5418,7 @@
         var cw = Math.max(5, (86400 / (t1 - t0)) * pw);
         candles.forEach(function(c, ix){
           var x = X(c[0] + 43200), up = c[4] >= c[1];
-          var col = c[4] === c[1] ? "#eab308" : up ? "#4ade80" : "#f87171";
+          var col = c[4] === c[1] ? "#eab308" : up ? "#4ade80" : "#dc2626";
           var yH = Y(c[2]), yL = Y(c[3]), yO = Y(c[1]), yC = Y(c[4]);
           var top = Math.min(yO, yC), hgt = Math.max(1.6, Math.abs(yC - yO));
           s += '<g data-candle="' + ix + '" tabindex="0" role="button" aria-label="' + fmtDay(c[0]) + " candle, close " + fmtTiny(c[4]) + '" style="cursor:pointer;outline:none">';
