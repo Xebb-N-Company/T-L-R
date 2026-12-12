@@ -1248,7 +1248,7 @@
         box-shadow:0 0 0 1px rgba(253,224,71,.35), 0 0 0 6px #2a1a0c, 0 0 0 7px rgba(234,179,8,.25), 0 20px 38px rgba(0,0,0,.5)}
       .deckcard .dbody{padding:14px 4px 2px}
       @media (hover:hover){.deckcard:hover{transform:translateY(-5px);box-shadow:none;border-color:transparent}}
-      .tier{background:transparent;background-image:none;border:none!important;border-radius:0;box-shadow:none;overflow:visible;padding:0}
+      .tier{background:transparent;background-image:none;border-radius:0;box-shadow:none;overflow:visible;padding:0}
       .tier img{height:232px;border-radius:14px;
         box-shadow:0 0 0 1px rgba(253,224,71,.3), 0 0 0 6px #2a1a0c, 0 0 0 7px rgba(234,179,8,.22), 0 22px 42px rgba(0,0,0,.5)}
       .tier .body{padding:20px 6px 0}
@@ -1324,148 +1324,59 @@
          #4ade80 for live/positive; red #dc2626 sparingly. No brown
          wood paneling, no painted-storybook framing. The Helm's
          roulette wheel itself is untouched by this pass.
+         Pass 24 addendum (Dec 12 polish sprint): every rule in this
+         block that the Pass 22/23 cascade overrides has been DELETED;
+         what remains below is load-bearing (verified by a cascade
+         winner diff against the pre-deletion sheet).
          ================================================================ */
-      :root{
-        --bg:#0b0d14; --surface:#1e293b; --surface2:#0f111a;
-        --text:#e9edf5; --dim:#94a3b8; --border:#334155;
-        --accent:#eab308; --on-accent:#1a1402;
-        --win:#4ade80; --lose:#dc2626; --curtain:#7f1d1d;
-        --radius:12px;
-        --shadow:0 16px 36px rgba(0,0,0,.45);
-      }
-      body{background-color:#0b0d14;
-        background-image:
-          radial-gradient(130% 90% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%),
-          radial-gradient(900px 420px at 50% -80px, rgba(3,105,161,.20), rgba(3,105,161,0) 62%),
-          radial-gradient(820px 420px at 92% 18%, rgba(8,51,68,.55), rgba(8,51,68,0) 62%),
-          radial-gradient(1000px 520px at 50% 110%, rgba(22,78,99,.28), rgba(22,78,99,0) 62%),
-          linear-gradient(180deg, #0f111a 0, #0b0d14 480px, #090b11 100%);
-        background-size:auto;background-repeat:no-repeat;background-attachment:fixed}
-      ::selection{background:rgba(234,179,8,.38)}
-      ::-webkit-scrollbar-track{background:#0f111a}
-      ::-webkit-scrollbar-thumb{background:#334155;border-color:#0f111a}
-      ::-webkit-scrollbar-thumb:hover{background:#ca8a04}
-      .gold-text{background:linear-gradient(180deg,#fef9c3 0%,#fde047 42%,#eab308 68%,#ca8a04 100%);
-        -webkit-background-clip:text;background-clip:text;color:transparent}
-      /* ---------- shell: flat charcoal + slate hairlines ---------- */
-      header.top{background:rgba(15,17,26,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-        border-bottom:1px solid #1e293b;box-shadow:0 1px 0 rgba(234,179,8,.14), 0 14px 30px rgba(0,0,0,.35)}
-      .sidebar{background:#0f111a;border-right:1px solid #1e293b;box-shadow:none}
-      .side-head img{box-shadow:0 0 0 2px rgba(234,179,8,.55)}
-      .side-head .name b{font-weight:700;letter-spacing:.04em}
-      .side-nav a.on,.side-nav a.active{background:rgba(234,179,8,.14);box-shadow:inset 0 0 0 1px rgba(234,179,8,.30)}
-      .side-switch .track{background:#0b0d14;border:1px solid #1e293b;border-radius:10px}
-      .demostrip{background:#0f111a;border-bottom:1px solid #1e293b;box-shadow:none;color:#c3cad6}
-      footer.site{background:#0f111a;border-top:1px solid #1e293b;box-shadow:none}
-      footer.site .fbrand img{box-shadow:0 0 0 2px rgba(234,179,8,.55)}
-      /* ---------- controls: slate placards, one gold primary ---------- */
-      .btn{background:#1e293b;border-color:#334155;border-radius:10px;box-shadow:none}
-      .btn:hover{border-color:rgba(234,179,8,.65)}
-      .btn.gold{background:linear-gradient(180deg,#fde047,#eab308 55%,#ca8a04);border-color:#eab308;
-        box-shadow:0 8px 22px rgba(234,179,8,.22)}
-      .btn.brass,.btn.brassline{background:#1e293b;border-color:rgba(234,179,8,.5);color:#fde047;backdrop-filter:none}
-      .btn.brass:hover,.btn.brassline:hover{border-color:#fde047;background:#25334d;filter:none}
-      .btn.quiet{background:rgba(11,13,20,.55);border:1px solid rgba(233,237,245,.35);color:#e9edf5;backdrop-filter:blur(3px)}
-      .btn.quiet:hover{border-color:rgba(253,224,71,.8);background:rgba(11,13,20,.75)}
-      .btn.teal{background:transparent;border-color:#0369a1;color:#8fb0ff}
-      .btn.teal:hover{border-color:#5b8cff}
-      .searchbox input{background:#0b0d14;border-color:#334155;border-radius:10px}
-      .acct .pill{background:#0b0d14;border-color:#334155;box-shadow:none}
-      button.pill-toggle:hover{border-color:rgba(234,179,8,.65)}
-      .tabs button{background:#1e293b;border-color:#334155}
-      .tabs button[aria-pressed="true"]{background:linear-gradient(180deg,#fde047,#eab308 60%,#ca8a04);border-color:#eab308}
-      .price{background:rgba(11,13,20,.5);border-color:#334155;border-radius:10px}
-      .price.sel small{color:#57500a}
+
+/* ---------- shell: flat charcoal + slate hairlines ---------- */
+
+/* ---------- controls: slate placards, one gold primary ---------- */
+
+.price.sel small{color:#57500a}
       /* ---------- scenes: photographic night backdrops, blue-black shade ---------- */
-      .hero-panel{border:1px solid #334155;border-radius:14px;margin-top:18px;box-shadow:0 24px 54px rgba(0,0,0,.5)}
-      .hero-scene{background:#05080f}
-      .page-scene{background:#05080f;border:1px solid #334155;border-radius:14px;min-height:380px;
-        box-shadow:0 24px 54px rgba(0,0,0,.48)}
-      .page-scene::before{display:none}
-      .scene-art img{filter:saturate(.78) contrast(1.04) brightness(.94)}
-      .scene-shade{background:
-        linear-gradient(90deg, rgba(4,7,13,.82) 0%, rgba(4,7,13,.55) 44%, rgba(4,7,13,.16) 72%, rgba(4,7,13,.34) 100%),
-        linear-gradient(0deg, rgba(4,7,13,.6) 0%, transparent 32%, transparent 76%, rgba(4,7,13,.42) 100%),
-        radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(2,4,8,.55) 100%)}
-      .scene-lamp{mix-blend-mode:screen;background:
-        radial-gradient(340px 240px at 66% 14%, rgba(234,179,8,.17), transparent 70%),
-        radial-gradient(420px 260px at 12% 96%, rgba(3,105,161,.20), transparent 70%)}
-      .page-scene .scene-lamp{background:
-        radial-gradient(360px 250px at 68% 8%, rgba(234,179,8,.18), transparent 70%),
-        radial-gradient(420px 260px at 10% 98%, rgba(3,105,161,.20), transparent 70%)}
-      .page-scene h2.title{font-style:normal;color:#f5f7fa}
-      .page-scene .kicker{color:#fde047}
-      .page-scene .ps-sub{color:#c3cad6}
-      .hero-left .aboard{color:#fde047}
-      .hero-stats div{border-left-color:rgba(253,224,71,.3)}
-      .hero-stats span{color:#aab4c4}
-      .mintfacts div{border-left-color:rgba(253,224,71,.3)}
-      .mintfacts span{color:#aab4c4}
-      /* ---------- hung notes + the cage: dark slate glass ---------- */
-      .chalkboard{background:linear-gradient(160deg,#141926,#0d1017 70%);border:1px solid #334155;border-radius:10px;
-        box-shadow:inset 0 0 22px rgba(0,0,0,.5), 0 12px 26px rgba(0,0,0,.4);transform:none}
-      .chalkboard .cb-head{font-style:normal;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:#fde047;text-shadow:none}
+
+.page-scene::before{display:none}
+
+/* ---------- hung notes + the cage: dark slate glass ---------- */
+      .chalkboard{transform:none}
+      .chalkboard .cb-head{font-style:normal;letter-spacing:.1em;text-transform:uppercase;font-size:12px;text-shadow:none}
       .chalkboard li{border-top-color:rgba(219,228,238,.14)}
-      .chalk-note{background:linear-gradient(160deg,#141926,#0d1017 70%);border:1px solid #334155;border-radius:10px;
-        box-shadow:inset 0 0 22px rgba(0,0,0,.5), 0 12px 26px rgba(0,0,0,.35);transform:none}
-      .chalk-note .cn-head{font-style:normal;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:#fde047;text-shadow:none}
-      .ledger-note{border:1px solid #334155;border-radius:10px;background:#141926}
-      .ledger-note .ln-head{font-style:normal;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:#fde047}
-      .mintcard{background:linear-gradient(180deg, rgba(30,41,59,.94), rgba(13,16,23,.97));
-        border:1px solid rgba(234,179,8,.45);border-radius:12px;
-        box-shadow:inset 0 1px 0 rgba(253,224,71,.12), 0 20px 44px rgba(0,0,0,.5)}
-      .mintcard .mintlive{color:#94a3b8}
-      .tlr-ticker.wire-down{background:#141926;border:1px dashed #475569;box-shadow:none}
-      .tlr-ticker.wire-down .tk-price{font-style:normal;color:#eef1f6}
+      .chalk-note{transform:none}
+      .chalk-note .cn-head{font-style:normal;letter-spacing:.08em;text-transform:uppercase;font-size:13px;text-shadow:none}
+      
+      .ledger-note .ln-head{font-style:normal;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+
+.tlr-ticker.wire-down .tk-price{font-style:normal;color:#eef1f6}
       /* ---------- panels: flat slate cards, clean edges ---------- */
-      .card,.plan,.edgemath,.sbcard,.chapter,details,.news,.tlr-ticker,.snapshot{
-        background:#1e293b;background-image:none;border:1px solid #334155;border-radius:var(--radius);
-        box-shadow:0 14px 30px rgba(0,0,0,.32)}
-      .plan,.news{background:radial-gradient(720px 300px at 88% -40px, rgba(3,105,161,.16), rgba(3,105,161,0) 60%),#1e293b;
-        border-color:#334155}
-      .news{border-color:rgba(234,179,8,.4)}
-      .plan .stepcard{background:rgba(11,13,20,.45);border-color:#334155;border-radius:10px}
-      .plan .stepcard.hot{border-color:rgba(234,179,8,.55)}
-      .statbox,.tw-bal,.px-stat,.em-col,.util,.dao-card{
-        background:rgba(11,13,20,.45);border:1px solid #334155;border-radius:10px;box-shadow:none}
-      .em-col.bad{border-color:rgba(220,38,38,.5)} .em-col.good{border-color:rgba(234,179,8,.5)}
+
+.em-col.bad{border-color:rgba(220,38,38,.5)} 
       .em-col.bad .em-tag{color:#dc2626}
       .em-col.bad .em-bar i{background:linear-gradient(90deg,#7f1d1d,#dc2626)}
-      .em-col.good .em-bar i{background:linear-gradient(90deg,#ca8a04,#eab308)}
+      
       .chapter p{color:#a8b3c5}
-      .sheet{background:linear-gradient(180deg,#232f45,#161c29);border:1px solid #334155;border-radius:14px;
-        box-shadow:0 30px 64px rgba(0,0,0,.6)}
-      .sheet input,.sheet select,.sheet textarea{background:rgba(11,13,20,.5)}
-      .tw-addr{background:rgba(11,13,20,.5)}
-      .px-chartwrap{background:rgba(11,13,20,.45)}
-      .snapshot{border-color:rgba(234,179,8,.45)}
-      .err{color:#fca5a5}
-      .tag-snap{border-color:rgba(234,179,8,.5);color:#fde047}
-      .tag-fixed{border-color:rgba(148,163,184,.4);color:#94a3b8}
-      .sbcard.live{border-color:rgba(220,38,38,.65)}
+
+.err{color:#fca5a5}
+
+.sbcard.live{border-color:rgba(220,38,38,.65)}
       .tw-live{border-color:rgba(74,222,128,.5)}
       figure.photo figcaption{background:#1e293b}
-      .clipwrap{border:1px solid #334155;border-radius:12px;box-shadow:0 18px 38px rgba(0,0,0,.4)}
+      
       .clipwrap .playbtn{background:rgba(5,8,13,.8);border-color:#eab308}
       /* ---------- legacy surface classes re-skinned ---------- */
-      .mahogany{background:linear-gradient(180deg,#1e293b,#141c2a 60%,#10151f)}
-      .felt{background:
-        radial-gradient(ellipse at 50% 32%, rgba(3,105,161,.18), transparent 62%),
-        radial-gradient(ellipse at center, #164e63 0%, #0c3547 55%, #083344 100%)}
-      .watermark-wheel::after{opacity:.06}
-      .curtains{background:repeating-linear-gradient(90deg,#7f1d1d 0 26px,#991b1b 26px 44px,#641313 44px 70px)}
-      .kicker{color:#c9a83c}
-      .kicker::after{background:linear-gradient(90deg, rgba(234,179,8,.6), rgba(234,179,8,0))}
-      /* ---------- tiles + decks + tiers: clean slate cards ---------- */
+
+.curtains{background:repeating-linear-gradient(90deg,#7f1d1d 0 26px,#991b1b 26px 44px,#641313 44px 70px)}
+
+/* ---------- tiles + decks + tiers: clean slate cards ---------- */
       .tilegrid{gap:14px}
-      .tile{background:var(--surface);border:1px solid #334155;border-radius:var(--radius);
-        box-shadow:0 12px 26px rgba(0,0,0,.3);overflow:hidden}
-      .tile .art{border-radius:0;box-shadow:none}
+      .tile{overflow:hidden}
+      .tile .art{box-shadow:none}
       .tile .art .svgart{border-radius:0}
       .tile .tbody{padding:12px 14px 14px}
       @media (hover:hover){
         .tile.game-card:hover .art{box-shadow:none}
-        .game-card:hover{box-shadow:0 16px 34px rgba(0,0,0,.45),0 0 0 1px rgba(234,179,8,.4)}
+        
       }
       .svgart{color:#e8c37a;background:
         radial-gradient(420px 190px at 50% -40px, rgba(255,176,84,.18), rgba(255,176,84,0) 62%),
@@ -1473,47 +1384,41 @@
         box-shadow:inset 0 0 34px rgba(0,0,0,.5)}
       .svgart::before{border-color:rgba(232,195,122,.32);box-shadow:inset 0 0 18px rgba(0,0,0,.28)}
       .svgart svg{filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
-      .deckcard{background:var(--surface);border:1px solid #334155;border-radius:var(--radius);
-        box-shadow:0 12px 26px rgba(0,0,0,.3);overflow:hidden}
-      .deckcard img{height:150px;border-radius:0;box-shadow:none}
+      .deckcard{overflow:hidden}
+      .deckcard img{height:150px;box-shadow:none}
       .deckcard .dbody{padding:12px 14px 14px}
-      @media (hover:hover){.deckcard:hover{border-color:rgba(234,179,8,.55);box-shadow:0 16px 34px rgba(0,0,0,.45)}}
-      .tier{background:var(--surface);border:1px solid #334155!important;border-radius:var(--radius);
-        box-shadow:0 12px 26px rgba(0,0,0,.3);overflow:hidden;padding:0}
-      .tier img{height:170px;border-radius:0;box-shadow:none}
+      @media (hover:hover){.deckcard:hover{box-shadow:0 16px 34px rgba(0,0,0,.45)}}
+      .tier{overflow:hidden;padding:0}
+      .tier img{height:170px;box-shadow:none}
       .tier .body{padding:16px}
       .tier .supplyline span{background:rgba(11,13,20,.4)}
-      .station{background:var(--surface);border:1px solid #334155;border-radius:12px;box-shadow:0 12px 26px rgba(0,0,0,.3)}
+      
       .station .art{border-radius:12px 12px 0 0}
       .station.feltst{color:#eef4f8}
       .station.feltst .ssub{color:#b9c8d8}
-      .enter{border:1px solid #334155;border-radius:14px;box-shadow:0 24px 54px rgba(0,0,0,.5)}
-      .world-banner{border:1px solid #334155;border-radius:14px;box-shadow:0 22px 48px rgba(0,0,0,.45)}
-      figure.photo{border:1px solid #334155;border-radius:12px;box-shadow:0 18px 38px rgba(0,0,0,.4)}
-      /* ---------- the tables: slate rooms, teal felt, no wood rail ----------
+
+/* ---------- the tables: slate rooms, teal felt, no wood rail ----------
          The Helm's .rl-stage / .rl-wheel / .rl-ball are NOT overridden. */
-      .feltpanel{border-radius:12px;padding:26px;border:1px solid #334155;
-        box-shadow:0 22px 46px rgba(0,0,0,.45), inset 0 0 60px rgba(0,0,0,.3)}
+      .feltpanel{padding:26px}
       .feltpanel .slot-art{margin:-26px -26px 20px}
       .feltpanel .slot-art img{height:190px}
-      .feltpanel h3{color:#fde047}
+      
       .feltpanel p.intro{color:#b9c8d8}
       .handlabel{color:#9fb4c8}
       .slot-hud{color:#b9c8d8}
       .slot-hud b{color:#fde047}
       .paychips span{color:#b9c8d8}
       .paychips span.hot{color:#fde047}
-      .reel{border-color:#eab308}
+      
       .reelwin{border-color:rgba(234,179,8,.45)}
       .music-btn{border-color:rgba(234,179,8,.55);color:#fde047}
       .pickcard{background:repeating-linear-gradient(90deg,#7f1d1d 0 14px,#991b1b 14px 24px,#641313 24px 38px)}
       @media (max-width:640px){
-        .feltpanel{padding:18px;border-radius:12px;box-shadow:0 18px 38px rgba(0,0,0,.45), inset 0 0 44px rgba(0,0,0,.3)}
+        .feltpanel{padding:18px}
         .feltpanel .slot-art{margin:-18px -18px 14px}
         .feltpanel .slot-art img{height:150px}
-        .hero-panel,.page-scene{border-radius:12px}
-        .page-scene{min-height:0}
-        .tier img{height:170px}
+
+.tier img{height:170px}
         .deckcard img{height:120px}
       }
 
@@ -1532,6 +1437,12 @@
          order follows the app: Lobby/games, Sportsbook, Suites,
          Treasury, VIP/Rewards, About. The Helm's .rl-stage / .rl-wheel
          / .rl-ball are NOT touched by this pass.
+         Pass 24 addendum (Dec 12 polish sprint): the dead rules of
+         this block — and the whole of Passes 20 and 21 — have been
+         DELETED, not overridden; the survivors below (the :root
+         variables, the body serif, the pill's phone block, a handful
+         of colours and sizes nothing later re-declares) still carry
+         the cascade and stay.
          ================================================================ */
       :root{
         --bg:#0a130d; --surface:#122016; --surface2:#0a130d;
@@ -1540,89 +1451,48 @@
         --win:#2ee66b; --lose:#dc2626; --curtain:#7f1d1d;
         --radius:14px;
       }
-      body{background-color:#0a130d;font-family:"Newsreader",Georgia,serif}
-      ::selection{background:rgba(46,230,107,.35)}
-      ::-webkit-scrollbar-track{background:#0a130d}
-      ::-webkit-scrollbar-thumb{background:#22402c;border-color:#0a130d}
-      ::-webkit-scrollbar-thumb:hover{background:#2ee66b}
-      .kicker,.room-kicker,.side-nav p.glabel,.cb-head,.cn-head,.ln-head,.steplabel,.mintlive,.tk-sym{font-family:"IBM Plex Mono",ui-monospace,monospace}
-      .gold-text{background:none;-webkit-background-clip:initial;background-clip:initial;color:#e0aa3e;-webkit-text-fill-color:#e0aa3e}
-      /* ---------- shell: flat ink ground, hard ink rules ---------- */
-      header.top{background:#0a130d;border-bottom:3px solid #eaf4e6;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-      .sidebar{background:#0a130d;border-right:3px solid #eaf4e6;box-shadow:none}
-      .side-head img{box-shadow:0 0 0 3px #eaf4e6}
-      .side-head .name b{font-size:17px;letter-spacing:.03em;white-space:normal;line-height:1.05}
-      .side-head .name small{letter-spacing:.1em;color:#a9bda9}
-      .side-nav a.on,.side-nav a.active{background:rgba(46,230,107,.18);box-shadow:inset 0 0 0 2px rgba(46,230,107,.5)}
-      .side-switch .track{background:#122016;border:2px solid rgba(234,244,230,.4);border-radius:999px}
-      .side-switch .track a.on{background:#2ee66b;color:#06130a}
-      nav.chips a.on{background:#2ee66b;color:#06130a}
-      .demostrip{background:#122016;border-bottom:2px solid rgba(234,244,230,.35);box-shadow:none;color:#cfe0cc}
-      .demostrip b{color:#2ee66b}
-      footer.site{background:#0a130d;border-top:3px solid #eaf4e6;box-shadow:none}
-      footer.site .fbrand img{box-shadow:0 0 0 3px #eaf4e6}
-      /* ---------- buttons: comic pills, hard offset shadows ---------- */
-      .btn{background:#122016;border:3px solid #eaf4e6;color:#eaf4e6;border-radius:999px;letter-spacing:.03em}
-      .btn:hover{border-color:#2ee66b;color:#eaf4e6}
-      .btn.gold{background:#2ee66b;border-color:#eaf4e6;color:#06130a}
-      .btn.gold:hover{filter:brightness(1.06);color:#06130a}
-      .btn.brass,.btn.brassline{background:#122016;border:3px solid #e0aa3e;color:#e0aa3e;backdrop-filter:none}
-      .btn.brass:hover,.btn.brassline:hover{border-color:#e0aa3e;background:#1a2f1f;color:#e0aa3e;filter:none}
-      .btn.quiet{background:#122016;border:3px solid rgba(234,244,230,.6);color:#eaf4e6;backdrop-filter:none}
-      .btn.quiet:hover{border-color:#2ee66b;background:#122016;color:#eaf4e6}
-      .btn.teal{background:transparent;border-color:#5b8cff;color:#8fb0ff}
-      .btn.teal:hover{border-color:#8fb0ff;color:#8fb0ff}
-      .btn.kick{background:#0369a1;color:#ffffff;border-color:#164e63}
-      .searchbox input{background:#122016;border:2px solid rgba(234,244,230,.45);border-radius:999px;color:#eaf4e6}
-      .searchbox input:focus{border-color:#2ee66b;box-shadow:0 0 0 3px rgba(46,230,107,.25)}
-      .acct .pill{background:#0a130d;border:3px solid #eaf4e6}
-      button.pill-toggle:hover{border-color:#2ee66b}
-      .tabs button{background:#122016;border:2px solid rgba(234,244,230,.45)}
-      .tabs button[aria-pressed="true"]{background:#2ee66b;border-color:#eaf4e6;color:#06130a}
-      .price{background:#0a130d;border-color:rgba(234,244,230,.35);border-radius:12px}
-      /* ---------- panels: panel-green comic sheets ---------- */
-      .card,.plan,.edgemath,.news,.tlr-ticker,.snapshot,.sbcard,.chapter,details,.stepcard,.mintcard,.sheet,.tile,.deckcard,.tier,.station,.chalkboard,.chalk-note,.ledger-note,.enter,.world-banner,figure.photo,.clipwrap,.tlr-ticker.wire-down{
-        background:#122016;background-image:none;border:3px solid #eaf4e6;border-radius:14px}
-      .plan .stepcard{background:#0a130d;border:2px solid rgba(234,244,230,.35);border-radius:12px;box-shadow:none}
-      .plan .stepcard.hot{border-color:#e0aa3e}
-      .statbox,.tw-bal,.px-stat,.em-col,.util,.dao-card{
-        background:#0a130d;border:2px solid rgba(234,244,230,.35);border-radius:12px;box-shadow:none}
-      .sheet input,.sheet select,.sheet textarea{background:#0a130d}
+      body{font-family:"Newsreader",Georgia,serif}
+
+/* ---------- shell: flat ink ground, hard ink rules ---------- */
+
+.side-head .name small{letter-spacing:.1em;color:#a9bda9}
+
+.demostrip b{color:#2ee66b}
+
+/* ---------- buttons: comic pills, hard offset shadows ---------- */
+
+.btn.quiet{backdrop-filter:none}
+
+/* ---------- panels: panel-green comic sheets ---------- */
+      .stepcard{background:#122016;background-image:none;border:3px solid #eaf4e6;border-radius:14px}
+
+.sheet input,.sheet select,.sheet textarea{background:#0a130d}
       .tw-addr,.px-chartwrap{background:#0a130d}
-      .chalkboard .cb-head,.chalk-note .cn-head,.ledger-note .ln-head{color:#e0aa3e}
+      
       .mintcard .mintlive{color:#a9bda9}
-      .mahogany{background:#122016}
+      
       .felt{background:radial-gradient(ellipse at center,#175732 0%,#0d3520 55%,#071a0f 100%)}
       .watermark-wheel::after{opacity:.05}
       .tile .art,.deckcard img,.tier img{border-radius:0}
-      .feltpanel{border:3px solid #eaf4e6;border-radius:14px}
-      .feltpanel h3{color:#e0aa3e}
-      /* ---------- scenes + the comic hero ---------- */
-      .hero-panel{border:4px solid #eaf4e6;border-radius:18px;background-color:#122016}
-      .page-scene{border:4px solid #eaf4e6;border-radius:14px}
-      .hero-scene{background:#122016}
-      .hero-scene .scene-art,.hero-scene .scene-shade,.hero-scene .scene-smoke,.hero-scene .scene-lamp{display:none}
-      .hero-left .aboard{font-family:"IBM Plex Mono",monospace;color:#2ee66b}
-      .hero-left h1{font-size:clamp(46px,6.2vw,72px);line-height:.98}
-      .hero-name-a{color:#eaf4e6;text-shadow:.045em .045em 0 #2ee66b}
-      .hero-left .lede{color:#cfe0cc;text-shadow:none}
+
+/* ---------- scenes + the comic hero ---------- */
+
+.hero-left .lede{color:#cfe0cc;text-shadow:none}
       .hero-left .lede strong{color:#ffffff}
-      .hero-stats{background:#0a130d;border:3px solid #eaf4e6;border-radius:14px;padding:10px 12px}
-      .hero-stats b{color:#e0aa3e;text-shadow:none;font-size:21px}
-      .hero-stats span{color:#a9bda9}
+
+.hero-stats span{color:#a9bda9}
       .hero-stats div{border-left-color:rgba(234,244,230,.3)}
       .mintfacts div{border-left-color:rgba(234,244,230,.3)}
       .mintfacts span{color:#a9bda9}
       /* ---------- Captain Xebb: framed portrait, tilted bubble ---------- */
-      .hero-right{align-items:center;justify-content:center}
+      
       .hero-mintrow{position:relative;z-index:2;padding:2px 28px 28px}
       .hero-mintrow .mintcard{max-width:660px}
       @media (max-width:920px){
-        .hero-right{padding-top:26px}
+        
         .hero-mintrow{padding:2px 18px 22px}
       }
-      @media (prefers-reduced-motion: reduce){.btn:active{transform:none}}
-      /* ---------- phones: balance pill = one centred number ----------
+            /* ---------- phones: balance pill = one centred number ----------
          No coin icon, no unit word, no caption line; the pill matches
          its neighbouring buttons at 30px. (Pass 12's stacked caption
          is retired.) Desktop keeps the coin emblem beside the amount. */
@@ -1695,79 +1565,6 @@
       .chalkboard .cb-head,.chalk-note .cn-head,.ledger-note .ln-head{color:#2ee66b}
       .feltpanel h3{color:#eaf4e6}
       .hero-stats b{color:#2ee66b}
-
-      /* ================================================================
-         PASS 20 — FLAT INK SCENES + LEGACY LEAK SWEEP (Dec 12 polish)
-         Final word where it conflicts with earlier passes. The page-
-         scene openers drop Pass 14's blue-black photographic shade,
-         the saturate/contrast photo filter and the blurred lamp
-         glows: flat comic ink washes with a halftone dot layer do
-         that work now, and the scene art renders unfiltered. Gold is
-         finished demoting — body links, per-tile pay lines, station
-         CTAs and page-scene kickers read in River Ledger green; gold
-         stays only on the H1 'Riverboat' wordmark, the mint figures
-         and named small accents. The footer's nameplate takes the
-         comic display face. The Helm's roulette wheel
-         (.rl-stage / .rl-wheel / .rl-ball) is not touched.
-         ================================================================ */
-      .scene-art img{filter:none}
-      .page-scene .kicker{color:#2ee66b;text-shadow:none}
-      .page-scene .ps-sub{text-shadow:none}
-      .tile .tpays{color:#2ee66b}
-      .station .sgo{color:#2ee66b}
-      @media (hover:hover){.deckcard:hover{border-color:#2ee66b}}
-
-      /* ================================================================
-         PASS 21 — RIVER LEDGER FINISH (Dec 12 polish sprint)
-         Final word where it conflicts with earlier passes. The last
-         Cinzel leaks (.btn.big, tile/station names, game h4s) take
-         Bangers, and every kicker outside the page scenes reads River
-         Ledger green — the legacy gold-olive #c9a83c is retired. The
-         remaining panels and game pieces come up to full comic
-         geometry: 3px ink borders, 14–20px radii, hard 7px offset
-         shadows on buttons, reels and cards. Gold is confined to its
-         allow-list — the H1 'Riverboat' wordmark, the mint price
-         figures and Gold-tier content itself — so the brass CTAs
-         become the comic primary (green fill, dark text) and the
-         checklist ticks, the edge-math 'good' column and deck prices
-         read green. The page openers are flat comic panels now: flat
-         #122016, halftone dots, title and intro set in the panel, no
-         painted photo art. The Helm's roulette wheel (.rl-stage /
-         .rl-wheel / .rl-ball), the canonical Xebb portrait frame and
-         the balance pill are not touched.
-         ================================================================ */
-      .kicker{color:#2ee66b}
-      .kicker::after{background:linear-gradient(90deg, rgba(46,230,107,.65), rgba(46,230,107,0))}
-      /* ---------- geometry: full comic borders, radii, shadows ---------- */
-      .reel{border:3px solid #0a130d;border-radius:14px}
-      .pcard{border:3px solid #0a130d;border-radius:14px}
-      .plan .stepcard{border:3px solid #eaf4e6;border-radius:16px}
-      .plan .stepcard.hot{border-color:#2ee66b}
-      .statbox,.tw-bal,.px-stat,.em-col,.util{border:3px solid #eaf4e6;border-radius:16px}
-      .searchbox input{border:3px solid #eaf4e6}
-      .tabs button{border:3px solid #eaf4e6;border-radius:16px}
-      .side-toggle{border:3px solid #eaf4e6;border-radius:14px;color:#eaf4e6}
-      .checklist li::before{color:#2ee66b}
-      .em-col.good{border-color:#2ee66b}
-      .em-col.good .em-tag{color:#2ee66b}
-      .em-col.good .em-bar i{background:linear-gradient(90deg,#1d9e4b,#2ee66b)}
-      .deckcard .dmeta b{color:#2ee66b}
-      /* ---------- flat comic openers: no painted photo art ---------- */
-      .page-scene{background-color:#122016;
-        border:3px solid #eaf4e6;border-radius:18px;
-        min-height:0;margin:0 0 26px;display:block}
-      .page-scene .ps-in{padding:34px 30px 30px;max-width:720px}
-      .page-scene .ps-sub{color:#cfe0cc}
-      .world-banner{background-color:#122016;
-        border:3px solid #eaf4e6;border-radius:18px}
-      .world-banner .cap{position:static;padding:26px 28px}
-      .world-banner .cap p.k{color:#2ee66b}
-      .world-banner .cap p{color:#cfe0cc}
-      .clipwrap .playbtn{display:flex;align-items:center;justify-content:center}
-      @media (max-width:640px){
-        .page-scene .ps-in{padding:24px 18px 22px}
-        .world-banner .cap{padding:20px 18px}
-      }
 
       /* ================================================================
          PASS 22 — DEAD LETTER CLUB: ONE PAINTED BOAT (Dec 12 overhaul)
@@ -2139,6 +1936,26 @@
         .xebb-floor-shadow{bottom:3px}
         .hero-right{padding-top:4px}
       }
+
+      /* ================================================================
+         PASS 24 — CHIP-ROW SCROLL CUE (Dec 12 polish sprint)
+         On phones the page-tab row is wider than the viewport (420px of
+         chips at 390px) and the last tab sat past the edge with no hint
+         the row moves. The header now wears a brass chevron in a soft
+         right-edge fade over the chip row — the row reads as scrollable
+         at a glance — and the row gains enough right padding for the
+         last tab to scroll fully clear of the fade. Page-level
+         horizontal overflow stays at zero; the Key Card chip leads the
+         row and is always in reach.
+         ================================================================ */
+      @media (max-width:1023px){
+        header.top::after{content:"›";position:absolute;right:0;bottom:0;z-index:6;
+          width:42px;height:32px;display:flex;align-items:center;justify-content:flex-end;
+          padding-right:5px;box-sizing:border-box;pointer-events:none;
+          font-size:19px;font-weight:700;line-height:1;color:#e8c37a;
+          background:linear-gradient(90deg, rgba(10,19,13,0) 0%, rgba(10,19,13,.88) 55%, rgba(10,19,13,.97) 100%)}
+        nav.chips{padding-right:38px}
+      }
     </style>
   </head>
   <body>
@@ -2387,7 +2204,7 @@
                   <li>Slow, gated withdrawals</li>
                 </ul>
               </div>
-              <div class="card" style="border-color:#2ee66b">
+              <div class="card">
                 <h3 class="font-show">The Lucky Riverboat</h3>
                 <ul class="checklist">
                   <li>0% house edge — 100% RTP design</li>
@@ -2588,7 +2405,7 @@
                   <div class="betrow">
                     <label for="bjBet" style="font-weight:700">Bet</label>
                     <input type="number" id="bjBet" min="5" step="5" value="25" />
-                    <button class="btn gold" id="bjDeal">Deal</button>
+                    <button class="btn brassline" id="bjDeal">Deal</button>
                     <button class="btn" id="bjHit" disabled>Hit</button>
                     <button class="btn" id="bjStand" disabled>Stand</button>
                   </div>
@@ -2613,7 +2430,7 @@
                   <div class="betrow">
                     <label for="slBet" style="font-weight:700">Bet</label>
                     <input type="number" id="slBet" min="5" step="5" value="10" />
-                    <button class="btn gold" id="slSpin">Spin</button>
+                    <button class="btn brassline" id="slSpin">Spin</button>
                   </div>
                   <div class="win-tally" id="slTally" aria-hidden="true"></div>
                   <p class="msg" id="slMsg">Pull the lever, sailor.</p>
@@ -2634,7 +2451,7 @@
                   <div class="betrow">
                     <label for="srBet" style="font-weight:700">Bet</label>
                     <input type="number" id="srBet" min="5" step="5" value="10" />
-                    <button class="btn gold" id="srSpin">Spin</button>
+                    <button class="btn brassline" id="srSpin">Spin</button>
                   </div>
                   <div class="win-tally" id="srTally" aria-hidden="true"></div>
                   <p class="msg" id="srMsg">The stage is lit — spin when ready.</p>
@@ -2642,7 +2459,7 @@
                     <span class="handlabel">The Encore — pick-a-prize</span>
                     <div class="pickgrid" id="srGrid"></div>
                     <div class="pickchoice" id="srChoice" hidden>
-                      <button type="button" class="btn gold" id="srBank">Bank the Encore</button>
+                      <button type="button" class="btn brassline" id="srBank">Bank the Encore</button>
                       <button type="button" class="btn" id="srGamble">Golden Curtain — boost or nothing</button>
                     </div>
                     <p class="note" id="srPickMsg" style="color:#b9c8d8;margin-top:8px"></p>
@@ -2664,7 +2481,7 @@
                   <div class="betrow">
                     <label for="bsBet" style="font-weight:700">Bet</label>
                     <input type="number" id="bsBet" min="5" step="5" value="10" />
-                    <button class="btn gold" id="bsSpin">Spin</button>
+                    <button class="btn brassline" id="bsSpin">Spin</button>
                   </div>
                   <div class="win-tally" id="bsTally" aria-hidden="true"></div>
                   <p class="msg" id="bsMsg">Cast when ready.</p>
@@ -2686,7 +2503,7 @@
                   <div class="betrow">
                     <label for="rlBet" style="font-weight:700">Bet</label>
                     <input type="number" id="rlBet" min="5" step="5" value="25" />
-                    <button class="btn gold" id="rlSpin">Spin the Helm</button>
+                    <button class="btn brassline" id="rlSpin">Spin the Helm</button>
                   </div>
                   <div class="tabs betopts" id="rlOpts" role="group" aria-label="Roulette bet" style="margin-top:2px">
                     <button type="button" data-bet="red" aria-pressed="true">Red · 2×</button>
@@ -2707,7 +2524,7 @@
                     <label for="knBet" style="font-weight:700">Bet</label>
                     <input type="number" id="knBet" min="5" step="5" value="25" />
                     <button class="btn" id="knQuick">Quick pick</button>
-                    <button class="btn gold" id="knDraw">Draw</button>
+                    <button class="btn brassline" id="knDraw">Draw</button>
                     <span class="note" id="knCount" style="color:#b9c8d8">0 / 5 picked</span>
                   </div>
                   <p class="msg" id="knMsg">Pick five numbers to play.</p>
@@ -2723,7 +2540,7 @@
                   <div class="betrow">
                     <label for="whBet" style="font-weight:700">Bet</label>
                     <input type="number" id="whBet" min="5" step="5" value="25" />
-                    <button class="btn gold" id="whSpin">Spin the Wheel</button>
+                    <button class="btn brassline" id="whSpin">Spin the Wheel</button>
                   </div>
                   <p class="msg" id="whMsg">Give her a spin.</p>
                 </div>
@@ -2735,7 +2552,7 @@
                   <div class="betrow">
                     <label for="dcBet" style="font-weight:700">Bet</label>
                     <input type="number" id="dcBet" min="5" step="5" value="25" />
-                    <button class="btn gold" id="dcRoll">Roll the Dice</button>
+                    <button class="btn brassline" id="dcRoll">Roll the Dice</button>
                   </div>
                   <div class="tabs betopts" id="dcOpts" role="group" aria-label="Dice call" style="margin-top:2px">
                     <button type="button" data-bet="over" aria-pressed="true">Over 7 · 2.4×</button>
@@ -2753,7 +2570,7 @@
                   <div class="betrow">
                     <label for="plBet" style="font-weight:700">Bet</label>
                     <input type="number" id="plBet" min="5" step="5" value="25" />
-                    <button class="btn gold" id="plDrop">Drop the Puck</button>
+                    <button class="btn brassline" id="plDrop">Drop the Puck</button>
                   </div>
                   <p class="msg" id="plMsg">Drop when ready.</p>
                 </div>
@@ -2866,6 +2683,7 @@
               <div class="scene-shade" aria-hidden="true"></div>
               <div class="scene-smoke" aria-hidden="true"><span class="wisp w1"></span><span class="wisp w2"></span><span class="wisp w3"></span></div>
               <div class="scene-lamp" aria-hidden="true"></div>
+              <img class="scene-xebb" data-dupof="bank-xebb-standing" alt="" aria-hidden="true" />
               <div class="ps-in">
                 <p class="kicker">The Collection · ERC-721 on Base</p>
                 <h2 class="title">The Collection — 444 Key-Card Suites</h2>
@@ -2884,7 +2702,7 @@
             </div>
             <div class="corridor-run">
             <div class="grid cols4" style="margin-top:6px">
-              <article class="card tier" style="border-color:rgba(205,127,50,.45)">
+              <article class="card tier">
                 <img data-dupof="bank-suite-bronze" alt="Bronze Deck cabin suite — cozy wood-paneled riverboat cabin with a bed, desk lamp and a brass porthole looking out on the moonlit river" />
                 <div class="body">
                   <h3 style="color:#a9bda9">Bronze Deck</h3>
@@ -2895,7 +2713,7 @@
                   <a class="btn" href="#/metaverse" data-route="casino" style="border-color:#a9bda9;color:#a9bda9">Preview on the Casino Floor →</a>
                 </div>
               </article>
-              <article class="card tier" style="border-color:rgba(192,192,200,.45)">
+              <article class="card tier">
                 <img data-dupof="bank-suite-silver" alt="Silver Saloon cabin suite — larger wood-paneled riverboat cabin with silver trim, a queen bed, armchairs and river views at night" />
                 <div class="body">
                   <h3 style="color:#eaf4e6">Silver Saloon</h3>
@@ -2906,7 +2724,7 @@
                   <a class="btn" href="#/metaverse" data-route="casino" style="border-color:#eaf4e6;color:#eaf4e6">Preview on the Casino Floor →</a>
                 </div>
               </article>
-              <article class="card tier" style="border-color:#eaf4e6">
+              <article class="card tier">
                 <img data-dupof="bank-suite-gold" alt="Gold Vault cabin suite — luxurious gold-trimmed riverboat cabin with a grand bed, chandelier, private gaming table and portholes over the river" />
                 <div class="body">
                   <h3 style="color:#e0aa3e">Gold Vault</h3>
@@ -2917,7 +2735,7 @@
                   <a class="btn" href="#/metaverse" data-route="casino" style="border-color:#e0aa3e;color:#e0aa3e">Preview on the Casino Floor →</a>
                 </div>
               </article>
-              <article class="card tier" style="border-color:rgba(207,214,221,.45)">
+              <article class="card tier">
                 <img data-dupof="bank-suite-platinum" alt="Platinum Quarters cabin suite — captain's deck suite with panoramic windows, a king bed, lounge seating and the St. Louis Arch across the river at night" />
                 <div class="body">
                   <h3 style="color:#5b8cff">Platinum Quarters</h3>
@@ -2930,7 +2748,7 @@
               </article>
             </div>
             </div>
-            <div class="card" style="margin-top:12px;border-color:#eaf4e6">
+            <div class="card" style="margin-top:12px">
               <p style="margin:0;color:var(--dim);font-size:14.5px;line-height:1.65"><strong style="color:var(--text)">First, the mint funds the license — that's Step Two.</strong> The Lucky Riverboat is not licensed as a casino yet, and this floor runs in demo stage until it is. Step One is this mint, and the proceeds from these 444 keys go <strong style="color:var(--text)">first toward getting licensed as a casino</strong> — legal, compliance and licensing costs before anything else. Real-money play only opens after Step Two is complete, through the licensed operation. Rooms open to key-card holders once the mint has run — until then, every tier previews the same way, on the casino floor. The poster below is the collection's own art — the One-Armed Bandits cabinet in the saloon: a brass bandit with three golden 7s up and coins spilling under the lantern light.</p>
             </div>
             <figure class="photo" style="margin-top:12px">
@@ -2948,6 +2766,7 @@
               <div class="scene-shade" aria-hidden="true"></div>
               <div class="scene-smoke" aria-hidden="true"><span class="wisp w1"></span><span class="wisp w2"></span><span class="wisp w3"></span></div>
               <div class="scene-lamp" aria-hidden="true"></div>
+              <img class="scene-xebb" data-dupof="bank-xebb-standing" alt="" aria-hidden="true" />
               <div class="ps-in">
                 <p class="kicker">Rewards · VIP Club &amp; Vault</p>
                 <h2 class="title">VIP &amp; Vault</h2>
@@ -3014,7 +2833,7 @@
                 <div class="kv" style="margin-top:10px"><span>Your card's tier</span><b id="dripTier">—</b></div>
                 <div class="kv"><span>Today's drip</span><b id="dripAmt">—</b></div>
                 <div class="betrow">
-                  <button class="btn gold" id="dripBtn">Claim today's drip</button>
+                  <button class="btn brassline" id="dripBtn">Claim today's drip</button>
                   <span class="note" id="dripMsg"></span>
                 </div>
               </div>
@@ -3042,6 +2861,7 @@
               <div class="scene-shade" aria-hidden="true"></div>
               <div class="scene-smoke" aria-hidden="true"><span class="wisp w1"></span><span class="wisp w2"></span><span class="wisp w3"></span></div>
               <div class="scene-lamp" aria-hidden="true"></div>
+              <img class="scene-xebb" data-dupof="bank-xebb-standing" alt="" aria-hidden="true" />
               <div class="ps-in">
                 <p class="kicker">The sportsbook</p>
                 <h2 class="title">The Riverboat Sportsbook</h2>
@@ -3091,6 +2911,7 @@
               <div class="scene-shade" aria-hidden="true"></div>
               <div class="scene-smoke" aria-hidden="true"><span class="wisp w1"></span><span class="wisp w2"></span><span class="wisp w3"></span></div>
               <div class="scene-lamp" aria-hidden="true"></div>
+              <img class="scene-xebb" data-dupof="bank-xebb-standing" alt="" aria-hidden="true" />
               <div class="ps-in">
                 <p class="kicker">The Treasury · On Base</p>
                 <h2 class="title">Radical Transparency, On-Chain</h2>
@@ -3112,7 +2933,7 @@
             </div>
 
             <!-- TLR price — live from the pool, real daily candles -->
-            <div class="card" id="tlr-price" style="margin-top:12px;border-color:rgba(234,244,230,.5)">
+            <div class="card" id="tlr-price" style="margin-top:12px">
               <div class="tw-head">
                 <h3 style="font-size:21px;margin:0">TLR Price — Live</h3>
                 <span class="tw-live"><i class="live-dot" aria-hidden="true"></i> Live</span>
@@ -3144,7 +2965,7 @@
             </div>
 
             <!-- Treasury wallet — live on Base -->
-            <div class="card" id="treasuryLive" style="margin-top:12px;border-color:rgba(234,244,230,.5)" aria-live="polite">
+            <div class="card" id="treasuryLive" style="margin-top:12px" aria-live="polite">
               <div class="tw-head">
                 <h3 style="font-size:21px;margin:0">Treasury Wallet — Live on Base</h3>
                 <span class="tw-live"><i class="live-dot" aria-hidden="true"></i> Live</span>
@@ -3182,7 +3003,7 @@
               <p class="note" id="twFallback" style="display:none;margin-top:10px;color:#fca5a5">Live balances couldn't be reached right now — the Base reader is unreachable from this browser. The wallet hasn't moved; check it directly on <a href="https://basescan.org/address/0x25020c54ac12db60a7fd739f80db3da087f5868a" target="_blank" rel="noopener">BaseScan</a> and hit Refresh to try again.</p>
             </div>
 
-            <div class="card" style="margin-top:12px;border-color:rgba(234,244,230,.5)">
+            <div class="card" style="margin-top:12px">
               <h3 style="font-size:21px">First in Line: The License Fund</h3>
               <p style="font-size:14.5px;line-height:1.65">Separate from the profit split: the key-card mint proceeds are earmarked <strong style="color:var(--text)">first</strong> for Step Two — the casino license. Mint money is spent in a fixed order, in the open:</p>
               <div class="statrow"><span>1 · The License Fund — legal, compliance, licensing</span><b>First claim</b></div>
@@ -3243,7 +3064,7 @@
               <p>The Lucky Riverboat — the <em>Sovereign of Variance</em> — started as one gambler's grudge against the modern online pit: games you can't verify, odds that shift in the dark, and a house that always wins twice. The answer was a paddle-wheeler on the Mississippi where the math is printed on the felt. Every House Original on this floor pays from a fixed table, published on the game itself.</p>
               <p>The boat is also a place: 444 key-card suites, a burlesque stage in the Siren's Gallows, a sportsbook in the Pilot House, and the St. Louis Arch sliding past the rail on the night run. Anyone can come aboard as a guest and play the Step One demo — every guest starts with 1,000 demo chips, no key card required. What the key cards gate is everything past the demo rail: your own suite, VIP status, and Step Two access to the real-money tables once the license is in hand. TLR, an ERC-20 on Base, is the boat's house currency — the token the chips, tables, and rooms run on once real-money play is licensed; during demo stage, play-money chips stand in for it.</p>
             </div>
-            <div class="card" style="border-color:#eaf4e6;max-width:820px;margin-top:14px">
+            <div class="card" style="max-width:820px;margin-top:14px">
               <h3 style="font-size:20px">The Whitepaper Position — Demo First, License Second</h3>
               <p style="font-size:14.5px">Stated here, in the roadmap, and everywhere the project explains itself, so there is no misunderstanding:</p>
               <div class="wp">
@@ -5350,7 +5171,7 @@
       function renderVipPanel(){
         var el = document.getElementById("vipContent");
         if(!session || session.type === "guest"){
-          el.innerHTML = "<p style=\"color:var(--dim)\">The VIP Club is for signed-in players — your tier, cashback and DAO standing all live on your key card, and this panel reads them off the card.</p><button class=\"btn gold\" id=\"vipSignInBtn\" style=\"width:100%\">Sign in first</button><p class=\"note\" style=\"margin-top:10px\">Base wallet is the primary sign-in; a device-local username &amp; password account works too.</p>";
+          el.innerHTML = "<p style=\"color:var(--dim)\">The VIP Club is for signed-in players — your tier, cashback and DAO standing all live on your key card, and this panel reads them off the card.</p><button class=\"btn brassline\" id=\"vipSignInBtn\" style=\"width:100%\">Sign in first</button><p class=\"note\" style=\"margin-top:10px\">Base wallet is the primary sign-in; a device-local username &amp; password account works too.</p>";
           document.getElementById("vipSignInBtn").addEventListener("click", function(){ closeVip(); openAuth(); });
           return;
         }
@@ -5367,7 +5188,7 @@
           "<h4 class=\"font-show\" style=\"margin:16px 0 4px;font-size:18px\">Your tier perks</h4><ul class=\"checklist\">" + (PERKS[t.cur[1]]||[]).map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" +
           "<h4 class=\"font-show\" style=\"margin:18px 0 4px;font-size:18px\">Cashback</h4>" +
           "<p style=\"color:var(--dim);font-size:14.5px;margin:0\">Claimable now: <b style=\"color:var(--text)\">" + fmt(due) + " chips</b> — " + Math.round((RATES[t.cur[1]]||0)*100) + "% back on your net game losses at the " + esc(t.cur[1]) + " rate, minus cashback already claimed.</p>" +
-          "<button class=\"btn gold\" id=\"vipCashBtn\" style=\"margin-top:10px\"" + (due>0?"":" disabled") + ">Claim cashback</button> <span class=\"note\" id=\"vipCashMsg\"></span>" +
+          "<button class=\"btn brassline\" id=\"vipCashBtn\" style=\"margin-top:10px\"" + (due>0?"":" disabled") + ">Claim cashback</button> <span class=\"note\" id=\"vipCashMsg\"></span>" +
           "<h4 class=\"font-show\" style=\"margin:22px 0 4px;font-size:19px\">DAO Voting — Every Key Holder</h4>" +
           "<p style=\"color:var(--dim);font-size:14.5px;margin:0\">The Community DAO slice — 40% of casino profits flow to the Treasury: 25% to holders, 10% to buyback, 5% to the DAO. Every key holder votes — <b style=\"color:var(--text)\">on any deck, at any VIP tier</b> — starting with the vote on the next game we build. The vote belongs to the card, not the player: sell the card and the buyer holds the vote from the moment it's theirs. One vote per proposal; you can change your vote until voting closes. Tallies save on this device and update instantly.</p>";
         var dao = loadDao(), myKey = session.type + ":" + session.id, myVotes = dao.votes[myKey] || {};
