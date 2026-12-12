@@ -128,6 +128,13 @@
       .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--win);flex:none}
       .pill.guest .dot{background:var(--dim)}
       .pill b{font-variant-numeric:tabular-nums}
+      /* balance pill is a tap toggle: TLR <-> USD at the live market price.
+         It stays a centered number on mobile — no icon is added, and the
+         unit word is hidden there by the mobile pill rules below, leaving
+         just the amount ($ included in USD view) dead center. */
+      button.pill-toggle{font:inherit;color:inherit;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+      button.pill-toggle:hover{border-color:rgba(201,162,39,.65)}
+      .pill-toggle .pill-bal{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
       /* far-right account cluster: balance pill, VIP, Admin and Sign out/in
          are one matched set — identical height, corner radius and centering */
       .acct .pill,.acct .btn.small{height:36px;min-height:36px;border-radius:999px;
@@ -1646,7 +1653,95 @@
     var acctArea = document.getElementById("acctArea");
     function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
     function shortAddr(a){ return a.slice(0,6) + "…" + a.slice(-4); }
+    /* ============ balance pill: tap to toggle TLR <-> USD ============
+       The pill is a button. One tap shows the balance in US dollars at
+       TLR's live market price; the next tap shows TLR again. The chosen
+       view is kept on this device (tlr_pill_view_v1) so it survives a
+       reload. The USD price is never typed in here: it comes from
+       window.tlrUsdPrice, exposed by the Treasury script, which derives
+       it live from the TLR/WETH pool on Base through the same RPC
+       readers as the balance itself. TLR trades at effectively $0, so
+       the USD view is formatted with enough decimals to show the real
+       tiny value instead of rounding it away. */
+    var PILL_VIEW_KEY = "tlr_pill_view_v1";
+    var pillView = "tlr";
+    try { if(localStorage.getItem(PILL_VIEW_KEY) === "usd") pillView = "usd"; } catch(e){}
+    var pillRawTlr = null;      /* numeric TLR amount (wallet: live read; demo: chip balance) */
+    var pillWalletTxt = null;   /* wallet TLR exactly as formatted by the shared live reader */
+    var pillUsdPrice = null, pillUsdPriceAt = 0, pillUsdPending = false, pillUsdFailed = false, pillPriceWait = 0, pillPriceWaiting = false;
+    function fmtUsdVal(usd){
+      if(typeof usd !== "number" || !isFinite(usd)) return "&mdash;";
+      if(usd === 0) return "0.00";
+      var abs = Math.abs(usd);
+      if(abs >= 1) return usd.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+      var dec = Math.min(10, Math.ceil(-Math.log10(abs)) + 2);
+      var s = usd.toFixed(dec).replace(/0+$/, "").replace(/\.$/, "");
+      var dot = s.indexOf(".");
+      if(dot === -1) s += ".00";
+      else if(s.length - dot - 1 < 2) s += "0".repeat(2 - (s.length - dot - 1));
+      return s;
+    }
+    function paintPill(){
+      var balEl = document.getElementById("pillBal");
+      if(!balEl) return;
+      var pill = document.getElementById("pillToggle");
+      var isWallet = session && session.type === "wallet";
+      if(!isWallet) pillRawTlr = data.balance;
+      var main, unit, aria;
+      if(pillView === "usd"){
+        unit = " USD";
+        if(pillRawTlr === null){ main = "&hellip;"; }
+        else if(pillUsdPrice !== null){ main = "&asymp;$" + fmtUsdVal(pillRawTlr * pillUsdPrice); }
+        else if(pillUsdFailed){ main = "&asymp;$&mdash;"; }
+        else { main = "&asymp;$&hellip;"; ensurePillPrice(); }
+        var usdTxt = (pillRawTlr !== null && pillUsdPrice !== null) ? "$" + fmtUsdVal(pillRawTlr * pillUsdPrice) : "unavailable right now";
+        aria = isWallet
+          ? "Wallet balance: " + usdTxt + " USD — live market value at the current TLR price. Tap to show TLR."
+          : "Demo balance: " + fmt(data.balance) + " demo chips, about " + usdTxt + " USD at the live TLR market price — demo chips have no cash value. Tap to show chips.";
+      } else if(isWallet){
+        unit = " TLR";
+        main = pillWalletTxt !== null ? pillWalletTxt : "&hellip;";
+        aria = "Wallet balance: " + (pillWalletTxt !== null ? pillWalletTxt + " TLR" : "reading TLR from Base") + ". Tap to show US dollars.";
+      } else {
+        unit = " demo chips";
+        main = fmt(data.balance);
+        aria = "Demo balance: " + fmt(data.balance) + " demo chips. Tap to show the US dollar value at the live TLR market price.";
+      }
+      balEl.innerHTML = main + '<span class="pill-unit">' + unit + "</span>";
+      if(pill){
+        pill.setAttribute("aria-label", aria);
+        pill.setAttribute("title", pillView === "usd" ? "Live market value — tap to show TLR" : "Tap to show in US dollars");
+        pill.setAttribute("aria-pressed", pillView === "usd" ? "true" : "false");
+      }
+    }
+    function ensurePillPrice(){
+      if(pillUsdPrice !== null && Date.now() - pillUsdPriceAt < 60000){ paintPill(); return; }
+      if(pillUsdPending) return;
+      if(!window.tlrUsdPrice){
+        if(pillPriceWaiting) return;
+        if(pillPriceWait++ < 24){ pillPriceWaiting = true; window.setTimeout(function(){ pillPriceWaiting = false; ensurePillPrice(); }, 500); }
+        else { pillUsdFailed = true; paintPill(); }
+        return;
+      }
+      pillPriceWait = 0; pillUsdPending = true;
+      window.tlrUsdPrice().then(function(p){
+        pillUsdPending = false;
+        if(typeof p === "number" && isFinite(p) && p > 0){ pillUsdPrice = p; pillUsdPriceAt = Date.now(); pillUsdFailed = false; }
+        else pillUsdFailed = true;
+        paintPill();
+      }, function(){ pillUsdPending = false; pillUsdFailed = true; paintPill(); });
+    }
+    function togglePillView(){
+      pillView = pillView === "usd" ? "tlr" : "usd";
+      try { localStorage.setItem(PILL_VIEW_KEY, pillView); } catch(e){}
+      paintPill();
+      if(pillView === "usd") ensurePillPrice();
+    }
+    var pillWalletAddr = null;
     function renderAcct(){
+      if(session.type === "wallet"){
+        if(pillWalletAddr !== session.id){ pillWalletAddr = session.id; pillWalletTxt = null; pillRawTlr = null; }
+      } else pillWalletAddr = null;
       var who = session.type === "wallet" ? shortAddr(session.id) : session.label;
       var cls = session.type === "guest" ? "pill guest" : "pill";
       var html;
@@ -1654,9 +1749,9 @@
         /* Wallet sign-in: the pill shows the wallet's real TLR, read live
            from Base by the same reader as the Your Wallet panel — never the
            demo chip balance. refreshPillTlr() below fills in the number. */
-        html = '<span class="' + cls + '" aria-label="Wallet balance: reading TLR from Base"><span class="dot"></span><span class="pill-who">' + who + ' · </span><span class="pill-bal" id="pillBal">&hellip;<span class="pill-unit"> TLR</span></span></span>';
+        html = '<button type="button" class="' + cls + ' pill-toggle" id="pillToggle" aria-label="Wallet balance: reading TLR from Base"><span class="dot"></span><span class="pill-who">' + who + ' · </span><span class="pill-bal" id="pillBal">&hellip;<span class="pill-unit"> TLR</span></span></button>';
       } else {
-        html = '<span class="' + cls + '" aria-label="Demo balance: ' + fmt(data.balance) + ' demo chips"><span class="dot"></span><span class="pill-who">' + who + ' · </span><span class="pill-bal">' + fmt(data.balance) + '<span class="pill-unit"> demo chips</span></span></span>';
+        html = '<button type="button" class="' + cls + ' pill-toggle" id="pillToggle" aria-label="Demo balance: ' + fmt(data.balance) + ' demo chips"><span class="dot"></span><span class="pill-who">' + who + ' · </span><span class="pill-bal" id="pillBal">' + fmt(data.balance) + '<span class="pill-unit"> demo chips</span></span></button>';
       }
       html += '<button class="btn ghost small" id="hdrVip" aria-haspopup="dialog" aria-label="VIP club"><svg class="ic-svg" aria-hidden="true"><use href="#i-crown"></use></svg> <span class="btn-label">VIP</span></button>';
       html += '<button class="btn ghost small" id="hdrAdmin" aria-haspopup="dialog" aria-label="Admin"><svg class="ic-svg" aria-hidden="true"><use href="#i-gear"></use></svg> <span class="btn-label">Admin</span></button>';
@@ -1669,13 +1764,17 @@
       var vb = document.getElementById("hdrVip"), ab = document.getElementById("hdrAdmin");
       if(vb) vb.addEventListener("click", function(){ if(window.openVip) openVip(); });
       if(ab) ab.addEventListener("click", function(){ if(window.openAdmin) openAdmin(); });
+      var pt = document.getElementById("pillToggle");
+      if(pt) pt.addEventListener("click", togglePillView);
       document.getElementById("vipWho").textContent = session.type === "wallet" ? shortAddr(session.id) + " (Base wallet)" : session.label + (session.type === "local" ? " (local account)" : "");
       document.getElementById("vaultBal").textContent = fmt(data.vault);
       var kc = document.getElementById("keyCardStatus");
       if(session.type === "wallet") kc.textContent = "Not detected — the key-card collection has not minted yet";
       else if(session.type === "local") kc.textContent = "Wallet check unavailable on a local account";
       else kc.textContent = "Not checked — connect a wallet";
+      paintPill();
       refreshPillTlr();
+      if(pillView === "usd") ensurePillPrice();
     }
     /* Live TLR for the header pill: delegates to window.tlrLiveBalance,
        exposed by the Treasury / Your Wallet script (same Base readers, same
@@ -1691,14 +1790,15 @@
         if(window.tlrLiveBalance){
           window.tlrLiveBalance(addr).then(function(txt){
             if(req !== pillTlrReq || !session || session.id !== addr) return;
-            var e = document.getElementById("pillBal");
-            if(e) e.innerHTML = txt + '<span class="pill-unit"> TLR</span>';
-            var pill = acctArea.querySelector(".pill");
-            if(pill) pill.setAttribute("aria-label", "Wallet balance: " + txt + " TLR");
+            pillWalletTxt = txt;
+            var parsed = parseFloat(String(txt).replace(/,/g, ""));
+            pillRawTlr = isFinite(parsed) ? parsed : null;
+            paintPill();
           }, function(){
             if(req !== pillTlrReq) return;
-            var e = document.getElementById("pillBal");
-            if(e) e.innerHTML = '&mdash;<span class="pill-unit"> TLR</span>';
+            pillWalletTxt = "&mdash;";
+            pillRawTlr = null;
+            paintPill();
           });
         } else if(tries++ < 20){ window.setTimeout(attempt, 500); }
       })();
@@ -2504,6 +2604,49 @@
         return fetchOne("eth_call", [{to:TLR, data:balanceOfData(address)}, "latest"]).then(function(hex){ return fmt(hex, 2, false); });
       };
       if(window.refreshPillTlr) window.refreshPillTlr();
+      /* Live TLR/USD price for the pill's USD view — derived on-chain,
+         never hardcoded. Two reads through the same Base RPC rotation as
+         every balance above:
+           1. The TLR/WETH Uniswap v4 pool's sqrtPriceX96, read via the
+              canonical Base StateView (getSlot0, selector 0xc815641c) for
+              pool id 0x1bbca5…67caf. The pool's currency0 is WETH
+              (0x4200…0006 sorts below TLR 0xAFeE…), currency1 is TLR, so
+              (sqrtPriceX96 / 2^96)^2 is TLR per WETH; invert for WETH
+              per TLR. Verified at build time against the pool's tick and
+              its public market listing (both gave ~9.87e-11 WETH/TLR).
+           2. ETH/USD from the Chainlink feed on Base
+              (0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70,
+              latestRoundData, answer at 8 decimals).
+         TLR/USD = WETH-per-TLR x ETH/USD. Cached for 60 seconds; any
+         failed read resolves null and the pill shows the price as
+         unavailable rather than inventing a rate. */
+      var STATEVIEW = "0xa3c0c9b65bad0b08107aa264b0f3db444b867a71";
+      var TLR_POOL_ID = "1bbca550fd4625d7c11fc5ec70a726a6aba1a70ff41ab20ba2b21ae8ea967caf";
+      var CHAINLINK_ETH_USD = "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70";
+      var usdPriceCache = null, usdPriceCacheAt = 0, usdPricePromise = null;
+      window.tlrUsdPrice = function(){
+        if(usdPriceCache !== null && Date.now() - usdPriceCacheAt < 60000) return Promise.resolve(usdPriceCache);
+        if(usdPricePromise) return usdPricePromise;
+        usdPricePromise = Promise.all([
+          settle(fetchOne("eth_call", [{to:STATEVIEW, data:"0xc815641c" + TLR_POOL_ID}, "latest"])),
+          settle(fetchOne("eth_call", [{to:CHAINLINK_ETH_USD, data:"0xfeaf968c"}, "latest"]))
+        ]).then(function(res){
+          usdPricePromise = null;
+          if(!res[0].ok || !res[1].ok) return null;
+          try {
+            var sqrtP = BigInt(res[0].v.slice(0, 66));
+            var ethAnswer = BigInt("0x" + res[1].v.slice(66, 130));
+            if(sqrtP <= 0n || ethAnswer <= 0n) return null;
+            var tlrPerWeth = Math.pow(Number(sqrtP) / Math.pow(2, 96), 2);
+            var ethUsd = Number(ethAnswer) / 1e8;
+            var usd = (1 / tlrPerWeth) * ethUsd;
+            if(!isFinite(usd) || usd <= 0) return null;
+            usdPriceCache = usd; usdPriceCacheAt = Date.now();
+            return usd;
+          } catch(e){ return null; }
+        }, function(){ usdPricePromise = null; return null; });
+        return usdPricePromise;
+      };
       /* ---------- the treasury wallet ---------- */
       var tLoading = false;
       function loadTreasury(){
