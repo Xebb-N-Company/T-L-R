@@ -759,6 +759,55 @@
       .drip-ladder span{font-size:11.5px;font-weight:700;border:1px solid var(--border);border-radius:999px;padding:3px 10px;color:var(--dim);background:rgba(0,0,0,.3)}
       .drip-ladder span.on{border-color:var(--accent);color:var(--accent)}
       @media (prefers-reduced-motion: reduce){.feltpanel.celebrate,.chip-bit{animation:none}}
+
+      /* ---------- PASS 5 — email news list, TLR live ticker & price chart ---------- */
+      /* Slim live price ticker (Home) */
+      .tlr-ticker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;
+        border:1px solid var(--border);border-radius:var(--radius);background:var(--surface2);padding:9px 14px;font-size:13.5px}
+      .tlr-ticker .tk-sym{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:15px;color:var(--text);white-space:nowrap}
+      .tlr-ticker .tk-live{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--win)}
+      .tlr-ticker .tk-live i{width:7px;height:7px;border-radius:50%;background:var(--win);display:inline-block}
+      .tlr-ticker .tk-price{font-weight:800;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+      .tlr-ticker .tk-dir{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+      .tlr-ticker .tk-dir.up{color:var(--win)} .tlr-ticker .tk-dir.down{color:var(--lose)} .tlr-ticker .tk-dir.flat{color:var(--dim)}
+      .tlr-ticker .tk-meta{color:var(--dim);font-size:12.5px}
+      .tlr-ticker a.tk-chart{margin-left:auto;font-weight:700;text-decoration:none;white-space:nowrap}
+      .tlr-ticker a.tk-chart:hover{text-decoration:underline}
+      @media (max-width:640px){.tlr-ticker{gap:7px;padding:8px 10px}.tlr-ticker a.tk-chart{margin-left:0}}
+      /* Email news list */
+      .news{border:1px solid rgba(201,162,39,.6);border-radius:var(--radius);padding:22px;
+        background:linear-gradient(180deg,rgba(201,162,39,.1),rgba(0,0,0,.28)),var(--surface)}
+      .news h2{font-size:clamp(24px,3.6vw,30px);margin:0 0 8px;line-height:1.2}
+      .news p.lede2{color:var(--dim);font-size:15px;line-height:1.6;margin:0;max-width:720px}
+      .news-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;max-width:640px}
+      .news-form input{flex:1 1 260px;padding:11px 14px;border-radius:8px;border:1px solid var(--border);
+        background:rgba(0,0,0,.4);color:var(--text);font-size:15.5px;min-height:48px}
+      .news-form input:focus{border-color:rgba(201,162,39,.7);outline:none;box-shadow:0 0 0 3px rgba(201,162,39,.15)}
+      .news-msg{min-height:22px;font-size:13.5px;margin:10px 0 0;color:var(--dim);max-width:720px;line-height:1.55}
+      .news-msg.err{color:#ff9db1;font-weight:700}
+      .news-msg.ok{color:var(--win);font-weight:600}
+      .news ul.news-what{list-style:none;margin:14px 0 0;padding:0;display:flex;gap:6px 18px;flex-wrap:wrap}
+      .news ul.news-what li{color:var(--dim);font-size:13.5px;padding-left:20px;position:relative}
+      .news ul.news-what li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+      footer.site .fnews{max-width:1180px;margin:0 auto;padding:20px 16px 0}
+      footer.site .fnews .news-form{margin-top:10px}
+      footer.site .fnews h4{font-family:"Playfair Display",Georgia,serif;font-size:17px;margin:0;color:var(--text)}
+      footer.site .fnews p{color:var(--dim);font-size:13px;line-height:1.55;margin:5px 0 0;max-width:640px}
+      /* TLR price chart (Treasury) */
+      .px-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+      .px-big{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,4.5vw,38px);line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+      .px-dir{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:14.5px;font-variant-numeric:tabular-nums;
+        border:1px solid var(--border);border-radius:999px;padding:3px 11px}
+      .px-dir.up{color:var(--win);border-color:rgba(46,224,111,.5)} .px-dir.down{color:var(--lose);border-color:rgba(255,91,116,.5)} .px-dir.flat{color:var(--dim)}
+      .px-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+      @media (max-width:640px){.px-stats{grid-template-columns:repeat(2,1fr)}}
+      .px-stat{background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:11px 13px}
+      .px-stat span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:700}
+      .px-stat b{display:block;font-size:16.5px;color:var(--text);margin-top:3px;font-variant-numeric:tabular-nums;word-break:break-word}
+      .px-chartwrap{margin-top:14px;border:1px solid var(--border);border-radius:8px;background:rgba(0,0,0,.3);padding:10px 6px 4px}
+      .px-chartwrap svg{width:100%;height:auto;display:block}
+      .px-readout{font-size:13px;color:var(--dim);min-height:20px;margin:10px 0 0;font-variant-numeric:tabular-nums;line-height:1.55}
+      .px-readout b{color:var(--text)}
     </style>
   </head>
   <body>
@@ -796,6 +845,7 @@
     <symbol id="i-fish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2.8-3.8 6.3-5.5 10-5 3 .4 5.7 2.2 8 5-2.3 2.8-5 4.6-8 5-3.7.5-7.2-1.2-10-5Z"/><circle cx="16.8" cy="10.8" r="1" fill="currentColor" stroke="none"/><path d="M7 8.5c1.2 2.2 1.2 4.8 0 7"/></symbol>
     <symbol id="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="currentColor" stroke="none"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.8a8 8 0 0 1 0 10.4"/></symbol>
     <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="currentColor" stroke="none"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
     </defs></svg>
     <div class="shell">
       <!-- ============ SIDEBAR (collapsible, mirrors the space) ============ -->
@@ -901,6 +951,36 @@
               </div>
             </div>
           </div>
+
+          <!-- ============ TLR LIVE PRICE TICKER ============ -->
+          <div class="tlr-ticker" id="tlrTicker" role="status" aria-label="TLR live price">
+            <span class="tk-sym">TLR</span>
+            <span class="tk-live"><i class="live-dot" aria-hidden="true"></i> Live · Base</span>
+            <span class="tk-price" id="tickPrice">Reading the pool…</span>
+            <span class="tk-dir flat" id="tickDir"></span>
+            <span class="tk-meta" id="tickMeta">Uniswap V4 · TLR / WETH</span>
+            <a class="tk-chart" href="#/treasury" data-route="treasury">Price chart →</a>
+          </div>
+
+          <!-- ============ EMAIL NEWS LIST ============ -->
+          <section id="updates" style="padding-top:16px" aria-label="Get mint and launch news by email">
+            <div class="news">
+              <p class="kicker" style="color:var(--accent)"><svg class="ic-svg inline-ic" aria-hidden="true" style="color:var(--accent)"><use href="#i-mail"></use></svg> The Riverboat Wire — by email</p>
+              <h2 class="gold-text">Hear the Mint Date First.</h2>
+              <p class="lede2">The site is live before the mint is. If you like what you see aboard, leave your email and you'll hear it from us the moment there's something worth hearing — the mint date and time, licensing news, and the day the real doors open. No noise in between.</p>
+              <form class="news-form" data-news-form novalidate>
+                <label class="sr-only" for="newsEmailHome" style="position:absolute;left:-9999px">Your email address</label>
+                <input type="email" id="newsEmailHome" data-news-email autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+                <button class="btn gold big" type="submit">Get Mint Alerts</button>
+              </form>
+              <p class="news-msg" data-news-msg role="status">Joining opens your own email app with your signup addressed to the crew — hit Send there and you're on the list. That's the whole signup; this page saves nothing.</p>
+              <ul class="news-what">
+                <li>The mint date, time and link — before it's public</li>
+                <li>Step Two licensing news as it lands</li>
+                <li>Launch day: when real-money tables open</li>
+              </ul>
+            </div>
+          </section>
 
           <!-- ============ THE PLAN ============ -->
           <section id="the-plan" style="padding-top:28px" aria-label="The two-step plan: mint first, license second">
@@ -1575,6 +1655,37 @@
               </div>
             </div>
 
+            <!-- TLR price — live from the pool, real daily candles -->
+            <div class="card" id="tlr-price" style="margin-top:12px;border-color:rgba(201,162,39,.6)">
+              <div class="tw-head">
+                <h3 class="gold-text" style="font-size:21px;margin:0">TLR Price — Live</h3>
+                <span class="tw-live"><i class="live-dot" aria-hidden="true"></i> Live</span>
+                <span style="margin-left:auto"></span>
+                <button type="button" class="btn small" id="pxRefresh">Refresh</button>
+              </div>
+              <p style="font-size:14.5px;line-height:1.65;color:var(--dim);margin:10px 0 0">TLR trades in one thin Uniswap V4 pool against WETH on Base. The big price below is <strong style="color:var(--text)">read live from that pool on-chain</strong> — the same read behind the header balance pill — and refreshes every 60 seconds while this page is open. The candles are the pool's real daily history from GeckoTerminal: the pool is new and quiet, so the history is short and gappy. We show it exactly as it is.</p>
+              <div class="px-head" style="margin-top:14px">
+                <div>
+                  <span style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:700">TLR / USD · Live from the pool</span>
+                  <span class="px-big" id="pxLive">Reading the pool…</span>
+                </div>
+                <span class="px-dir flat" id="pxDir">24h —</span>
+                <span class="note" id="pxLiveNote" style="margin-left:auto"></span>
+              </div>
+              <div class="px-chartwrap">
+                <svg id="tlrChartSvg" viewBox="0 0 720 300" role="img" aria-label="TLR daily price candles from GeckoTerminal for the Uniswap V4 pool on Base. Twelve daily candles from July 28 to December 11, 2026, with no trades between August 20 and December 10."></svg>
+              </div>
+              <p class="px-readout" id="pxReadout">Loading the pool's daily candles…</p>
+              <div class="px-stats" role="group" aria-label="TLR market snapshot">
+                <div class="px-stat"><span>24h change</span><b id="pxChg24">−0.56%</b></div>
+                <div class="px-stat"><span>24h volume</span><b id="pxVol24">$27.62</b></div>
+                <div class="px-stat"><span>Pool liquidity</span><b id="pxLiq">$14,248</b></div>
+                <div class="px-stat"><span>FDV</span><b id="pxFdv">$14,357</b></div>
+              </div>
+              <p class="note" id="pxSource" style="margin-top:12px">Daily candles &amp; snapshot: GeckoTerminal, Uniswap V4 pool 0x1bbc…67caf on Base, fetched Dec 11, 2026 at 7:43 PM CST. Live price: the pool's on-chain price via Base RPC. No trades Aug 20 – Dec 10, 2026, so the chart shows a real gap in that stretch — the price simply didn't move because nobody traded.</p>
+              <p class="note" style="margin-top:6px">Verify it yourself: <a href="https://www.geckoterminal.com/base/pools/0x1bbca550fd4625d7c11fc5ec70a726a6aba1a70ff41ab20ba2b21ae8ea967caf" target="_blank" rel="noopener">GeckoTerminal pool ↗</a> · <a href="https://dexscreener.com/base/0x1bbca550fd4625d7c11fc5ec70a726a6aba1a70ff41ab20ba2b21ae8ea967caf" target="_blank" rel="noopener">DexScreener ↗</a></p>
+            </div>
+
             <!-- Treasury wallet — live on Base -->
             <div class="card" id="treasuryLive" style="margin-top:12px;border-color:rgba(201,162,39,.6)" aria-live="polite">
               <div class="tw-head">
@@ -1735,6 +1846,16 @@
         </main>
 
         <footer class="site">
+          <div class="fnews">
+            <h4>Get the mint news by email</h4>
+            <p>Mint date, licensing news and launch day — sent when it happens, not before. Joining opens your email app with your signup addressed to the crew; hit Send there to finish.</p>
+            <form class="news-form" data-news-form novalidate>
+              <label for="newsEmailFoot" style="position:absolute;left:-9999px">Your email address</label>
+              <input type="email" id="newsEmailFoot" data-news-email autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+              <button class="btn gold" type="submit">Get Mint Alerts</button>
+            </form>
+            <p class="news-msg" data-news-msg role="status"></p>
+          </div>
           <div class="fgrid">
             <div>
               <div class="fbrand">
@@ -3939,6 +4060,287 @@
       if(mq.addEventListener) mq.addEventListener("change", update);
       window.addEventListener("hashchange", function(){ hdr.classList.remove("autohide"); });
       update();
+    })();
+    </script>
+    <script>
+    "use strict";
+    /* ============ Email news list + TLR live price / chart ============
+       Email: this public page has no server, so joining the list is a real
+       mailto — the visitor's own email app opens with the signup already
+       addressed to the crew inbox and their address in the body. Nothing is
+       stored on this page and no "subscribed" state is faked: the message
+       only counts once they hit Send in their mail app, and the copy at the
+       form says exactly that.
+       Price: the live price is window.tlrUsdPrice() — the on-chain Uniswap
+       V4 pool read the Treasury script already owns (sqrtPriceX96 via the
+       Base StateView x Chainlink ETH/USD), cached 60s there. The chart's
+       candles are real GeckoTerminal daily OHLCV for the same pool, baked
+       in at build time below and refreshed from GeckoTerminal when the
+       browser can reach it; if it can't, the baked candles stay, labeled
+       with their fetch time. No series is ever invented: days with no
+       trades simply have no candle, and the time axis is to scale, so the
+       Aug 20 – Dec 10 no-trade stretch renders as the gap it is. */
+    (function(){
+      /* ---------- email forms ---------- */
+      var NEWS_TO = "xebb@muse.ai";
+      Array.prototype.forEach.call(document.querySelectorAll("[data-news-form]"), function(form){
+        var input = form.querySelector("[data-news-email]");
+        var wrap = form.parentElement;
+        var msg = wrap ? wrap.querySelector("[data-news-msg]") : null;
+        form.addEventListener("submit", function(e){
+          e.preventDefault();
+          var email = (input.value || "").trim();
+          var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+          if(!ok){
+            if(msg){ msg.textContent = "That doesn't look like a complete email address — check it and try again."; msg.className = "news-msg err"; }
+            input.focus();
+            return;
+          }
+          var subject = "Lucky Riverboat — add me to the updates list";
+          var body = "Please add me to The Lucky Riverboat email updates — mint date, licensing news and launch day.\n\nMy email: " + email + "\n";
+          window.location.href = "mailto:" + NEWS_TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+          if(msg){ msg.textContent = "Your email app should now be open with your signup addressed to the crew at " + NEWS_TO + " — hit Send there to finish joining the list. If nothing opened, email that address yourself with your signup."; msg.className = "news-msg ok"; }
+        });
+      });
+
+      /* ---------- price formatting (tiny prices need real decimals) ---------- */
+      function fmtTiny(n){
+        if(typeof n !== "number" || !isFinite(n)) return "—";
+        if(n === 0) return "$0.00";
+        var abs = Math.abs(n);
+        if(abs >= 0.01) return "$" + n.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:4});
+        var dec = Math.min(12, Math.ceil(-Math.log10(abs)) + 3);
+        return "$" + n.toFixed(dec);
+      }
+      function fmtUsd0(n){
+        if(typeof n !== "number" || !isFinite(n)) return "—";
+        return "$" + Math.round(n).toLocaleString("en-US");
+      }
+      function fmtPct(p){
+        if(typeof p !== "number" || !isFinite(p)) return "—";
+        return (p > 0 ? "+" : p < 0 ? "−" : "") + Math.abs(p).toFixed(2) + "%";
+      }
+      function arrowSvg(up){
+        return '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="flex:none"><polygon points="' + (up ? "5,1 9,8 1,8" : "5,9 9,2 1,2") + '" fill="currentColor"/></svg>';
+      }
+      function dirClass(p){ return p > 0.005 ? "up" : p < -0.005 ? "down" : "flat"; }
+      function dirHtml(p, label){
+        var cls = dirClass(p);
+        var arrow = cls === "flat" ? "" : arrowSvg(cls === "up");
+        return arrow + "<span>" + fmtPct(p) + (label ? " " + label : "") + "</span>";
+      }
+
+      /* ---------- baked real daily candles (GeckoTerminal, fetched Dec 11, 2026 7:43 PM CST) ----------
+         [timestamp(s, UTC day), open, high, low, close, volume USD] — ascending.
+         Only days with trades (or a carried pool price) get a candle from the
+         source; there is no candle at all between Aug 19 and Dec 11 except
+         today's, because the pool barely trades. */
+      var candles = [
+        [1785196800, 1.9167711884955097e-07, 1.9435695231107098e-07, 1.9167711884955097e-07, 1.9435695231107098e-07, 30.79],
+        [1785283200, 1.9435695231107098e-07, 1.9435695231107098e-07, 1.8707026189072398e-07, 1.90855896558022e-07, 30.49],
+        [1785369600, 1.90855896558022e-07, 1.92094501051085e-07, 1.8826346661138197e-07, 1.92094501051085e-07, 0.17],
+        [1785456000, 1.92094501051085e-07, 1.92094501051085e-07, 1.82177315182694e-07, 1.82177315182694e-07, 2.72],
+        [1785628800, 1.82177315182694e-07, 1.8693342081312697e-07, 1.82177315182694e-07, 1.8693342081312697e-07, 0.06],
+        [1785801600, 1.8693342081312697e-07, 1.8693342081312697e-07, 1.8217539259554799e-07, 1.8217539259554799e-07, 0.05],
+        [1785888000, 1.8217539259554799e-07, 1.8282596874914e-07, 1.8217539259554799e-07, 1.82824621036314e-07, 0.03],
+        [1786665600, 1.82824621036314e-07, 1.87032143290552e-07, 1.82824621036314e-07, 1.87032143290552e-07, 1.32],
+        [1786752000, 1.87032143290552e-07, 1.87032143290552e-07, 1.83925581217467e-07, 1.83925581217467e-07, 1.05],
+        [1786924800, 1.83925581217467e-07, 1.88100096713636e-07, 1.83925581217467e-07, 1.88100096713636e-07, 0.03],
+        [1787097600, 1.88100096713636e-07, 1.88100096713636e-07, 1.8667981120681999e-07, 1.8667981120681999e-07, 0.02],
+        [1796947200, 1.8667981120681999e-07, 1.8667981120681999e-07, 1.4064945735406398e-07, 1.4356722129630998e-07, 27.62]
+      ];
+      var snap = { chg24: -0.56, vol24: 27.62, liq: 14248, fdv: 14357 };
+      var livePrice = null, prevLive = null;
+
+      /* ---------- chart rendering (hand-authored SVG, real time scale) ---------- */
+      var svg = document.getElementById("tlrChartSvg");
+      var readout = document.getElementById("pxReadout");
+      var scale = null; /* {y:fn, t0, t1} kept so the live line can be repainted */
+      function fmtDay(ts){
+        try { return new Intl.DateTimeFormat("en-US", {month:"short", day:"numeric", year:"numeric", timeZone:"UTC"}).format(new Date(ts * 1000)); }
+        catch(e){ return new Date(ts * 1000).toUTCString().slice(0, 16); }
+      }
+      function fmtDayShort(ts){
+        try { return new Intl.DateTimeFormat("en-US", {month:"short", day:"numeric", timeZone:"UTC"}).format(new Date(ts * 1000)); }
+        catch(e){ return ""; }
+      }
+      function showCandle(c){
+        if(!readout || !c) return;
+        readout.innerHTML = "<b>" + fmtDay(c[0]) + "</b> — Open <b>" + fmtTiny(c[1]) + "</b> · High <b>" + fmtTiny(c[2]) + "</b> · Low <b>" + fmtTiny(c[3]) + "</b> · Close <b>" + fmtTiny(c[4]) + "</b> · Volume <b>$" + c[5].toFixed(2) + "</b>";
+      }
+      function renderChart(){
+        if(!svg || !candles.length) return;
+        var W = 720, H = 300, L = 86, R = 14, T = 16, B = 30;
+        var pw = W - L - R, ph = H - T - B;
+        var lo = Infinity, hi = -Infinity;
+        candles.forEach(function(c){ lo = Math.min(lo, c[3]); hi = Math.max(hi, c[2]); });
+        if(livePrice !== null){ lo = Math.min(lo, livePrice); hi = Math.max(hi, livePrice); }
+        var padY = (hi - lo) * 0.12 || hi * 0.1;
+        lo -= padY; hi += padY;
+        var t0 = candles[0][0] - 86400 * 2, t1 = candles[candles.length - 1][0] + 86400 * 3;
+        function X(ts){ return L + (ts - t0) / (t1 - t0) * pw; }
+        function Y(v){ return T + (hi - v) / (hi - lo) * ph; }
+        scale = { Y: Y };
+        var s = "";
+        /* grid + y ticks (4) */
+        for(var i = 0; i <= 3; i++){
+          var v = lo + (hi - lo) * i / 3, y = Y(v);
+          s += '<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" stroke="#2a415a" stroke-width="1" stroke-dasharray="3 4"/>';
+          s += '<text x="' + (L - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#9db2c6">' + fmtTiny(v) + "</text>";
+        }
+        /* x ticks: first, a mid label, last */
+        var tickTs = [candles[0][0], candles[Math.floor(candles.length / 2)][0], candles[candles.length - 1][0]];
+        tickTs.forEach(function(ts, ix){
+          var x = X(ts);
+          var anchor = ix === 0 ? "start" : ix === tickTs.length - 1 ? "end" : "middle";
+          s += '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '" font-size="10.5" fill="#9db2c6">' + fmtDayShort(ts) + (ix === tickTs.length - 1 ? ", 2026" : "") + "</text>";
+        });
+        /* biggest no-trade gap annotation */
+        var gapA = null, gapB = null, gapMax = 0;
+        for(var g = 1; g < candles.length; g++){
+          var d = candles[g][0] - candles[g - 1][0];
+          if(d > gapMax){ gapMax = d; gapA = candles[g - 1][0]; gapB = candles[g][0]; }
+        }
+        if(gapMax > 86400 * 20){
+          var gx = (X(gapA) + X(gapB)) / 2;
+          s += '<text x="' + gx.toFixed(1) + '" y="' + (T + ph * 0.42) + '" text-anchor="middle" font-size="11.5" fill="#9db2c6">No trades</text>';
+          s += '<text x="' + gx.toFixed(1) + '" y="' + (T + ph * 0.42 + 16) + '" text-anchor="middle" font-size="11.5" fill="#9db2c6">' + fmtDayShort(gapA + 86400) + " – " + fmtDayShort(gapB - 86400) + "</text>";
+        }
+        /* candles — width is one day on the real time scale, min 5px so they stay visible */
+        var cw = Math.max(5, (86400 / (t1 - t0)) * pw);
+        candles.forEach(function(c, ix){
+          var x = X(c[0] + 43200), up = c[4] >= c[1];
+          var col = c[4] === c[1] ? "#c9a227" : up ? "#2ee06f" : "#ff5b74";
+          var yH = Y(c[2]), yL = Y(c[3]), yO = Y(c[1]), yC = Y(c[4]);
+          var top = Math.min(yO, yC), hgt = Math.max(1.6, Math.abs(yC - yO));
+          s += '<g data-candle="' + ix + '" tabindex="0" role="button" aria-label="' + fmtDay(c[0]) + " candle, close " + fmtTiny(c[4]) + '" style="cursor:pointer;outline:none">';
+          s += '<line x1="' + x.toFixed(1) + '" y1="' + yH.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + yL.toFixed(1) + '" stroke="' + col + '" stroke-width="1.6"/>';
+          s += '<rect x="' + (x - cw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + cw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" fill="' + col + '" rx="1"/>';
+          s += '<rect x="' + (x - 9) + '" y="' + (T - 2) + '" width="18" height="' + (ph + 4) + '" fill="transparent"/></g>';
+        });
+        /* live price line */
+        if(livePrice !== null){
+          var ly = Y(livePrice);
+          s += '<g id="pxLiveLine"><line x1="' + L + '" y1="' + ly.toFixed(1) + '" x2="' + (W - R) + '" y2="' + ly.toFixed(1) + '" stroke="#c9a227" stroke-width="1.4" stroke-dasharray="6 4"/>';
+          s += '<text x="' + (W - R) + '" y="' + (ly - 6).toFixed(1) + '" text-anchor="end" font-size="11" font-weight="700" fill="#e8c96a">Live ' + fmtTiny(livePrice) + "</text></g>";
+        }
+        svg.innerHTML = s;
+        Array.prototype.forEach.call(svg.querySelectorAll("[data-candle]"), function(el){
+          var c = candles[Number(el.getAttribute("data-candle"))];
+          el.addEventListener("mouseenter", function(){ showCandle(c); });
+          el.addEventListener("focus", function(){ showCandle(c); });
+          el.addEventListener("click", function(){ showCandle(c); });
+        });
+        showCandle(candles[candles.length - 1]);
+      }
+
+      /* ---------- snapshot / stats painting ---------- */
+      function paintSnap(){
+        var chg = document.getElementById("pxChg24"), vol = document.getElementById("pxVol24"),
+            liq = document.getElementById("pxLiq"), fdv = document.getElementById("pxFdv"),
+            dir = document.getElementById("pxDir");
+        if(chg) chg.textContent = fmtPct(snap.chg24);
+        if(vol) vol.textContent = "$" + snap.vol24.toFixed(2);
+        if(liq) liq.textContent = fmtUsd0(snap.liq);
+        if(fdv) fdv.textContent = fmtUsd0(snap.fdv);
+        if(dir){ dir.className = "px-dir " + dirClass(snap.chg24); dir.innerHTML = dirHtml(snap.chg24, "· 24h"); }
+        var td = document.getElementById("tickDir");
+        if(td){ td.className = "tk-dir " + dirClass(snap.chg24); td.innerHTML = dirHtml(snap.chg24, "24h"); }
+      }
+
+      /* ---------- live price ---------- */
+      function stampTime(){
+        try { return new Intl.DateTimeFormat("en-US", {hour:"numeric", minute:"2-digit", second:"2-digit", timeZoneName:"short"}).format(new Date()); }
+        catch(e){ return new Date().toLocaleTimeString(); }
+      }
+      function paintLive(){
+        if(livePrice === null) return;
+        var tick = document.getElementById("tickPrice"), meta = document.getElementById("tickMeta"),
+            big = document.getElementById("pxLive"), note = document.getElementById("pxLiveNote");
+        if(tick) tick.textContent = fmtTiny(livePrice);
+        if(meta) meta.textContent = "Uniswap V4 · TLR / WETH · Updated " + stampTime();
+        if(big) big.textContent = fmtTiny(livePrice);
+        if(note){
+          var d = (prevLive !== null && prevLive > 0) ? (livePrice - prevLive) / prevLive * 100 : null;
+          note.textContent = "Read " + stampTime() + (d !== null ? " · " + fmtPct(d) + " since the last read" : "");
+        }
+        renderChart();
+      }
+      var priceBusy = false, priceTries = 0;
+      function fetchLive(){
+        if(priceBusy) return;
+        if(!window.tlrUsdPrice){
+          if(priceTries++ < 20) window.setTimeout(fetchLive, 500);
+          return;
+        }
+        priceBusy = true;
+        window.tlrUsdPrice().then(function(p){
+          priceBusy = false;
+          if(typeof p === "number" && isFinite(p) && p > 0){
+            prevLive = livePrice; livePrice = p; paintLive();
+          } else {
+            var tick = document.getElementById("tickPrice"), big = document.getElementById("pxLive");
+            if(livePrice === null){
+              if(tick) tick.textContent = "Pool price unavailable right now";
+              if(big) big.textContent = "Unavailable — try Refresh";
+            }
+          }
+        }, function(){ priceBusy = false; });
+      }
+
+      /* ---------- GeckoTerminal refresh (candles + snapshot) ---------- */
+      var POOL = "0x1bbca550fd4625d7c11fc5ec70a726a6aba1a70ff41ab20ba2b21ae8ea967caf";
+      function fetchJson(url){
+        var ctrl = ("AbortController" in window) ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 9000) : null;
+        var opts = {}; if(ctrl) opts.signal = ctrl.signal;
+        return fetch(url, opts).then(function(r){ if(timer) clearTimeout(timer); if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+      }
+      function refreshGecko(){
+        fetchJson("https://api.geckoterminal.com/api/v2/networks/base/pools/" + POOL + "/ohlcv/day?aggregate=1&limit=100").then(function(j){
+          var list = j && j.data && j.data.attributes && j.data.attributes.ohlcv_list;
+          if(list && list.length >= 2){
+            candles = list.map(function(r){ return [r[0], r[1], r[2], r[3], r[4], r[5]]; }).sort(function(a, b){ return a[0] - b[0]; });
+            var src = document.getElementById("pxSource");
+            if(src) src.textContent = "Daily candles: GeckoTerminal, Uniswap V4 pool 0x1bbc…67caf on Base — refreshed from GeckoTerminal just now (" + stampTime() + "). Live price: the pool's on-chain price via Base RPC. Days with no trades have no candle, so quiet stretches show as gaps — the price didn't move because nobody traded.";
+            renderChart();
+          }
+        }).catch(function(){ /* baked candles stay — they are labeled with their fetch time */ });
+        fetchJson("https://api.geckoterminal.com/api/v2/networks/base/pools/" + POOL).then(function(j){
+          var a = j && j.data && j.data.attributes;
+          if(!a) return;
+          var chg = a.price_change_percentage && parseFloat(a.price_change_percentage.h24);
+          var vol = a.volume_usd && parseFloat(a.volume_usd.h24);
+          var liq2 = parseFloat(a.reserve_in_usd), fdv2 = parseFloat(a.fdv_usd);
+          if(isFinite(chg)) snap.chg24 = chg;
+          if(isFinite(vol)) snap.vol24 = vol;
+          if(isFinite(liq2)) snap.liq = liq2;
+          if(isFinite(fdv2)) snap.fdv = fdv2;
+          paintSnap();
+        }).catch(function(){});
+      }
+
+      /* ---------- wiring: same 60s cadence as the Treasury reads ---------- */
+      var pxBtn = document.getElementById("pxRefresh");
+      if(pxBtn) pxBtn.addEventListener("click", function(){ fetchLive(); refreshGecko(); });
+      function activePage(){
+        var pg = document.querySelector(".page.active");
+        return pg ? pg.getAttribute("data-page") : "home";
+      }
+      paintSnap();
+      renderChart();
+      fetchLive();
+      refreshGecko();
+      window.addEventListener("hashchange", function(){
+        var p = activePage();
+        if(p === "home" || p === "treasury"){ fetchLive(); }
+      });
+      setInterval(function(){
+        if(document.hidden) return;
+        var p = activePage();
+        if(p === "home" || p === "treasury") fetchLive();
+        if(p === "treasury") refreshGecko();
+      }, 60000);
     })();
     </script>
   </body>
