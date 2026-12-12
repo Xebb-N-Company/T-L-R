@@ -2460,7 +2460,7 @@
         var pct = t.next ? Math.min(100, (pts - t.cur[0]) / (t.next[0] - t.cur[0]) * 100) : 100;
         var who = session.type === "wallet" ? shortAddr(session.id) + " (Base wallet)" : session.label + " (local account)";
         var html = "<div class=\"kv\"><span>Signed in as</span><b>" + esc(who) + "</b></div>" +
-          "<div class=\"kv\"><span>Status lives on</span><b><svg class="inline-ic" aria-hidden="true"><use href="#i-key"></use></svg> Your key card</b></div>" +
+          "<div class=\"kv\"><span>Status lives on</span><b><svg class=\"inline-ic\" aria-hidden=\"true\"><use href=\"#i-key\"></use></svg> Your key card</b></div>" +
           "<div class=\"kv\"><span>Card's tier</span><b style=\"color:" + (plat ? "#7de8e0" : "var(--accent)") + "\">" + (plat ? "Platinum Quarters · " : "") + esc(t.cur[1]) + "</b></div>" +
           "<div class=\"kv\"><span>VIP points (on the card)</span><b>" + fmt(pts) + "</b></div>" +
           "<div class=\"meter\" style=\"margin-top:10px\"><i style=\"width:" + pct + "%\"></i></div>" +
