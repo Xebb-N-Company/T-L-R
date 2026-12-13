@@ -2313,6 +2313,63 @@
            line under the headline instead of floating over the beams */
         .hero-xebb-m{top:128px;right:12px;width:84px}
       }
+
+      /* ================================================================
+         PASS 31 — polish sprint (Dec 13): the painted world actually
+         reaches the bottom of Home. The Pass 30 audit render proved
+         the purge stopped at the room walls: a flat band of body
+         ground still sat between the hero's foot and the first room,
+         and inside the rooms the step cards, the edge-math columns
+         and the utility blocks still wore bordered translucent skins
+         (the .stepcard / .em-col / .util selectors were never in any
+         purge list), so the eye read flat panels on flat ground
+         wherever the paintings darkened. Now: Home's rooms butt
+         straight onto the hero with pooled shade at the join — no
+         flat band, no straight cut — the last room melts into the
+         footer the same way, and every remaining interior block on
+         the shared panel classes loses its skin site-wide, so words
+         sit directly in each room's painting on Casino, Suites,
+         Rewards and About too. The physical things keep their
+         skins: the key-card object, the mint cage, the modal
+         sheets, the Helm's wheel stage. On phones the chip row
+         stops squeezing: it wraps to two clean rows at readable
+         type, the Key Card chip no longer abuts the Home pill, and
+         the folded Sound / Motion / VIP buttons stay icon-only at
+         a comfortable size. The balance pill is untouched — the
+         number alone, centred. Presentation only — no game math,
+         payout, mint term, balance or copy changes.
+         ================================================================ */
+      /* ---------- 1 · Home: one continuous painted world, hero to footer ---------- */
+      #page-home .room{margin-top:0}
+      .hero-scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:170px;z-index:1;pointer-events:none;
+        background:linear-gradient(180deg, rgba(4,8,5,0) 0%, rgba(4,8,5,.40) 52%, rgba(4,8,5,.85) 84%, rgba(4,8,5,.96) 100%)}
+      .maincol:has(#page-home.active) footer.site{margin-top:0}
+      /* ---------- 2 · the last panel skins come off, site-wide ---------- */
+      .plan .stepcard,.plan .stepcard.hot,
+      .em-col,.em-col.bad,.em-col.good,
+      .util,.station,.game,.dao-card,.tw-addr,.locknote{
+        background:none;background-image:none;border:none;border-radius:0;box-shadow:none}
+      .plan .stepcard{padding:8px 4px 0}
+      .em-col{padding:10px 4px 0}
+      .util{padding:8px 4px 0}
+      .station{padding:16px 4px 0}
+      .station .art{margin:0 0 12px;border-radius:12px}
+      .game{padding:14px 4px 0}
+      .dao-card{padding:14px 4px 0}
+      .tw-addr{padding:8px 2px 0}
+      .locknote{padding:12px 2px 0}
+      /* ---------- 3 · the phone nav row breathes: two wrapped rows ---------- */
+      @media (max-width:640px){
+        nav.chips{flex-wrap:wrap;overflow:visible;overflow-x:visible;
+          padding:3px 8px 8px;gap:5px 4px}
+        nav.chips a{padding:4px 9px;font-size:11.5px;letter-spacing:-.01em}
+        header.top nav.chips a.kc-head{padding:4px 9px 4px 6px;gap:6px}
+        .kc-chiplet{width:16px;height:11px}
+        nav.chips .btn.ghost.small{width:28px;height:28px;min-height:28px}
+        nav.chips .btn.ghost.small .ic-svg{width:15px;height:15px}
+        section{scroll-margin-top:124px}
+        .page [id]{scroll-margin-top:118px}
+      }
     </style>
   </head>
   <body>
