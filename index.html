@@ -2370,6 +2370,78 @@
         section{scroll-margin-top:124px}
         .page [id]{scroll-margin-top:118px}
       }
+
+      /* ================================================================
+         PASS 32 — polish sprint (Dec 13): the phone header folds to
+         two slim rows, the shell melts into the paintings, and the
+         Cage panel comes off the wall. On phones the brand row now
+         carries only the sepia roundel, the number-only balance
+         pill (centred on the row, no icon, as ever) and Sign in;
+         the search leaves the brand row and leads the one single-
+         line scrollable chip row, whose Sound / Motion / VIP
+         buttons ride pinned at its end, out of the scroll — every
+         header target at least 32px tall, the demo strip one thin
+         line, so the hero painting starts a full row higher. The
+         header's bottom edge and the sidebar's right edge lose
+         their hairlines for a soft painted-shade gradient, so the
+         flat shell no longer cuts against the scenes. And the
+         mint panel — the last bordered rectangle on the Lobby —
+         loses its fill, border, radius and shadow: its words sit
+         in the saloon painting like everything below the hero.
+         The key-card object inside it keeps its lacquer, as do the
+         modal sheets and the Helm stage. Presentation only — no
+         game math, payout, mint term, balance or copy changes.
+         ================================================================ */
+      /* ---------- 2a · the shell melts into the scene ---------- */
+      header.top{border-bottom:1px solid transparent;
+        box-shadow:0 22px 34px -18px rgba(4,8,5,.55)}
+      header.top::before{content:"";position:absolute;left:0;right:0;top:100%;height:26px;
+        z-index:5;pointer-events:none;
+        background:linear-gradient(180deg, rgba(10,19,13,.82) 0%, rgba(10,19,13,.45) 45%, rgba(10,19,13,0) 100%)}
+      .sidebar{border-right:1px solid transparent}
+      .sidebar::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:34px;z-index:45;
+        pointer-events:none;
+        background:linear-gradient(90deg, rgba(10,19,13,.55) 0%, rgba(10,19,13,.22) 55%, rgba(10,19,13,0) 100%)}
+      /* ---------- 2b · the Cage panel comes off the wall ---------- */
+      .mintcard{background:none;background-image:none;border:none;border-radius:0;box-shadow:none}
+      /* ---------- 1 · the phone header, folded to two rows ---------- */
+      @media (max-width:640px){
+        /* brand row: roundel, the centred number-only pill, Sign in */
+        .topbar{flex-wrap:nowrap;align-items:center;padding:4px 10px 3px;gap:8px}
+        .topbar .brandm{min-height:32px}
+        .topbar .brandm img{width:26px;height:26px}
+        .acct{flex:none;flex-wrap:nowrap;margin-left:auto;gap:6px}
+        .acct .pill{position:absolute;left:50%;top:20px;transform:translate(-50%,-50%);
+          height:32px;min-height:32px;min-width:76px;padding:2px 12px}
+        .acct .btn.small{height:32px;min-height:32px}
+        #hdrOut{min-width:40px}
+        /* the search leaves the brand row and leads the chip row */
+        .searchbox{position:absolute;left:8px;bottom:5px;z-index:7;width:118px;max-width:118px}
+        .searchbox input{height:32px;padding:5px 8px 5px 28px;font-size:13.5px;
+          background-color:rgba(7,13,9,.96);background-position:9px center}
+        /* one scrollable chip row; Sound / Motion / VIP pinned at its end,
+           in a reserved strip the scrollport never runs beneath */
+        nav.chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;align-items:center;
+          box-sizing:border-box;width:calc(100% - 112px);
+          padding:3px 8px 5px 134px;gap:2px}
+        nav.chips a{display:inline-flex;align-items:center;flex:none;min-height:32px;
+          padding:0 10px;font-size:12.5px;letter-spacing:-.01em}
+        header.top nav.chips a.kc-head{padding:0 10px 0 7px;gap:6px}
+        .kc-chiplet{width:16px;height:11px}
+        nav.chips .btn.ghost.small{position:absolute;bottom:5px;z-index:8;
+          width:32px;height:32px;min-height:32px;padding:0;border-radius:999px;
+          display:inline-flex;align-items:center;justify-content:center;overflow:hidden;
+          background:linear-gradient(180deg,#0e1c11,#0a130d)}
+        nav.chips .btn.ghost.small .btn-label{display:none}
+        nav.chips .btn.ghost.small .ic-svg{width:16px;height:16px}
+        nav.chips #sndBtn{right:80px;box-shadow:-16px 0 16px -10px rgba(10,19,13,.95)}
+        nav.chips #motBtn{right:44px}
+        nav.chips #hdrVip{right:8px}
+        /* the demo strip: one thin line */
+        .demostrip{padding:3px 10px;font-size:11.5px;line-height:1.3}
+        section{scroll-margin-top:92px}
+        .page [id]{scroll-margin-top:88px}
+      }
     </style>
   </head>
   <body>
