@@ -2442,6 +2442,149 @@
         section{scroll-margin-top:92px}
         .page [id]{scroll-margin-top:88px}
       }
+
+      /* ================================================================
+         PASS 33 — polish sprint (Dec 13): the phone header un-squeezed,
+         Xebb out of the phone copy, the shell in boat-night wood, and
+         the Lobby type set on real boards. Presentation only.
+         1 · On phones the search leaves its 118px stub and takes a
+             full-width row of its own under the brand row — "Search
+             games" reads whole at 16px, never "Search g…". The chip
+             row runs full width again (the folded Sound / Motion /
+             VIP buttons ride in-flow at its end, no longer pinned
+             over a reserved strip), and the brass chevron in a soft
+             right-edge fade returns over the row at every phone and
+             tablet width, so the scroll reads at a glance and the
+             last tab (About) is plainly reachable. The balance pill
+             is untouched: the number alone, centred, no icon.
+         2 · On phones the scene Xebb figures step out entirely —
+             page scenes, the hero's phone figure and the Captain's
+             room alike — so he never shrinks to a sticker or crosses
+             body copy. Desktop keeps the lamplight grade and melt.
+         3 · The shell chrome takes the boat's woodwork: deep
+             green-black walnut with plank seams, the body's painted
+             grain and an amber hairline; active tabs read as quiet
+             brass placards, not app pills. Below the Casino and
+             Treasury paintings, the game tiles, the Treasury split
+             card and the wallet card become scene-set surfaces —
+             dark plaque skins over the room paintings, chalkboard
+             address block, and the split bars muted to brushed
+             brass (widths and figures unchanged).
+         4 · The Lobby hero stats and the chalked board are objects
+             again on both viewports: a varnished wood plaque for
+             the numbers, a framed slate for the board — and on
+             phones the chalked rows stay side by side, label left
+             and value right, exactly as on desktop.
+         ================================================================ */
+      /* ---------- 3a · shell woodwork: walnut, grain, amber hairline ---------- */
+      header.top{
+        background:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.95 0 0 0 0 0.85 0 0 0 0 0.60 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
+          repeating-linear-gradient(90deg, rgba(0,0,0,.20) 0 2px, transparent 2px 84px),
+          linear-gradient(180deg,#16241a,#0a130d);
+        border-bottom:1px solid rgba(224,170,62,.45)}
+      .sidebar{
+        background:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.95 0 0 0 0 0.85 0 0 0 0 0.60 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
+          repeating-linear-gradient(90deg, rgba(0,0,0,.20) 0 2px, transparent 2px 84px),
+          linear-gradient(180deg,#182818,#0a130d 72%);
+        border-right:1px solid rgba(224,170,62,.40)}
+      /* quiet diegetic controls: dark placards, brass only where active */
+      nav.chips a{border:1px solid transparent;border-radius:8px}
+      nav.chips a.on,.side-nav a.on,.side-nav a.active{
+        background:linear-gradient(180deg, rgba(64,48,20,.80), rgba(32,24,10,.88));
+        border-color:rgba(224,170,62,.55);color:#f0e6c8;
+        box-shadow:inset 0 1px 0 rgba(255,214,140,.16), 0 4px 12px rgba(0,0,0,.30)}
+      .searchbox input{background:rgba(6,10,7,.62);border-color:rgba(224,170,62,.32)}
+      /* ---------- 4 · Lobby furniture: a wood plaque + a framed slate ---------- */
+      .hero-stats{
+        background:
+          radial-gradient(120% 150% at 50% -30%, rgba(255,176,84,.16), rgba(255,176,84,0) 60%),
+          repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 92px),
+          linear-gradient(180deg,#2b2012,#170f06);
+        border:1px solid rgba(224,170,62,.50);border-radius:12px;
+        padding:12px 10px;
+        box-shadow:inset 0 1px 0 rgba(255,214,140,.16), inset 0 -14px 22px rgba(0,0,0,.30), 0 16px 32px rgba(0,0,0,.45)}
+      .hero-stats div{border-left-color:rgba(224,170,62,.28)}
+      .chalkboard{
+        background:
+          radial-gradient(90% 130% at 50% -20%, rgba(255,190,100,.14), rgba(255,190,100,0) 55%),
+          radial-gradient(ellipse at 28% 16%, rgba(240,233,214,.06), rgba(240,233,214,0) 60%),
+          linear-gradient(165deg,#243028,#0e140e 78%);
+        border:1px solid #4a341c;border-radius:8px;
+        box-shadow:inset 0 0 0 3px rgba(42,28,14,.92), inset 0 0 26px rgba(0,0,0,.55), 0 14px 28px rgba(0,0,0,.45);
+        padding:14px 18px 12px;transform:rotate(-.4deg)}
+      @media (max-width:640px){
+        /* chalked rows stay side by side on phones, as on desktop */
+        .chalkboard{padding:11px 14px 10px}
+        .chalkboard li{flex-direction:row;align-items:baseline;justify-content:space-between;
+          gap:10px;padding:4px 0}
+        .chalkboard li span{font-size:12px;min-width:0}
+        .chalkboard li b{white-space:nowrap;font-size:12px}
+        .hero-stats{padding:10px 6px}
+      }
+      /* ---------- 3b · scene-set surfaces below the paintings ---------- */
+      #page-casino section#games,#page-casino section#playable{
+        background:
+          linear-gradient(180deg, rgba(6,12,8,.88), rgba(6,12,8,.80) 55%, rgba(6,12,8,.90)),
+          var(--scene-floor) center 30%/cover no-repeat}
+      .tile.game-card{
+        background:linear-gradient(180deg, rgba(22,34,24,.92), rgba(9,15,10,.95));
+        border:1px solid rgba(224,170,62,.30);border-radius:12px;overflow:hidden;
+        box-shadow:inset 0 1px 0 rgba(255,214,140,.10), 0 18px 36px rgba(0,0,0,.42)}
+      .tile.game-card .tbody{padding:12px 14px 14px}
+      .feltpanel{
+        background:radial-gradient(ellipse at 50% 30%, #17573a 0%, #0f3d27 58%, #092818 100%);
+        border:1px solid rgba(224,170,62,.35);border-radius:16px;
+        box-shadow:0 0 0 6px #2a1a0c, 0 0 0 7px rgba(224,170,62,.30), 0 26px 50px rgba(0,0,0,.45),
+          inset 0 0 44px rgba(0,0,0,.30)}
+      #page-treasury .card{
+        background:
+          radial-gradient(640px 260px at 88% -40px, rgba(255,176,84,.10), rgba(255,176,84,0) 60%),
+          linear-gradient(180deg, rgba(24,36,26,.94), rgba(10,16,11,.96));
+        border:1px solid rgba(224,170,62,.34);border-radius:12px;
+        box-shadow:inset 0 1px 0 rgba(255,214,140,.12), inset 0 -18px 28px rgba(0,0,0,.25), 0 20px 40px rgba(0,0,0,.42)}
+      #page-treasury .tw-bal{
+        background:rgba(6,10,7,.55);border:1px solid rgba(224,170,62,.24);border-radius:10px;
+        box-shadow:inset 0 1px 0 rgba(255,214,140,.07)}
+      #page-treasury .tw-addr{
+        background:linear-gradient(165deg, rgba(30,42,32,.85), rgba(10,16,11,.92));
+        border:1px dashed rgba(224,170,62,.45);border-radius:8px;padding:10px 12px}
+      .splitbar{height:9px;background:rgba(0,0,0,.62);border:1px solid rgba(224,170,62,.30)}
+      .splitbar i{background:linear-gradient(90deg,#7d5f24,#a8842f) !important}
+      /* ---------- 2 · Xebb steps out of the phone scenes entirely ---------- */
+      @media (max-width:640px){
+        .scene-xebb,.hero-xebb-m,.captain-scene .cs-xebb{display:none !important}
+        .page-scene .ps-in{max-width:none}
+      }
+      /* ---------- 1 · the phone header: full-width search, cued chip row ---------- */
+      @media (max-width:1023px){
+        header.top::after{content:"›";position:absolute;right:0;bottom:0;z-index:6;
+          width:44px;height:40px;display:flex;align-items:center;justify-content:flex-end;
+          padding-right:6px;box-sizing:border-box;pointer-events:none;
+          font-size:20px;font-weight:700;line-height:1;color:#e0aa3e;
+          background:linear-gradient(90deg, rgba(10,19,13,0) 0%, rgba(10,19,13,.88) 55%, rgba(10,19,13,.97) 100%)}
+        nav.chips{padding-right:40px}
+      }
+      @media (max-width:640px){
+        .topbar{flex-wrap:wrap;padding:5px 10px 6px;gap:6px 8px}
+        /* search: a full-width row of its own — the placeholder reads whole */
+        .searchbox{position:static;order:3;flex:1 1 100%;width:auto;max-width:none;z-index:auto}
+        .searchbox input{height:34px;padding:6px 10px 6px 30px;font-size:16px;
+          background-color:rgba(6,10,7,.72);background-position:9px center}
+        /* chip row: full width, one scrollable line, chevron fade over its
+           right edge; the folded utility buttons ride in-flow at its end */
+        nav.chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;align-items:center;
+          box-sizing:border-box;width:100%;padding:3px 40px 6px 8px;gap:3px}
+        nav.chips a{display:inline-flex;align-items:center;flex:none;min-height:32px;
+          padding:0 10px;font-size:12.5px;letter-spacing:-.01em}
+        nav.chips .btn.ghost.small{position:static;flex:none;width:32px;height:32px;
+          min-height:32px;padding:0;border-radius:999px;
+          display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+        nav.chips #sndBtn{box-shadow:none}
+        section{scroll-margin-top:138px}
+        .page [id]{scroll-margin-top:132px}
+      }
     </style>
   </head>
   <body>
