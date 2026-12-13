@@ -2122,6 +2122,135 @@
         .hero-left{padding:104px 20px 22px}
         .hero-xebb-m{top:92px}
       }
+
+      /* ================================================================
+         PASS 28 — polish sprint (Dec 12 evening): un-frame the scenes,
+         quiet the shell. Pass 27 only pulled the scenes' inset in —
+         they still sat as hung pictures with corners, a drop shadow
+         and a gutter of ground around them, and the walnut shell was
+         only re-skinned, its hard band edge left against the hero.
+         Now the hero and every page opener run true edge to edge:
+         full bleed to the shell, square corners, no drop shadow, no
+         ground band above the hero — a room you are standing in. The
+         phone header folds its search up into the brand row and
+         slims every row it keeps, so the painting starts far higher;
+         the balance pill keeps its rule (the number alone, centered).
+         The two loudest controls — the sidebar switch's active pill
+         and the header Sign in — fall back to the quiet felt-and-
+         brass family of the other diegetic buttons. Home's rooms
+         melt into one another through a shared boat-night band
+         pooled at each room's top and bottom edge, and the panels
+         inside them lose the last of their translucent skins, so
+         the words sit in each room's own light. The walnut stays;
+         where it meets the painting its edge fades instead of
+         cutting. Presentation only — no game, mint or balance change.
+         ================================================================ */
+      /* ---------- 1 · scenes edge to edge: rooms, not pictures ---------- */
+      .page .hero-panel{border:none;border-radius:0;box-shadow:none;margin:0 -16px 0}
+      .page .page-scene{border:none;border-radius:0;box-shadow:none;margin:0 -16px 26px}
+      .room{margin-left:-16px;margin-right:-16px}
+      @media (max-width:1023px){
+        .room{padding-left:16px;padding-right:16px}
+      }
+      @media (max-width:640px){
+        .page .hero-panel{margin:0 -12px 0}
+        .page .page-scene{margin:0 -12px 22px}
+        .room{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+      }
+      /* ---------- 5 · the walnut shell, softened where it meets the paint ---------- */
+      header.top{border-bottom:1px solid rgba(224,170,62,.13);
+        box-shadow:0 1px 0 rgba(224,170,62,.06), 0 14px 30px rgba(0,0,0,.20)}
+      .sidebar{border-right-color:rgba(224,170,62,.13)}
+      .demostrip{border-bottom:none;
+        background:linear-gradient(180deg, rgba(18,32,22,.88), rgba(10,19,13,.82) 58%, rgba(10,19,13,.30))}
+      /* ---------- 3 · the loud controls, muted to the felt-and-brass family ---------- */
+      .side-switch .track a{border:1px solid transparent}
+      .side-switch .track a.on{background:linear-gradient(180deg,#1d3123,#0e1b11);
+        border-color:rgba(234,244,230,.30);color:#dfe8d8;font-weight:700;font-size:13px;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+      #hdrSignIn{background:linear-gradient(180deg, rgba(24,38,27,.72), rgba(10,19,13,.78));
+        border:1px solid rgba(234,244,230,.35);color:#eaf4e6;font-weight:600;
+        box-shadow:inset 0 1px 0 rgba(255,214,140,.08)}
+      #hdrSignIn:hover{border-color:rgba(224,170,62,.6);color:#fff;filter:none}
+      /* ---------- 4 · room boundaries: one boat, walked through ---------- */
+      .room::before{background:
+        linear-gradient(180deg, rgba(4,8,5,.88) 0, rgba(6,12,8,.50) 16%, rgba(6,12,8,.45) 42%, rgba(6,12,8,.55) 76%, rgba(4,8,5,.90) 100%),
+        radial-gradient(120% 92% at 50% 42%, transparent 52%, rgba(3,6,4,.42) 100%)}
+      .room .plan,.room .news,.room .edgemath,.room .card{background:none}
+      /* ---------- 2 · the phone header, folded into the brand row ---------- */
+      @media (max-width:640px){
+        .topbar{flex-wrap:nowrap;padding:5px 10px 4px;gap:6px}
+        .topbar .brandm{width:24px;height:24px}
+        .topbar .brandm img{width:24px;height:24px}
+        .searchbox{order:0;flex:1 1 auto;min-width:0;max-width:none}
+        .searchbox input{padding-top:5px;padding-bottom:5px}
+        .acct{flex:none;flex-wrap:nowrap;gap:4px;margin-left:0}
+        .acct .pill{height:28px;min-height:28px;min-width:58px;padding:2px 8px;font-size:12.5px}
+        .acct .btn.small{height:28px;min-height:28px;padding:3px 7px;font-size:12px}
+        #hdrOut{min-width:34px;padding:3px 6px}
+        #hdrSignIn{padding-left:10px;padding-right:10px}
+        nav.chips{padding:0 4px 4px}
+        .demostrip{padding:3px 10px}
+        section{scroll-margin-top:100px}
+      }
+      /* the narrowest phones give the search its own row back rather
+         than squeeze it into a stub beside the account cluster */
+      @media (max-width:359px){
+        .topbar{flex-wrap:wrap}
+        .searchbox{order:3;flex:1 1 100%}
+        .acct{margin-left:auto}
+      }
+
+      /* ================================================================
+         PASS 29 — polish sprint (Dec 13): the panel purge, finished;
+         the seams, closed. The hero's stat row and chalked board lose
+         the last of their plaque and frame — no wood gradient, no
+         brass border, no inset ring, no drop shadow — and read as
+         bare text set into the saloon's shade, the board keeping its
+         chalked hand and ruled lines. The purge Pass 28 ran inside
+         the home rooms now runs site-wide: game tiles, sportsbook
+         cards, treasury balances, stat boxes and the game-table
+         panels all lose their skins, so their words sit in each
+         room's painting or on the shared boat-night ground. (The
+         key-card object keeps its lacquered card skin — it is a
+         thing in the world, not a panel.) Every page scene pools
+         shade at its bottom edge, the way the home rooms melt into
+         one another, so no painting ends in a straight cut. The
+         walnut shell drops its repeating vertical plank stripes for
+         plain varnished wood. On phones, Captain Xebb steps out of
+         the page-scene headlines — the copy runs the room's full
+         width there and must never cross his face — and the Sound,
+         Motion and VIP controls fold down into the nav row, so the
+         top bar carries only the brand, the search, the number-only
+         balance pill and the muted Sign in. Presentation only — no
+         game math, payout, Helm wheel or storage behavior changes.
+         ================================================================ */
+      /* ---------- 1a · hero furniture: bare text in the shade ---------- */
+      .hero-stats{background:none;border:none;border-radius:0;box-shadow:none}
+      .hero-stats div{border-left-color:rgba(234,244,230,.16)}
+      .chalkboard{background:none;border:none;border-radius:0;box-shadow:none}
+      /* ---------- 1b · interior wrappers: skins off, site-wide ---------- */
+      .tile,.sbcard,.tw-bal,.statbox,.feltpanel{background:none;border:none;box-shadow:none}
+      .feltpanel.felt{background:none}
+      .feltpanel.watermark-wheel::after{display:none}
+      /* ---------- 2 · seams: pooled shade at every scene's bottom edge ---------- */
+      .page-scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;z-index:1;pointer-events:none;
+        background:linear-gradient(180deg, rgba(4,8,5,0) 0%, rgba(4,8,5,.42) 52%, rgba(4,8,5,.86) 86%, rgba(4,8,5,.95) 100%)}
+      /* ---------- 2 · the shell: plain walnut, no plank scanlines ---------- */
+      header.top{background:linear-gradient(180deg, rgba(46,32,17,.97), rgba(27,18,9,.97))}
+      .sidebar{background:linear-gradient(180deg,#2b1c0e,#170e05 70%)}
+      /* ---------- 3 · Xebb steps out of the phone headlines ---------- */
+      @media (max-width:640px){
+        .page-scene .scene-xebb{display:none}
+      }
+      /* ---------- 4 · the phone top bar, folded ---------- */
+      @media (max-width:640px){
+        .topbar{padding-top:4px;padding-bottom:3px}
+        nav.chips .btn.ghost.small{flex:none;width:26px;height:26px;min-height:26px;padding:0;border-radius:999px;
+          display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+        nav.chips .btn.ghost.small .btn-label{display:none}
+        nav.chips .btn.ghost.small .ic-svg{width:15px;height:15px}
+      }
     </style>
   </head>
   <body>
@@ -3398,6 +3527,30 @@
     try { var _mv = localStorage.getItem(MOT_KEY); if(_mv) motionOn = _mv !== "off"; else if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) motionOn = false; } catch(e){}
     function applyMotion(){ window.__motionOn = motionOn; if(document.body) document.body.classList.toggle("motion-off", !motionOn); }
     applyMotion();
+    /* Pass 29: on phones the Sound / Motion / VIP controls fold out of
+       the top bar down into the nav row, so the bar carries only the
+       brand, the search, the balance pill and Sign in, and the hero
+       painting starts higher. The buttons are moved, not rebuilt —
+       their listeners ride along — and renderAcct calls this after
+       every rebuild to settle them where the viewport width wants
+       them. */
+    function foldUtils(){
+      var chips = document.querySelector("header.top nav.chips");
+      var acct = document.getElementById("acctArea");
+      if(!chips || !acct) return;
+      var mobile = window.matchMedia("(max-width: 640px)").matches;
+      var ids = ["sndBtn", "motBtn", "hdrVip"];
+      for(var i = 0; i < ids.length; i++){
+        var el = document.getElementById(ids[i]);
+        if(!el) continue;
+        if(mobile){ if(el.parentNode !== chips) chips.appendChild(el); }
+        else if(el.parentNode !== acct){
+          var ref = document.getElementById("hdrSignIn") || document.getElementById("hdrOut");
+          acct.insertBefore(el, ref);
+        }
+      }
+    }
+    window.addEventListener("resize", foldUtils);
     function renderAcct(){
       var who = session.type === "wallet" ? shortAddr(session.id) : session.label;
       var cls = session.type === "guest" ? "pill guest" : "pill";
@@ -3435,6 +3588,7 @@
       else if(session.type === "local") kc.textContent = "Wallet check unavailable on a local account";
       else kc.textContent = "Not checked — connect a wallet";
       paintPill();
+      foldUtils();
     }
     var VIP_TIERS = [ [0,"Dockhand"], [500,"Deckhand"], [2000,"River Rat"], [5000,"High Roller"], [12000,"Captain's Table"] ];
     function renderVip(){
