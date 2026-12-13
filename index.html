@@ -2681,6 +2681,88 @@
           radial-gradient(460px 300px at 82% 88%, rgba(255,170,80,.16), transparent 70%),
           radial-gradient(420px 260px at 12% 96%, rgba(255,170,80,.10), transparent 70%)}
       }
+
+      /* ================================================================
+         PASS 35 — polish sprint (Dec 13): Xebb grounds into the
+         lamplight, the phone hero furniture fully dissolves, the
+         shell seam melt is finished, and the Pass 33 plaque skins
+         come off the Casino and Treasury surfaces again.
+         Presentation only — no content, game math, payout, mint
+         term or balance changes.
+         1 · Desktop Xebb (hero figure and page-scene figure alike)
+             takes a deeper warm sepia grade with the saturation
+             pulled down toward the saloon lamplight palette, a
+             stronger warm lamp gradient over him, and a deeper,
+             wider contact shadow pool under his feet, so he reads
+             as standing in the room, not stuck on it. His design
+             and the asset bytes are untouched, and he stays hidden
+             on phone scenes (Pass 33).
+         2 · On phones the hero stats and the chalked board lose
+             the last of their panel read: the pooled shade's dark
+             ceiling drops, the fade runs wider at every edge, the
+             drop shadow goes, and the corners open out — figures
+             and chalk sit in the hero's own bottom shade pool over
+             the bright phone painting. Desktop keeps Pass 34's
+             dissolved treatment.
+         3 · The seam melt is finished: Pass 33's plank-stripe
+             repeating gradients and amber hairlines come off the
+             top bar and sidebar — their faces, and the fade
+             overlays Pass 34 laid across the joins — so the soft
+             shade fades are the only transition between shell and
+             painting. No flat chrome band remains.
+         4 · The bordered plaque skins Pass 33 re-applied are
+             stripped again: Casino game tiles, the felt table
+             panels and the Treasury cards and wallet balance sit
+             scene-set on their room paintings, words in the pooled
+             shade, as Passes 29–31 set them. The lacquered
+             key-card object, the mint cage, the modal sheets and
+             the Helm stage keep their physical skins.
+         ================================================================ */
+      /* ---------- 1 · Xebb grounded: deeper grade, warm overlay, deep pool ---------- */
+      @media (min-width:641px){
+        .xebb-fig{filter:sepia(.56) saturate(.82) brightness(.96) contrast(.97)
+          drop-shadow(0 10px 20px rgba(0,0,0,.52))}
+        .scene-xebb{filter:sepia(.56) saturate(.82) brightness(.96) contrast(.97)
+          drop-shadow(0 22px 28px rgba(0,0,0,.64))}
+        .xebb-floor-shadow{width:118%;height:66px;filter:blur(12px);
+          background:radial-gradient(ellipse at center, rgba(0,0,0,.92), rgba(20,10,2,.52) 52%, rgba(0,0,0,0) 78%)}
+        .scene-lamp{background:
+          radial-gradient(360px 260px at 66% 14%, rgba(255,176,84,.32), transparent 70%),
+          radial-gradient(480px 320px at 82% 88%, rgba(255,166,72,.26), transparent 70%),
+          radial-gradient(440px 280px at 12% 96%, rgba(255,170,80,.16), transparent 70%)}
+        .page-scene .scene-lamp{background:
+          radial-gradient(380px 270px at 68% 8%, rgba(255,176,84,.30), transparent 70%),
+          radial-gradient(460px 300px at 84% 92%, rgba(255,166,72,.22), transparent 70%),
+          radial-gradient(440px 280px at 10% 98%, rgba(255,170,80,.15), transparent 70%)}
+      }
+      /* ---------- 2 · phone hero furniture: fully dissolved shade pool ---------- */
+      @media (max-width:640px){
+        .hero-stats{
+          background:
+            radial-gradient(160% 210% at 50% 30%, rgba(255,190,100,.07), rgba(255,190,100,0) 55%),
+            radial-gradient(150% 190% at 50% 45%, rgba(6,12,8,.30) 0%, rgba(6,12,8,.18) 52%, rgba(6,12,8,.05) 78%, rgba(6,12,8,0) 96%);
+          border:none;border-radius:44px;box-shadow:none}
+        .chalkboard{
+          background:
+            radial-gradient(150% 200% at 50% 24%, rgba(255,190,100,.07), rgba(255,190,100,0) 52%),
+            radial-gradient(ellipse at 28% 14%, rgba(240,233,214,.04), rgba(240,233,214,0) 62%),
+            radial-gradient(145% 185% at 50% 45%, rgba(7,13,9,.30) 0%, rgba(7,13,9,.17) 54%, rgba(7,13,9,.05) 80%, rgba(7,13,9,0) 97%);
+          border:none;border-radius:40px;box-shadow:none}
+      }
+      /* ---------- 3 · seam melt finished: no stripes, no hairlines ---------- */
+      header.top{background:linear-gradient(180deg,#0e1c11,#0a130d);
+        border-bottom:none;box-shadow:0 24px 38px -16px rgba(4,8,5,.62)}
+      header.top::before{background:
+        linear-gradient(180deg, rgba(10,19,13,.86) 0%, rgba(10,19,13,.48) 48%, rgba(10,19,13,0) 100%)}
+      .sidebar{background:linear-gradient(180deg,#0d1a10,#0a130d 72%);
+        border-right:none;
+        box-shadow:26px 0 46px -14px rgba(4,8,5,.60), inset -16px 0 26px -14px rgba(0,0,0,.55)}
+      .sidebar::after{background:
+        linear-gradient(90deg, rgba(10,19,13,.62) 0%, rgba(10,19,13,.26) 55%, rgba(10,19,13,0) 100%)}
+      /* ---------- 4 · Pass 33 plaque skins stripped again ---------- */
+      .tile.game-card,.feltpanel,
+      #page-treasury .card,#page-treasury .tw-bal{
+        background:none;background-image:none;border:none;border-radius:0;box-shadow:none}
     </style>
   </head>
   <body>
