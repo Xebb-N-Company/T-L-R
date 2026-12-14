@@ -3197,6 +3197,70 @@
           background:linear-gradient(180deg, rgba(10,19,13,.88) 0%, rgba(10,19,13,.55) 38%, rgba(10,19,13,.24) 72%, rgba(10,19,13,0) 100%)}
         .hero-scene::before{height:108px}
       }
+
+      /* ================================================================
+         PASS 43 — polish sprint (Dec 14): the phone hero type quiets
+         to the muted cream-gold family, Home's room seams feather
+         like the hero's foot, and the phone hero Xebb stands on the
+         saloon floor. Presentation only — no content, game math,
+         payout, mint term or balance changes. Pass 42 stands as
+         confirmed: the un-bannered phone demo text, the feathered
+         chrome-to-hero melt and the softened desktop sidebar
+         vignette are untouched, and on desktop the H1 and the
+         eyebrow keep their gold exactly as they are.
+         1 · Phones only: the H1's 'Riverboat' drops from the bright
+             orange-gold #e0aa3e to the muted cream-gold of the hero
+             stat figures (#d9c08c), and the 'All Aboard' eyebrow
+             takes the demo line's muted cream (#dec48c) at a calmer
+             500 weight — the family the rest of the hero already
+             speaks in.
+         2 · Below the hero, Home's rooms carried their paintings
+             edge to edge with only the shared shade between them,
+             so each room change still cut in a straight horizontal
+             line. Every home room now wears a dedicated seam
+             feather (::after): a tall boat-night gradient pooled
+             at its top and bottom edges, dissolving one painting
+             into the next the way the hero's foot melt and the
+             footer melt already do. The key-card object, the mint
+             cage, the modals and the Helm stage keep their skins;
+             nothing moves and nothing is removed.
+         3 · Phones: the hero Xebb leaves the headline's right edge
+             and the painted ceiling. The mint row gains floor room
+             below the cage, and he stands at the hero panel's own
+             floor line in that band — full figure, sides unclipped,
+             contact shadow pooled at his feet, his lower edge
+             dissolving into the hero-foot melt — the desktop
+             figure's grounded treatment.
+         ================================================================ */
+      /* ---------- 2 · home rooms: feathered seams, top and bottom ---------- */
+      #page-home .room::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;
+        z-index:0;pointer-events:none;
+        background:
+          linear-gradient(180deg, rgba(4,8,5,.96) 0, rgba(4,8,5,.76) 36px, rgba(4,8,5,.36) 88px, rgba(4,8,5,0) 160px),
+          linear-gradient(0deg, rgba(4,8,5,.96) 0, rgba(4,8,5,.76) 36px, rgba(4,8,5,.36) 88px, rgba(4,8,5,0) 160px)}
+      @media (max-width:640px){
+        #page-home .room::after{
+          background:
+            linear-gradient(180deg, rgba(4,8,5,.96) 0, rgba(4,8,5,.72) 28px, rgba(4,8,5,.32) 68px, rgba(4,8,5,0) 118px),
+            linear-gradient(0deg, rgba(4,8,5,.96) 0, rgba(4,8,5,.72) 28px, rgba(4,8,5,.32) 68px, rgba(4,8,5,0) 118px)}
+        /* ---------- 1 · phone hero type: muted cream-gold ---------- */
+        .hero-left .aboard{color:#dec48c;font-weight:500}
+        .hero-scene .hero-left h1 .gold-text{color:#d9c08c;-webkit-text-fill-color:#d9c08c}
+        /* ---------- 3 · phone Xebb: grounded at the hero's floor line ---------- */
+        .hero-mintrow{padding-bottom:134px}
+        .hero-xebb-m{display:block !important;position:absolute;z-index:3;
+          top:auto;bottom:6px;right:18px;width:108px;line-height:0;pointer-events:none}
+        .hero-xebb-m img{
+          -webkit-mask-image:
+            linear-gradient(90deg, transparent 0%, rgba(0,0,0,.4) 5%, #000 13%, #000 88%, rgba(0,0,0,.4) 95%, transparent 100%),
+            radial-gradient(116% 98% at 50% 42%, #000 64%, rgba(0,0,0,.6) 86%, transparent 99%);
+          mask-image:
+            linear-gradient(90deg, transparent 0%, rgba(0,0,0,.4) 5%, #000 13%, #000 88%, rgba(0,0,0,.4) 95%, transparent 100%),
+            radial-gradient(116% 98% at 50% 42%, #000 64%, rgba(0,0,0,.6) 86%, transparent 99%);
+          -webkit-mask-composite:source-in;
+          mask-composite:intersect}
+        .hero-xebb-shadow{bottom:-4px}
+      }
     </style>
   </head>
   <body>
