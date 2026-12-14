@@ -2969,6 +2969,81 @@
           linear-gradient(0deg, rgba(6,12,8,.64) 0%, transparent 32%, transparent 76%, rgba(6,12,8,.46) 100%),
           radial-gradient(120% 90% at 50% 42%, transparent 52%, rgba(3,6,4,.55) 100%)}
       }
+
+      /* ================================================================
+         PASS 38 — polish sprint (Dec 13): the last straight edges
+         dissolve, and the demo strip steps out from under the
+         header's shade fade. Presentation only — no content, game
+         math, payout, mint term or balance changes, and no artwork
+         bytes are touched. The Pass 37 correction stands exactly
+         as confirmed: on phones the stats and chalkboard carry no
+         background and no ::before pool; their shade stays on the
+         panel-wide scene-shade layer.
+         1 · Phone hero Xebb: the radial mask alone still left the
+             asset canvas's left edge faintly visible beside his
+             head and shoulders at 390px. The figure's mask is now
+             a composite — a left-right linear feather intersected
+             with the Pass 37 radial — so every vertical canvas
+             edge fades into the painting; the container's Pass 37
+             bottom fade is untouched, and the figure keeps its
+             size and position.
+         2 · The demo strip sat in normal flow under the sticky
+             header, whose ::before shade fade (76px on phones)
+             paints down over it and dimmed its lettering to brown
+             despite the Pass 37 cream and brass. The strip now
+             carries its own position and z-index above that
+             overlay, and its cream text and bright brass bold and
+             link are re-asserted at full strength. The header's
+             fade still falls across the hero itself, unchanged.
+         3 · Desktop catches up with the phone dissolution: the
+             hero stats lose the last of the Pass 34 pooled box —
+             background, border, radius and shadow all off — and
+             sit in the panel-wide scene shade, which gains the
+             same soft radial pool behind the hero-left lower
+             third that the phone panel carries. The desktop hero
+             Xebb's mask becomes the same kind of composite —
+             left-right and vertical linear feathers intersected
+             with the radial — so the rectangular boundary at his
+             lower torso and plate dissolves into the painting.
+         ================================================================ */
+      /* ---------- 2 · the demo strip, above the header's fade ---------- */
+      .demostrip{position:relative;z-index:41;color:#f3ead2;
+        text-shadow:0 1px 6px rgba(0,0,0,.7)}
+      .demostrip b{color:#f2c14e}
+      .demostrip a{color:#ffe9a8 !important}
+      /* ---------- 1 · phone Xebb: every canvas edge feathered ---------- */
+      @media (max-width:640px){
+        .hero-xebb-m img{
+          -webkit-mask-image:
+            linear-gradient(90deg, transparent 0%, rgba(0,0,0,.45) 7%, #000 17%, #000 86%, rgba(0,0,0,.45) 94%, transparent 100%),
+            radial-gradient(112% 96% at 50% 44%, #000 58%, rgba(0,0,0,.55) 82%, transparent 98%);
+          mask-image:
+            linear-gradient(90deg, transparent 0%, rgba(0,0,0,.45) 7%, #000 17%, #000 86%, rgba(0,0,0,.45) 94%, transparent 100%),
+            radial-gradient(112% 96% at 50% 44%, #000 58%, rgba(0,0,0,.55) 82%, transparent 98%);
+          -webkit-mask-composite:source-in;
+          mask-composite:intersect}
+      }
+      /* ---------- 3 · desktop: stats dissolved, Xebb edges dissolved ---------- */
+      @media (min-width:641px){
+        .hero-stats{background:none;background-image:none;border:none;
+          border-radius:0;box-shadow:none}
+        .hero-scene .scene-shade{background:
+          radial-gradient(125% 54% at 27% 62%, rgba(6,12,8,.60) 0%, rgba(6,12,8,.38) 46%, rgba(6,12,8,.14) 68%, rgba(6,12,8,0) 86%),
+          linear-gradient(90deg, rgba(6,12,8,.86) 0%, rgba(6,12,8,.60) 44%, rgba(6,12,8,.18) 72%, rgba(6,12,8,.34) 100%),
+          linear-gradient(0deg, rgba(6,12,8,.64) 0%, transparent 32%, transparent 76%, rgba(6,12,8,.46) 100%),
+          radial-gradient(120% 90% at 50% 42%, transparent 52%, rgba(3,6,4,.55) 100%)}
+        .xebb-fig{
+          -webkit-mask-image:
+            linear-gradient(90deg, transparent 0%, rgba(0,0,0,.5) 6%, #000 15%, #000 87%, rgba(0,0,0,.5) 94%, transparent 100%),
+            linear-gradient(180deg, #000 0%, #000 56%, rgba(0,0,0,.5) 82%, transparent 98%),
+            radial-gradient(120% 94% at 50% 40%, #000 66%, rgba(0,0,0,.62) 86%, transparent 99%);
+          mask-image:
+            linear-gradient(90deg, transparent 0%, rgba(0,0,0,.5) 6%, #000 15%, #000 87%, rgba(0,0,0,.5) 94%, transparent 100%),
+            linear-gradient(180deg, #000 0%, #000 56%, rgba(0,0,0,.5) 82%, transparent 98%),
+            radial-gradient(120% 94% at 50% 40%, #000 66%, rgba(0,0,0,.62) 86%, transparent 99%);
+          -webkit-mask-composite:source-in;
+          mask-composite:intersect}
+      }
     </style>
   </head>
   <body>
