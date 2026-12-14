@@ -2763,6 +2763,142 @@
       .tile.game-card,.feltpanel,
       #page-treasury .card,#page-treasury .tw-bal{
         background:none;background-image:none;border:none;border-radius:0;box-shadow:none}
+
+      /* ================================================================
+         PASS 36 — polish sprint (Dec 13): Xebb returns to the phone
+         hero, the phone nav fits whole, and the last seams and skins
+         dissolve. Presentation only — no game math, payout, mint
+         term, balance/storage, Helm wheel, or the physical skins of
+         the key-card object, the mint cage, the modal sheets and the
+         Helm stage are touched.
+         1 · Xebb is back on phones. Pass 33's blanket phone hide is
+             overridden for the Lobby hero figure and the page-scene
+             figures: the hero Xebb stands small and floor-grounded
+             at the side of the headline — lamp grade and floor
+             shadow as in Passes 25/26/35 — clear of the headline's
+             measure and always above the lede, so he never crosses
+             body copy. Interior scene Xebbs stand in a pooled floor
+             band below the copy (the scene copy gains bottom room),
+             feet in the scene's own bottom shade, never over text.
+             The Captain's-room figure stays out on phones: his
+             caption runs the full width there and would cross him.
+         2 · The phone chip row wraps whole (the Pass 31 approach):
+             no hidden scroller, no chevron — every tab, Treasury,
+             VIP & Vault and About included, plus the folded Sound /
+             Motion / VIP buttons, sits on two readable wrapped rows
+             at 390px, every target at least 32px tall. The balance
+             pill keeps its rule: the number alone, centred, no icon.
+         3 · On phones the hero stats and the chalked board fully
+             dissolve: no plaque, no radius, no rectangle edge at
+             all — a single edge-fading radial shade pool, matching
+             desktop Pass 34, with the figures and chalk set
+             directly in it.
+         4 · The skins Pass 35 missed come off: figure.photo (and
+             its caption plate) and the .deckcard / .tier framing
+             lose every border, shadow and gradient panel skin, in
+             rooms and out of them. The Suites page now stands in
+             the corridor painting end to end, so its intro
+             paragraphs, key-card strip and closing card and poster
+             sit in the room, not on flat body ground.
+         5 · The shell seam melts further: the header's shade fade
+             below the top bar and the sidebar's shade fade at its
+             right edge run roughly twice as long, and the hero's
+             own top shade pools higher to meet them — no hard flat
+             vertical or horizontal edge cuts the scene.
+         ================================================================ */
+      /* ---------- 5 · the shell seam, melted longer ---------- */
+      header.top{box-shadow:0 38px 58px -18px rgba(4,8,5,.68)}
+      header.top::before{height:104px;
+        background:linear-gradient(180deg, rgba(10,19,13,.88) 0%, rgba(10,19,13,.62) 34%, rgba(10,19,13,.30) 68%, rgba(10,19,13,0) 100%)}
+      .sidebar::after{width:104px;
+        background:linear-gradient(90deg, rgba(10,19,13,.64) 0%, rgba(10,19,13,.34) 46%, rgba(10,19,13,.12) 76%, rgba(10,19,13,0) 100%)}
+      .hero-scene::before{height:112px;
+        background:linear-gradient(180deg, rgba(6,12,8,.55) 0%, rgba(6,12,8,.26) 52%, rgba(6,12,8,0) 100%)}
+      @media (max-width:640px){
+        header.top::before{height:76px}
+        .hero-scene::before{height:80px}
+      }
+      /* ---------- 4a · the missed skins: photo, deck cards, tiers ---------- */
+      figure.photo,figure.photo figcaption,
+      .deckcard,.tier{
+        background:none;background-image:none;border:none;border-radius:0;box-shadow:none}
+      figure.photo figcaption{padding:10px 2px 0}
+      .deckcard img,.tier img{border-radius:0;box-shadow:none}
+      @media (hover:hover){
+        .deckcard:hover{transform:translateY(-4px);border-color:transparent;box-shadow:none}
+      }
+      /* ---------- 4b · Suites: the whole page stands in the corridor ---------- */
+      #page-suites #keycards{
+        background:
+          linear-gradient(180deg, rgba(6,12,8,.70), rgba(6,12,8,.60) 42%, rgba(6,12,8,.72)),
+          var(--scene-corridor) center 22%/cover no-repeat;
+        margin-left:-16px;margin-right:-16px;
+        padding-left:16px;padding-right:16px;padding-bottom:30px}
+      #page-suites #keycards>p,
+      #page-suites .kc-strip p{text-shadow:0 1px 8px rgba(0,0,0,.85), 0 0 22px rgba(0,0,0,.5)}
+      @media (max-width:640px){
+        #page-suites #keycards{margin-left:-12px;margin-right:-12px;
+          padding-left:12px;padding-right:12px;padding-bottom:24px}
+      }
+      /* ---------- 2 · the phone nav row fits whole: two wrapped rows ---------- */
+      @media (max-width:1023px){
+        header.top::after{display:none !important}
+        nav.chips{flex-wrap:wrap !important;overflow:visible !important;overflow-x:visible !important;
+          width:100%;box-sizing:border-box}
+        nav.chips a{display:inline-flex;align-items:center;min-height:32px}
+      }
+      @media (max-width:640px){
+        nav.chips{padding:4px 8px 8px;gap:5px 4px;align-items:center}
+        nav.chips a{display:inline-flex;align-items:center;flex:none;
+          min-height:32px;height:32px;padding:0 8px;font-size:12px;letter-spacing:-.01em}
+        header.top nav.chips a.kc-head{padding:0 8px 0 6px;gap:5px;min-height:32px;height:32px}
+        .kc-chiplet{width:15px;height:10px}
+        nav.chips .btn.ghost.small{position:static !important;flex:none;
+          width:32px;height:32px;min-height:32px;padding:0;border-radius:999px;
+          display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+        nav.chips .btn.ghost.small .btn-label{display:none}
+        nav.chips .btn.ghost.small .ic-svg{width:15px;height:15px}
+        /* the balance pill: the number alone, centred, no icon */
+        .acct .pill{justify-content:center;text-align:center}
+        .acct .pill img,.acct .pill .dot,.acct .pill .pill-who,
+        .acct .pill .pill-unit,.acct .pill .pill-cap{display:none !important}
+        .acct .pill .pill-bal{display:block;width:100%;text-align:center;line-height:1}
+        .acct .btn.small{min-height:32px;height:32px}
+        section{scroll-margin-top:172px}
+        .page [id]{scroll-margin-top:166px}
+      }
+      /* ---------- 1 + 3 · Xebb back on phones; hero furniture fully dissolved ---------- */
+      @media (max-width:640px){
+        /* the Lobby hero Xebb: small, floor-grounded beside the headline,
+           lamp-graded, his contact shadow pooled at his feet */
+        .hero-xebb-m{display:block !important;position:absolute;z-index:3;
+          top:110px;right:10px;width:84px;line-height:0;pointer-events:none}
+        .hero-xebb-m img{width:100%;height:auto;display:block;
+          filter:sepia(.56) saturate(.82) brightness(.96) contrast(.97)
+            drop-shadow(0 8px 12px rgba(0,0,0,.48));
+          -webkit-mask-image:radial-gradient(118% 92% at 50% 40%, #000 72%, rgba(0,0,0,.75) 90%, transparent 99%);
+          mask-image:radial-gradient(118% 92% at 50% 40%, #000 72%, rgba(0,0,0,.75) 90%, transparent 99%)}
+        .hero-xebb-shadow{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
+          width:98%;height:20px;border-radius:50%;filter:blur(6px);
+          background:radial-gradient(ellipse at center, rgba(0,0,0,.78), rgba(20,10,2,.34) 55%, rgba(0,0,0,0) 74%)}
+        /* interior scene Xebbs: standing in the pooled floor band below
+           the copy — the copy gains bottom room so he never crosses it */
+        .page-scene:has(> .scene-xebb) .ps-in{padding-bottom:158px}
+        .scene-xebb{display:block !important;position:absolute;z-index:1;
+          right:12px;bottom:4px;height:140px;width:auto;opacity:.96;pointer-events:none;
+          filter:sepia(.56) saturate(.82) brightness(.96) contrast(.97)
+            drop-shadow(0 16px 20px rgba(0,0,0,.60));
+          -webkit-mask-image:radial-gradient(120% 92% at 50% 40%, #000 72%, rgba(0,0,0,.75) 90%, transparent 99%);
+          mask-image:radial-gradient(120% 92% at 50% 40%, #000 72%, rgba(0,0,0,.75) 90%, transparent 99%)}
+        /* hero stats + chalkboard: no plaque, no radius, no rectangle —
+           one radial shade pool fading at every edge, as desktop Pass 34 */
+        .hero-stats,.chalkboard{
+          background:
+            radial-gradient(130% 150% at 50% 42%, rgba(255,190,100,.08), rgba(255,190,100,0) 58%),
+            radial-gradient(125% 140% at 50% 50%, rgba(6,12,8,.44) 0%, rgba(6,12,8,.28) 52%, rgba(6,12,8,.10) 80%, rgba(6,12,8,0) 100%);
+          border:none;border-radius:0;box-shadow:none}
+        .chalkboard{transform:none}
+      }
     </style>
   </head>
   <body>
