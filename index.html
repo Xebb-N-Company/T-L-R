@@ -3104,6 +3104,50 @@
       .hero-cta .btn.gold:hover{
         background:linear-gradient(180deg, rgba(84,68,38,.82), rgba(53,42,22,.88) 55%, rgba(38,30,16,.94));
         border-color:rgba(243,233,210,.65);color:#fff6dd;filter:none}
+
+      /* ================================================================
+         PASS 41 — polish sprint (Dec 13): the shell seam melts into
+         the painting, and the last bright golds quiet to brass.
+         Presentation only — no content, game math, payout, mint
+         term or balance changes; the hero CTA (Pass 40) and the
+         dissolved chalkboard (Pass 39) are untouched, and the H1
+         'Riverboat' wordmark keeps its gold, size and position.
+         1 · The sidebar seam: Pass 36's fade strip sat at left:100%
+             — outside the sidebar's box, where its overflow:hidden
+             clips it away, so the flat green face still cut against
+             the painting in a straight line. The melt now happens
+             on both sides of the edge: a shade gradient inside the
+             sidebar's own right reach deepens toward the join, and
+             a wide, soft boat-night box-shadow spills past it onto
+             the painting side (a shadow is not clipped by the
+             element's own overflow), so no straight edge remains.
+         2 · The top-bar seam on phones: the header's shade fade
+             falls behind the demo strip, whose own bottom edge was
+             the hard line left against the hero. The strip now
+             carries its own fade below it, so chrome-to-painting
+             reads as one melt on phone and desktop alike.
+         3 · The next-loudest golds mute toward warm brass / cream:
+             the hero stat figures (100% / 0% / 444 / 16) and the
+             demo strip's bold line and plan link drop in saturation
+             and brightness to the quieted CTA's family — still
+             fully legible on the scene shade they already carry.
+         ================================================================ */
+      /* ---------- 1 · the sidebar's right edge, melted ---------- */
+      .sidebar{box-shadow:54px 0 68px -12px rgba(9,17,11,.88), inset -20px 0 34px -18px rgba(0,0,0,.55)}
+      .sidebar::after{left:auto;right:0;width:64px;
+        background:linear-gradient(90deg, rgba(10,19,13,0) 0%, rgba(8,15,10,.38) 62%, rgba(6,12,8,.72) 100%)}
+      .sidebar.collapsed::after{width:24px}
+      /* ---------- 2 · the demo strip's bottom edge, melted ---------- */
+      .demostrip::after{content:"";position:absolute;left:0;right:0;top:100%;height:44px;
+        z-index:5;pointer-events:none;
+        background:linear-gradient(180deg, rgba(10,17,12,.80) 0%, rgba(10,17,12,.44) 46%, rgba(10,17,12,0) 100%)}
+      @media (max-width:640px){
+        .demostrip::after{height:34px}
+      }
+      /* ---------- 3 · brass-cream: stat figures + the demo line ---------- */
+      .hero-stats b{color:#d9c08c}
+      .demostrip b{color:#dec48c}
+      .demostrip a{color:#ecd9a4 !important}
     </style>
   </head>
   <body>
