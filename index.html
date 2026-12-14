@@ -2899,6 +2899,76 @@
           border:none;border-radius:0;box-shadow:none}
         .chalkboard{transform:none}
       }
+
+      /* ================================================================
+         PASS 37 — polish sprint (Dec 13): the phone shade pools move
+         off the box. Pass 36 sized the stats / chalkboard radial
+         pool at 125% x 140% of the element, so it only reached
+         transparent OUTSIDE the box and the still-dark background
+         was clipped at the box boundary — a straight edge on all
+         four sides over the bright phone painting. On phones the
+         pool now lives on a ::before that extends past the content
+         box on every side and fades to fully transparent well
+         within its own extent, so no background edge ever coincides
+         with the content box. The phone hero Xebb gains a long
+         bottom mask fade — no straight torso cut, no dark
+         rectangular patch — and the demo strip's lettering goes
+         full-strength cream and brass. Presentation only — no
+         content, game math, payout, mint term or balance changes;
+         desktop is untouched.
+         ================================================================ */
+      @media (max-width:640px){
+        /* ---------- 1 · the shade pool lives outside the box ---------- */
+        .hero-stats,.chalkboard{position:relative;isolation:isolate;background:none}
+        .hero-stats::before,.chalkboard::before{
+          content:"";position:absolute;inset:-28px -18px;z-index:-1;pointer-events:none;
+          background:
+            radial-gradient(ellipse 120% 120% at 50% 42%, rgba(255,190,100,.10), rgba(255,190,100,0) 60%),
+            radial-gradient(ellipse 120% 120% at 50% 50%, rgba(6,12,8,.58) 0%, rgba(6,12,8,.46) 38%, rgba(6,12,8,.24) 58%, rgba(6,12,8,0) 72%)}
+        /* ---------- 2 · phone Xebb: no torso cut, no dark patch ---------- */
+        .hero-xebb-m{
+          -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.55) 78%,rgba(0,0,0,0) 97%);
+          mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.55) 78%,rgba(0,0,0,0) 97%)}
+        .hero-xebb-m img{
+          -webkit-mask-image:radial-gradient(112% 96% at 50% 44%, #000 58%, rgba(0,0,0,.55) 82%, transparent 98%);
+          mask-image:radial-gradient(112% 96% at 50% 44%, #000 58%, rgba(0,0,0,.55) 82%, transparent 98%)}
+        /* ---------- 3 · the demo strip, legible on phones ---------- */
+        .demostrip{color:#f3ead2;text-shadow:0 1px 6px rgba(0,0,0,.7);
+          background:linear-gradient(180deg, rgba(10,17,12,.96), rgba(8,14,10,.90) 55%, rgba(8,14,10,.72))}
+        .demostrip b{color:#f2c14e}
+        .demostrip a{color:#ffe9a8 !important}
+      }
+
+      /* ================================================================
+         PASS 37 CORRECTION — polish sprint (Dec 13): the pools come
+         off the boxes entirely. The Pass 37 ::before pool still left
+         a straight horizontal top edge across the chalkboard and a
+         straight vertical edge to the stats band in the 390px
+         capture — any shade tied to the element's own box keeps a
+         coincident edge somewhere. So on phones the stats and the
+         chalkboard carry NO background at all — not on the element,
+         not on its ::before — and the pooled shade moves onto the
+         hero painting's own scene-shade layer, deepened behind the
+         hero-left lower third, where it fades inside a layer that
+         spans the whole panel and has no box edge in that area.
+         Legibility rides on the strong text-shadow the figures and
+         chalk lines already carry (Pass 34), as on desktop.
+         Presentation only; desktop untouched.
+         ================================================================ */
+      @media (max-width:640px){
+        /* no shade background on the stats / chalkboard boxes or pools */
+        .hero-stats,.chalkboard{background:none}
+        .hero-stats::before,.chalkboard::before{content:none;background:none}
+        /* the pool lives on the hero scene-shade itself: a broad soft
+           radial pool behind the hero-left lower third, over the
+           existing left-wall and vignette shade, fading to nothing
+           well inside the panel on every side */
+        .hero-scene .scene-shade{background:
+          radial-gradient(135% 46% at 30% 54%, rgba(6,12,8,.76) 0%, rgba(6,12,8,.52) 44%, rgba(6,12,8,.22) 64%, rgba(6,12,8,0) 82%),
+          linear-gradient(90deg, rgba(6,12,8,.88) 0%, rgba(6,12,8,.68) 48%, rgba(6,12,8,.30) 76%, rgba(6,12,8,.38) 100%),
+          linear-gradient(0deg, rgba(6,12,8,.64) 0%, transparent 32%, transparent 76%, rgba(6,12,8,.46) 100%),
+          radial-gradient(120% 90% at 50% 42%, transparent 52%, rgba(3,6,4,.55) 100%)}
+      }
     </style>
   </head>
   <body>
