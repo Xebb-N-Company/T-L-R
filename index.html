@@ -3044,6 +3044,40 @@
           -webkit-mask-composite:source-in;
           mask-composite:intersect}
       }
+
+      /* ================================================================
+         PASS 39 — polish sprint (Dec 13): the desktop chalkboard's
+         backdrop dissolves, the same way the hero stats dissolved in
+         Passes 37-38. Pass 34 left the board a pooled shade painted
+         on its own box — radial layers over a vertical linear fade,
+         rounded corners and a soft drop shadow — and at desktop
+         widths that pool still read as a faint translucent
+         rectangle behind the chalk lines, its left and right edges
+         running straight down the box. The board now carries NO
+         background, border, radius or shadow of its own on desktop;
+         the legibility shade moves onto the hero painting's own
+         scene-shade layer as a second wide radial pool behind the
+         hero-left's lower stretch, feathered to nothing well inside
+         the panel on every side, and the chalk lettering rides on
+         the strong text-shadow it already carries (Pass 34).
+         Presentation only — no content, game math, payout, mint
+         term or balance changes; phones are untouched (their board
+         already carries no background, per the Pass 37 correction).
+         ================================================================ */
+      @media (min-width:641px){
+        /* the board itself: no fill, no frame, no shadow — bare chalk */
+        .chalkboard{background:none;background-image:none;border:none;
+          border-radius:0;box-shadow:none}
+        /* the shade pool lives on the scene layer: the Pass 38 stack,
+           plus one broad feathered pool low in the hero-left, behind
+           the chalked lines */
+        .hero-scene .scene-shade{background:
+          radial-gradient(118% 50% at 25% 76%, rgba(6,12,8,.56) 0%, rgba(6,12,8,.36) 44%, rgba(6,12,8,.13) 68%, rgba(6,12,8,0) 87%),
+          radial-gradient(125% 54% at 27% 62%, rgba(6,12,8,.60) 0%, rgba(6,12,8,.38) 46%, rgba(6,12,8,.14) 68%, rgba(6,12,8,0) 86%),
+          linear-gradient(90deg, rgba(6,12,8,.86) 0%, rgba(6,12,8,.60) 44%, rgba(6,12,8,.18) 72%, rgba(6,12,8,.34) 100%),
+          linear-gradient(0deg, rgba(6,12,8,.64) 0%, transparent 32%, transparent 76%, rgba(6,12,8,.46) 100%),
+          radial-gradient(120% 90% at 50% 42%, transparent 52%, rgba(3,6,4,.55) 100%)}
+      }
     </style>
   </head>
   <body>
